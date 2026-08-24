@@ -4,9 +4,9 @@
 
 本仓库由 `daxiaozhizhiwu <1635611987@qq.com>` 负责开源整理和维护。为了排除实验数据、日志、密钥、个人材料及不能再分发的第三方二进制，公开仓库采用独立的干净Git历史，而不是直接推送原开发目录的完整历史。
 
-完成本次协作者登记提交后，公开仓库共有4次提交，作者均为`daxiaozhizhiwu`。因此当前GitHub Contributors和Blame会显示：
+公开仓库的整理、品牌、协作者登记和文档收敛提交均由`daxiaozhizhiwu`完成。因此当前GitHub Contributors和Blame会显示：
 
-- `daxiaozhizhiwu`：4次提交，占公开仓库提交数100%；
+- `daxiaozhizhiwu`：当前公开提交占比100%；
 - 当前可归责文本行：100%显示为`1635611987@qq.com`。
 
 这表示公开打包、发布和后续维护记录，不表示上游DREAM源码全部由当前维护者原创。
