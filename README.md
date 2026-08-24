@@ -42,7 +42,6 @@ flowchart LR
 
 详细说明见：
 
-- [统一文档索引](docs/PBD-AG_统一文档索引.md)
 - [功能说明](docs/FEATURES.md)
 - [软件架构](docs/ARCHITECTURE.md)
 - [技术文档索引](docs/README.md)
