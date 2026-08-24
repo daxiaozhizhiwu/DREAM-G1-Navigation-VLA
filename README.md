@@ -102,6 +102,149 @@ third_party/               SAM2、AnyGrasp官方仓库精确版本子模块
 
 AnyGrasp 属于单独许可的可选外部依赖。本仓库保留项目的 Python 集成代码和官方子模块版本引用，但不重新分发其机器绑定许可证、SDK 二进制或模型权重；使用者须按官方要求独立申请。
 
+## 与VLA项目顺序对接
+
+PBD-AG与VLA是两个独立项目。对接层不修改任一项目的核心源码，而是在VLA工作站上以桥接服务顺序仲裁动作端口。下述配置来自对VLA主机当前部署的只读核对；VLA侧权威说明位于：
+
+```text
+/home/lgj_4090/文档/sonic_wbc/g1_navigation_vla_bridge/使用说明.md
+```
+
+> **实机安全边界：** 以下命令只能由完成物理急停、肩带/扶持和控制器所有权确认的现场人员执行。NX SONIC在联合任务期间持续运行，不得为了切换导航/VLA而停止；任何时刻都不能让两个动作发布者同时占用NX动作端口。
+
+### 主机职责与端口
+
+| 设备 | 默认地址 | 职责 |
+|---|---|---|
+| PBD-AG导航主机 | `192.168.0.185` | 固定图重定位、规划导航、9882审核、导航队列；动作源发布到`.185:5556` |
+| VLA主机 | `192.168.0.194` | PolicyServer、VLA client、完成证据和动作端口仲裁；向NX提供`.194:5556` |
+| G1 NX | `192.168.0.240` | SONIC/WBC与机器人状态；始终订阅`.194:5556`，状态源为`.240:5557` |
+
+导航阶段，VLA主机的透明转发器执行：
+
+```text
+PBD-AG tcp://192.168.0.185:5556
+  → sequential_navigation_action_relay
+  → tcp://192.168.0.194:5556
+  → NX SONIC
+```
+
+VLA阶段，透明转发器先释放`.194:5556`，再允许VLA client绑定该端口。VLA退出并确认端口空闲后，转发器才重新打开导航通路。
+
+双方使用相同ROS 2发现域：
+
+```bash
+export ROS_DOMAIN_ID=50
+export ROS_LOCALHOST_ONLY=0
+export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+```
+
+### 消息合同
+
+PBD-AG只需要直接处理三个外部事件：
+
+| Topic | 方向 | 含义 |
+|---|---|---|
+| `/nav_done` | PBD-AG → VLA | table2导航已真实到达、停止并进入交接锁定 |
+| `/vla/navigation_port_ready` | VLA → PBD-AG | VLA client已退出，导航透明转发已重新占用`.194:5556` |
+| `/grasp_done` | VLA → PBD-AG | VLA完成门全部通过，允许创建下一导航事务 |
+
+VLA内部还使用`/vla/navigation_port_released`、`/vla/task_start_requested`、`/vla/task_started`、`/vla/object_grasped`、`/vla/object_removed`、`/vla/arm_lowered`、`/vla/left_arm_joints`、`/vla/task_stop_requested`和`/vla/task_stopped`完成证据与所有权切换。PBD-AG不依据单一内部证据提前续航。
+
+完整时序：
+
+```text
+PBD-AG到达table2并发布 /nav_done
+  → VLA透明转发器释放.194:5556
+  → /vla/navigation_port_released
+  → VLA client启动并执行抓取
+  → 闭合、拿离、完成姿态和左臂稳定门通过
+  → VLA策略暂停，client退出（NX SONIC保持运行）
+  → /vla/task_stopped
+  → 导航透明转发恢复并锁存左手闭合目标
+  → /vla/navigation_port_ready
+  → /grasp_done连续发布
+  → PBD-AG自动执行relay1 → relay2 → 侧移relay3 → table1
+```
+
+### VLA主机启动顺序
+
+先按VLA项目安全流程确认NX SONIC已经运行且动作输入固定指向`192.168.0.194:5556`。不要重复启动SONIC。随后在VLA主机执行：
+
+```bash
+export VLA_ROOT=/home/lgj_4090/文档/sonic_wbc
+
+# VLA使用的顶部相机与灵巧手桥
+cd "$VLA_ROOT/g1_groot_n17_inference"
+INFERENCE_PROFILE=dual NX_HOST=192.168.0.240 NX_USER=dev \
+  ./run_nx_top_camera.sh start
+NX_HOST=192.168.0.240 NX_USER=dev WORKSTATION_HOST=192.168.0.194 \
+  ./run_nx_vla_linkerhand.sh start
+
+# 只预加载策略，不启动VLA动作client，不占用5556
+cd "$VLA_ROOT/g1_navigation_vla_bridge"
+./run_staged_vla_stack.sh stop
+export INFERENCE_MODE=rtc
+export INFERENCE_PROFILE=dual
+export MODEL_PATH="$VLA_ROOT/ckpt/checkpoint-15000"
+export PROMPT='Pick up the Coke can from the table.'
+./run_staged_vla_stack.sh prepare
+
+# 启动动作转发、完成证据、VLA任务适配和Topic核心桥
+./run_handoff_services.sh stop
+./run_handoff_services.sh start
+```
+
+`run_handoff_services.sh start`建立四面板tmux会话。必须看到`action_relay`报告`navigation_relay_opened`，并确认没有单独启动的`rtc_inference.py`提前占用`.194:5556`，才能发送导航目标。
+
+VLA侧状态查看：
+
+```bash
+cd "$VLA_ROOT/g1_navigation_vla_bridge"
+./run_staged_vla_stack.sh status
+./run_handoff_services.sh status
+```
+
+### PBD-AG主机启动
+
+VLA侧完成`prepare`和桥接服务启动后，在PBD-AG主机配置顺序交接模式：
+
+```bash
+cd /path/to/PBD-AG
+
+# 仅在现场已经完成相应物理确认后设置这两个安全确认值
+export SONIC_REAL_CONTROL_ACK=PHYSICAL_ESTOP_READY
+export G1_REUSE_EXISTING_NX_SONIC_ACK=EXISTING_CONTROLLER_OWNERSHIP_AND_STAND_VERIFIED
+
+export G1_ENABLE_VLA_HANDOFF=1
+export G1_VLA_SEQUENTIAL_ACTION_HANDOFF=1
+export G1_VLA_CAMERA_PIPELINE=disabled
+export G1_VLA_HOST=192.168.0.194
+export G1_VLA_USER=lgj_4090
+export G1_VLA_SSH_IDENTITY="$HOME/.ssh/id_ed25519"
+
+unset G1_ENABLE_AGENT_HTTP
+unset G1_ENABLE_AGENT_HANDOFF
+unset G1_REVIEWED_QUEUE_START_AT
+unset DASHSCOPE_API_KEY
+
+bash tools/g1_fixed_map_relocalize_navigation_workflow.sh start
+```
+
+启动器必须通过`Sequential VLA ownership precheck PASS`。顺序VLA模式下，PBD-AG相机、细检、FoundationPose和对象6D默认关闭，table2导航到达后直接进入VLA交接；这避免双方同时独占相机。Agent HTTP任务所有权与VLA交接在同一轮运行中互斥。
+
+### 运行与故障边界
+
+- `waiting_vla_grasp_done`：VLA仍在执行；不要在9882重新Arm下一段；
+- `waiting_vla_navigation_port_ready`：VLA报告完成但`.194:5556`尚未归还；禁止续航；
+- `navigation_released`：`/grasp_done`与端口归还条件均满足，PBD-AG可创建下一导航事务；
+- VLA超时或完成证据不足时保持锁定，不把进程退出当作抓取成功；
+- 当前O7压感未进入完成合同，仍需现场观察防止空抓；
+- 如果未来共享同一相机，必须改为单一采集源与多订阅者fan-out，不能启动两个相机驱动；
+- 联合任务结束后，先在机器人安全停稳条件下停止PBD-AG工作流，再停止VLA桥接服务和分阶段VLA；NX SONIC只按其独立安全流程处理。
+
+更完整的历史接口说明见[《G1 VLA与Agent对接整合文档》](docs/G1_VLA与Agent对接整合文档.md)。
+
 ## 安装概览
 
 完整克隆（包含固定版本第三方子模块）：
