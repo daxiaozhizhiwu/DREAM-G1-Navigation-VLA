@@ -83,9 +83,10 @@ GitHub仓库文件页无法稳定内嵌播放普通Git中的MP4。点击封面�
 - [软件架构](docs/ARCHITECTURE.md)
 - [技术文档索引](docs/README.md)
 - [开源范围与外部资产](docs/OPEN_SOURCE_SCOPE.md)
-- [安全说明](SECURITY.md)
+- [安全说明](#安全)
+- [完整安全策略](.github/SECURITY.md)
 - [上游来源与许可证](NOTICE)
-- [贡献者与历史统计](CONTRIBUTORS.md)
+- [维护者与贡献](#维护者与贡献)
 
 ## 目录
 
@@ -279,7 +280,9 @@ pytest -q tests
 
 ## 安全
 
-本项目包含真实机器人接口，但默认的离线源码不会自行运动机器人。任何实机运行必须具备：
+本项目包含真实机器人接口，但默认的离线源码不会自行运动机器人。安全问题应私下报告给维护者，不要在公开Issue中粘贴凭据、机器人网络信息或现场数据。
+
+任何实机运行必须具备：
 
 - 物理急停人员与人工扶持；
 - 明确的动作端口唯一所有权；
@@ -287,7 +290,26 @@ pytest -q tests
 - 对陈旧传感器输入、控制反馈中断和障碍物的 fail-closed 停止；
 - 对地图、机器人半径和观测点的现场复核。
 
-软件急停不能替代物理急停。详见 [SECURITY.md](SECURITY.md)。
+不得同时运行导航和VLA两个动作发布者，不得绕过定位、障碍、反馈新鲜度和控制器所有权门控。软件急停不能替代物理急停。
+
+所有API Key、密码、私钥和Token必须通过环境变量或本地秘密存储提供。禁止提交机器人序列号、原始传感器采集、未审核/私有场地地图和个人资料。详见[完整安全策略](.github/SECURITY.md)。
+
+## 维护者与贡献
+
+维护者：[@daxiaozhizhiwu](https://github.com/daxiaozhizhiwu)（`1635611987@qq.com`）
+
+当前协作者：
+
+| GitHub账号 | 登记邮箱 | 权限 | 状态 |
+|---|---|---|---|
+| [YeLuo-123](https://github.com/YeLuo-123)（Shirley Zhang） | `3283926032@qq.com` | Write | 已接受；已完成技术文档整合 |
+| [shuobao214](https://github.com/shuobao214)（Master Bao） | `2675519418@qq.com` | Write | 已接受 |
+
+贡献者应使用与GitHub账号关联的提交邮箱，并通过经过审阅的提交改进项目。仓库权限、文档登记和实际贡献统计彼此独立，GitHub会根据进入默认分支的提交自动更新贡献记录。
+
+本公开仓库为了排除实验数据、日志、密钥、个人材料和不可再分发的第三方二进制，使用独立的干净Git历史。这表示公开整理和后续维护记录，不表示DREAM上游源码全部由当前维护者原创。
+
+原开发仓库导出点`bbfbcab`包含267次历史提交：`yanzhijie@buaa.edu.cn`的三个显示名合计264次、`Listen-to-Hao` 2次、`zezhang` 1次。上游作者身份、论文引用和许可证继续保留，不把上游提交改写为当前维护者。二进制资产和未提交dirty worktree也不使用文本行比例伪造作者归属。
 
 ## 上游与引用
 
@@ -310,5 +332,3 @@ pytest -q tests
 ## 许可证
 
 仓库沿用 MIT License。第三方组件仍受其各自许可证约束；模型权重、机器人SDK及外部运行包不因本仓库而获得重新分发授权。
-
-维护者：[@daxiaozhizhiwu](https://github.com/daxiaozhizhiwu)
