@@ -44,6 +44,7 @@ flowchart LR
 
 - [功能说明](docs/FEATURES.md)
 - [软件架构](docs/ARCHITECTURE.md)
+- [技术文档索引](docs/README.md)
 - [开源范围与外部资产](docs/OPEN_SOURCE_SCOPE.md)
 - [安全说明](SECURITY.md)
 - [上游来源与许可证](NOTICE)
