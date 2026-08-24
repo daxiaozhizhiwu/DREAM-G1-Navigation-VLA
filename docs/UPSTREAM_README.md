@@ -5,8 +5,6 @@ Reliable mobile manipulation in dynamic indoor environments requires a 3D semant
 
 DREAM is a mobile manipulation framework for previously unseen indoor environments without any pre-built map. It integrates a lightweight indoor LiDAR-Inertial-Visual SLAM backend with dynamic spatio-semantic memory, Redundancy-Aware Memory Pruning, hybrid localization, task-oriented navigation, and robust grasping and placement strategies.
 
-![log](docs/dream.png)
-
 ## Requirements
 
 - Hardware side: Ubuntu 22.04, ROS2 Humble, CUDA 12.1, system RAM >= 16 GB

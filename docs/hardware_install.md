@@ -40,9 +40,6 @@ usable, but you must redo the calibration/model values below.
 
 Reference model and calibration files:
 
-- CAD source-of-truth files:
-  - [ROBOT.zip](ROBOT.zip)
-  - [ROBOT.jpg](ROBOT.jpg)
 - URDF files:
   - [`src/dream_ros2_bridge/urdf/rangerminiv3_with_xarm6.urdf`](../src/dream_ros2_bridge/urdf/rangerminiv3_with_xarm6.urdf)
   - [`src/dream_ros2_bridge/urdf/rangerminiv3_with_xarm6_simple.urdf`](../src/dream_ros2_bridge/urdf/rangerminiv3_with_xarm6_simple.urdf)
