@@ -1,4 +1,4 @@
-# Security and Robot Safety
+# PBD-AG Security and Robot Safety
 
 ## Reporting
 
@@ -16,5 +16,4 @@ This repository contains interfaces capable of commanding a real robot when comb
 - never run navigation and VLA action publishers simultaneously;
 - do not treat a software stop as a replacement for physical protection.
 
-All credentials must be supplied through environment variables or local secret stores. Never commit API keys, passwords, private keys, robot serial numbers or site maps.
-
+All credentials must be supplied through environment variables or local secret stores. Never commit API keys, passwords, private keys, robot serial numbers, raw sensor captures or unreviewed/private site maps.

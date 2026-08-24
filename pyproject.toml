@@ -3,9 +3,9 @@ requires = ["setuptools>=65", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "dream-g1-navigation-vla"
+name = "pbd-ag"
 version = "0.1.0"
-description = "DREAM-based G1 relocalization, navigation, inspection, twin and VLA integration"
+description = "Persistent Baseline-Delta Active Graphs with uncertainty-aware inspection for long-horizon service robots"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
@@ -33,4 +33,3 @@ include = ["dream*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
-

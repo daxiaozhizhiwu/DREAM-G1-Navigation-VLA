@@ -1,6 +1,8 @@
-# DREAM-G1 Navigation, Inspection and Twin Integration
+# PBD-AG
 
-面向 Unitree G1 的预构建地图重定位、自主导航、细粒度语义检查、物体 6D 位姿同步、OmniGibson 数字孪生以及 VLA/Agent 顺序交接研究原型。
+**Persistent Baseline-Delta Active Graphs with Uncertainty-Aware Inspection for Long-Horizon Service Robots**
+
+PBD-AG（持久基线—增量主动图）面向长时程服务机器人，将可验证的静态空间—语义基线与带时间索引的动态对象增量解耦，并以不确定性感知的主动检查维护对象类别、度量几何、支撑关系、持久身份和存在状态。工程实现覆盖 Unitree G1 预构建地图重定位、安全自主导航、细粒度语义检查、FoundationPose 6D 位姿、Rerun/OmniGibson 双数字孪生以及 VLA/Agent 顺序交接。
 
 > 本项目基于 [BJHYZJ/DREAM](https://github.com/BJHYZJ/DREAM) 的 MIT 开源代码继续开发。原始 DREAM 的论文、作者和版权信息完整保留；本仓库重点公开后续的 G1 工程集成、可靠性门控、双孪生同步与跨主机接口代码。
 
@@ -45,6 +47,7 @@ flowchart LR
 - [开源范围与外部资产](docs/OPEN_SOURCE_SCOPE.md)
 - [安全说明](SECURITY.md)
 - [上游来源与许可证](NOTICE)
+- [贡献者与历史统计](CONTRIBUTORS.md)
 
 ## 目录
 
@@ -68,8 +71,8 @@ AnyGrasp 属于单独许可的可选外部依赖。本仓库保留项目的 Pyth
 完整克隆（包含固定版本第三方子模块）：
 
 ```bash
-git clone --recurse-submodules https://github.com/daxiaozhizhiwu/DREAM-G1-Navigation-VLA.git
-cd DREAM-G1-Navigation-VLA
+git clone --recurse-submodules https://github.com/daxiaozhizhiwu/PBD-AG.git
+cd PBD-AG
 ```
 
 基础 Python 环境：
