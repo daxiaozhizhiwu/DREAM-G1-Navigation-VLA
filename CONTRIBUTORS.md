@@ -15,7 +15,7 @@
 
 | GitHub账号 | 提交邮箱 | 仓库权限 | 当前贡献状态 |
 |---|---|---|---|
-| [YeLuo-123](https://github.com/YeLuo-123)（Shirley Zhang） | `3283926032@qq.com` | Write（已接受） | 已提交技术文档整合，并进入GitHub Contributors统计 |
+| [YeLuo-123](https://github.com/YeLuo-123)（Shirley Zhang） | `3283926032@qq.com` | Write（已接受） | 已提交技术文档整合；本次提交邮箱少一位，已用`.mailmap`纠正仓库统计，后续提交需使用登记邮箱 |
 
 协作者应在本地设置与GitHub账号关联的提交邮箱，并通过功能分支和Pull Request提交改进。仓库权限或文档登记本身不会伪造提交次数、代码行归属或贡献比例。
 
