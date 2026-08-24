@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd /opt/DREAM
+
+echo '[baseline-matrix] aaai27_active_v3_smoke_hotel_suite_large_full_guai_seed037'
+bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v3_smoke/hotel_suite_large_full_guai_seed037.yaml --episode-id aaai27_active_v3_smoke_hotel_suite_large_full_guai_seed037
+echo '[baseline-matrix] aaai27_active_v3_smoke_hotel_suite_large_wo_graph_frontier_seed037'
+bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v3_smoke/hotel_suite_large_wo_graph_frontier_seed037.yaml --episode-id aaai27_active_v3_smoke_hotel_suite_large_wo_graph_frontier_seed037

@@ -1,0 +1,91 @@
+{
+  "format": "g1pilot-editable-map-v1",
+  "frame_id": "map",
+  "anchor_pose": [
+    -1.0015331905192402,
+    -2.086301744931489,
+    0.9844157792435737
+  ],
+  "anchor_semantics": "authoritative_final_map_nav_pose_at_snapshot_save; metadata_reference_only_for_fixed-map auto-relocalization",
+  "source_run": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_153610",
+  "operator_reviewed": false,
+  "operator_reviewed_regions": true,
+  "source_map_yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_obstacles_v2.yaml",
+  "source_map_pgm_sha256": "796477878ed00c68a4c3c4b3543078ce25be01dc60c344d2a7c3c1dcc15994fe",
+  "operator_edits": [
+    {
+      "edit_id": "operator_green_clear_upper_doorway_01",
+      "operation": "set_known_free",
+      "evidence": "operator green rectangle marks a false occupied patch; verified empty floor",
+      "pgm_rectangle_inclusive": {
+        "row_min": 132,
+        "row_max": 139,
+        "column_min": 232,
+        "column_max": 238
+      },
+      "geometry_type": "rectangle",
+      "output_value": 254,
+      "changed_cells": 34,
+      "prior_value_counts": {
+        "0": 34,
+        "254": 22
+      },
+      "world_bounds_xy_m": [
+        3.4937568185040107,
+        6.817117219952166,
+        3.843756823719417,
+        7.217117225912631
+      ]
+    },
+    {
+      "edit_id": "operator_green_clear_left_doorway_02",
+      "operation": "set_known_free",
+      "evidence": "operator green rectangle marks a false occupied patch; verified empty floor",
+      "pgm_rectangle_inclusive": {
+        "row_min": 190,
+        "row_max": 202,
+        "column_min": 192,
+        "column_max": 201
+      },
+      "geometry_type": "rectangle",
+      "output_value": 254,
+      "changed_cells": 21,
+      "prior_value_counts": {
+        "0": 13,
+        "205": 8,
+        "254": 109
+      },
+      "world_bounds_xy_m": [
+        1.4937567887016883,
+        3.6671171730135086,
+        1.9937567961522689,
+        4.317117182699263
+      ]
+    },
+    {
+      "edit_id": "operator_green_clear_right_doorway_03",
+      "operation": "set_known_free",
+      "evidence": "operator green rectangle marks a false occupied patch; verified empty floor",
+      "pgm_rectangle_inclusive": {
+        "row_min": 201,
+        "row_max": 213,
+        "column_min": 208,
+        "column_max": 217
+      },
+      "geometry_type": "rectangle",
+      "output_value": 254,
+      "changed_cells": 14,
+      "prior_value_counts": {
+        "0": 11,
+        "205": 3,
+        "254": 116
+      },
+      "world_bounds_xy_m": [
+        2.293756800622617,
+        3.11711716481787,
+        2.793756808073198,
+        3.7671171745036247
+      ]
+    }
+  ]
+}

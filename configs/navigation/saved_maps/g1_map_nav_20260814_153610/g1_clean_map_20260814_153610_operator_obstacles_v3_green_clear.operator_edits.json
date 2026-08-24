@@ -1,0 +1,52 @@
+{
+  "schema_version": "dream/operator-navigation-map-edits/v2",
+  "source_map_pgm_sha256": "796477878ed00c68a4c3c4b3543078ce25be01dc60c344d2a7c3c1dcc15994fe",
+  "source_raster_size": [
+    338,
+    374
+  ],
+  "source_annotation": "/home/dream/.codex/attachments/95941b1d-e52f-413a-b17b-60c43b528263/codex-clipboard-9468ee0a-d1d3-4f00-8e1e-a797c7249ba6.png",
+  "display_registration": {
+    "annotation_map_origin_xy": [
+      13,
+      13
+    ],
+    "annotation_scale_from_pgm": 1.0,
+    "registration_mean_absolute_error": 0.0794703034522039
+  },
+  "edits": [
+    {
+      "edit_id": "operator_green_clear_upper_doorway_01",
+      "operation": "set_known_free",
+      "evidence": "operator green rectangle marks a false occupied patch; verified empty floor",
+      "pgm_rectangle_inclusive": {
+        "row_min": 132,
+        "row_max": 139,
+        "column_min": 232,
+        "column_max": 238
+      }
+    },
+    {
+      "edit_id": "operator_green_clear_left_doorway_02",
+      "operation": "set_known_free",
+      "evidence": "operator green rectangle marks a false occupied patch; verified empty floor",
+      "pgm_rectangle_inclusive": {
+        "row_min": 190,
+        "row_max": 202,
+        "column_min": 192,
+        "column_max": 201
+      }
+    },
+    {
+      "edit_id": "operator_green_clear_right_doorway_03",
+      "operation": "set_known_free",
+      "evidence": "operator green rectangle marks a false occupied patch; verified empty floor",
+      "pgm_rectangle_inclusive": {
+        "row_min": 201,
+        "row_max": 213,
+        "column_min": 208,
+        "column_max": 217
+      }
+    }
+  ]
+}

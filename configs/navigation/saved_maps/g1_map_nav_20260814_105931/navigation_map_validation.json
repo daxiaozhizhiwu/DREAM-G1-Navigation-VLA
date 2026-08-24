@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "map_yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/lidar_nav_map_latest.yaml",
+  "map_yaml_sha256": "17a676c86027c5fbd5774dee2b8e9cd4d8c1b86ef5f463d1f5499ca7c1e2d21b",
+  "map_pgm": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/lidar_nav_map_latest.pgm",
+  "map_pgm_sha256": "2c8a576e5396a0a0a2d6ce87963890fbfd89077098f2a7e64fd5c1e6954a83a1",
+  "map_sidecar": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/lidar_nav_map_latest.g1map.json",
+  "map_sidecar_sha256": "302e63ad85bd1278e7696168a772defd209044fe658159a19e641515e6e5b335",
+  "width": 372,
+  "height": 352,
+  "resolution_m": 0.05000000074505806,
+  "origin": [
+    -14.407943524881969,
+    -9.224251875608925,
+    0.0
+  ],
+  "bounds_xy": [
+    -14.407943524881969,
+    -9.224251875608925,
+    4.19205675227963,
+    8.375748386651512
+  ],
+  "occupied_cells": 10098,
+  "unknown_cells": 87806,
+  "known_free_cells": 33040,
+  "inflated_safe_cells": 15417,
+  "robot_radius_m": 0.3,
+  "g1map_format": "g1pilot-editable-map-v1",
+  "anchor_pose": [
+    0.8112455261196648,
+    -0.2542833132826328,
+    2.2573946114355783
+  ],
+  "anchor_cell": [
+    172,
+    304
+  ]
+}

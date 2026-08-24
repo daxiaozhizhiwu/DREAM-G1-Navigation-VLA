@@ -1,0 +1,48 @@
+{
+  "schema_version": "dream/operator-navigation-map-edits/v1",
+  "source_map_yaml": "lidar_nav_map_latest.yaml",
+  "source_map_pgm_sha256": "1b123ea555af7e7a39732902ad8017cd2a039b7a9bbc1f56fbb4195cc32bdfce",
+  "source_raster_size": [338, 374],
+  "operator_reviewed_full_map": false,
+  "display_mapping": {
+    "operator_attachment_size_px": [909, 823],
+    "presentation_transform": "np.rot90(pgm, k=1); nearest-neighbor browser scaling",
+    "coordinate_formula": "display(x,y)=(pgm_row, source_width-1-pgm_column)",
+    "verification": "rectangles visually crosschecked against surrounding occupied/free geometry"
+  },
+  "edits": [
+    {
+      "edit_id": "operator_green_passable_01",
+      "operation": "set_known_free",
+      "evidence": "operator marked the first green rectangle as physically traversable",
+      "pgm_rectangle_inclusive": {
+        "row_min": 83,
+        "row_max": 105,
+        "column_min": 250,
+        "column_max": 261
+      }
+    },
+    {
+      "edit_id": "operator_green_passable_02",
+      "operation": "set_known_free",
+      "evidence": "operator marked the second green rectangle as physically traversable",
+      "pgm_rectangle_inclusive": {
+        "row_min": 129,
+        "row_max": 140,
+        "column_min": 228,
+        "column_max": 245
+      }
+    },
+    {
+      "edit_id": "operator_red_non_traversable_01",
+      "operation": "set_occupied",
+      "evidence": "operator marked the red rectangle as physically non-traversable",
+      "pgm_rectangle_inclusive": {
+        "row_min": 125,
+        "row_max": 135,
+        "column_min": 215,
+        "column_max": 225
+      }
+    }
+  ]
+}

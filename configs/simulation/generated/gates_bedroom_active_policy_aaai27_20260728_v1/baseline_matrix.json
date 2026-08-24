@@ -1,0 +1,136 @@
+{
+  "schema_version": "pbd-ag/active-baseline-matrix/v1",
+  "scene": "gates_bedroom",
+  "methods": [
+    "pbd_ag",
+    "frontier",
+    "geometry_only",
+    "random"
+  ],
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "protocol": {
+    "frame_budget": 300,
+    "path_budget_m": 65.0,
+    "goal_budget": 20,
+    "vlm_call_budget": 0,
+    "online_fixture_vlm": "disabled",
+    "auto_stop": false,
+    "shared_perception_and_memory_backend": true,
+    "ground_truth_visible_to_algorithm": false
+  },
+  "run_script": "/opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/run_all.sh",
+  "runs": [
+    {
+      "scene": "gates_bedroom",
+      "method": "pbd_ag",
+      "seed": 7,
+      "episode_id": "aaai27_active_v1_gates_bedroom_pbd_ag_seed007",
+      "config": "/opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_pbd_ag_seed007.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_pbd_ag_seed007.yaml --episode-id aaai27_active_v1_gates_bedroom_pbd_ag_seed007",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "gates_bedroom",
+      "method": "pbd_ag",
+      "seed": 17,
+      "episode_id": "aaai27_active_v1_gates_bedroom_pbd_ag_seed017",
+      "config": "/opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_pbd_ag_seed017.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_pbd_ag_seed017.yaml --episode-id aaai27_active_v1_gates_bedroom_pbd_ag_seed017",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "gates_bedroom",
+      "method": "pbd_ag",
+      "seed": 27,
+      "episode_id": "aaai27_active_v1_gates_bedroom_pbd_ag_seed027",
+      "config": "/opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_pbd_ag_seed027.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_pbd_ag_seed027.yaml --episode-id aaai27_active_v1_gates_bedroom_pbd_ag_seed027",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "gates_bedroom",
+      "method": "frontier",
+      "seed": 7,
+      "episode_id": "aaai27_active_v1_gates_bedroom_frontier_seed007",
+      "config": "/opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_frontier_seed007.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_frontier_seed007.yaml --episode-id aaai27_active_v1_gates_bedroom_frontier_seed007",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "gates_bedroom",
+      "method": "frontier",
+      "seed": 17,
+      "episode_id": "aaai27_active_v1_gates_bedroom_frontier_seed017",
+      "config": "/opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_frontier_seed017.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_frontier_seed017.yaml --episode-id aaai27_active_v1_gates_bedroom_frontier_seed017",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "gates_bedroom",
+      "method": "frontier",
+      "seed": 27,
+      "episode_id": "aaai27_active_v1_gates_bedroom_frontier_seed027",
+      "config": "/opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_frontier_seed027.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_frontier_seed027.yaml --episode-id aaai27_active_v1_gates_bedroom_frontier_seed027",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "gates_bedroom",
+      "method": "geometry_only",
+      "seed": 7,
+      "episode_id": "aaai27_active_v1_gates_bedroom_geometry_only_seed007",
+      "config": "/opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_geometry_only_seed007.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_geometry_only_seed007.yaml --episode-id aaai27_active_v1_gates_bedroom_geometry_only_seed007",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "gates_bedroom",
+      "method": "geometry_only",
+      "seed": 17,
+      "episode_id": "aaai27_active_v1_gates_bedroom_geometry_only_seed017",
+      "config": "/opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_geometry_only_seed017.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_geometry_only_seed017.yaml --episode-id aaai27_active_v1_gates_bedroom_geometry_only_seed017",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "gates_bedroom",
+      "method": "geometry_only",
+      "seed": 27,
+      "episode_id": "aaai27_active_v1_gates_bedroom_geometry_only_seed027",
+      "config": "/opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_geometry_only_seed027.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_geometry_only_seed027.yaml --episode-id aaai27_active_v1_gates_bedroom_geometry_only_seed027",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "gates_bedroom",
+      "method": "random",
+      "seed": 7,
+      "episode_id": "aaai27_active_v1_gates_bedroom_random_seed007",
+      "config": "/opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_random_seed007.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_random_seed007.yaml --episode-id aaai27_active_v1_gates_bedroom_random_seed007",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "gates_bedroom",
+      "method": "random",
+      "seed": 17,
+      "episode_id": "aaai27_active_v1_gates_bedroom_random_seed017",
+      "config": "/opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_random_seed017.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_random_seed017.yaml --episode-id aaai27_active_v1_gates_bedroom_random_seed017",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "gates_bedroom",
+      "method": "random",
+      "seed": 27,
+      "episode_id": "aaai27_active_v1_gates_bedroom_random_seed027",
+      "config": "/opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_random_seed027.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_random_seed027.yaml --episode-id aaai27_active_v1_gates_bedroom_random_seed027",
+      "requires_blip2_server": false
+    }
+  ]
+}

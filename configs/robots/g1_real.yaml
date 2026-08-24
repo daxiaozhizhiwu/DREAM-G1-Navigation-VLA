@@ -1,0 +1,60 @@
+# Unitree G1 real-robot topic defaults for DREAM live mapping.
+#
+# This file is intentionally conservative. The camera extrinsic below is an
+# approximate ROS base -> camera optical transform for a forward-looking
+# RealSense. Measure and replace it before using the map for navigation.
+
+ros:
+  domain_id: 50
+  rmw_implementation: rmw_cyclonedds_cpp
+
+topics:
+  rgb: /camera/camera/color/image_raw
+  depth: /camera/camera/aligned_depth_to_color/image_raw
+  camera_info: /camera/camera/color/camera_info
+  # The script subscribes to all listed standard nav_msgs/Odometry topics and
+  # uses the first one that publishes data.
+  odom:
+    - /localization/odom
+    - /low_fre/odom
+    - /odom
+
+frames:
+  map_frame: map
+  base_frame: base_link
+  camera_frame: camera_color_optical_frame
+
+camera:
+  depth_unit: 0.001
+  target_height: 360
+  target_width: 640
+  max_sync_delta_sec: 0.25
+
+# T_base_camera_optical. Camera optical convention: x right, y down, z forward.
+# The default assumes the camera points roughly along robot base +x.
+extrinsics:
+  base_to_camera:
+    matrix:
+      - [0.0, 0.0, 1.0, 0.25]
+      - [-1.0, 0.0, 0.0, 0.0]
+      - [0.0, -1.0, 0.0, 1.10]
+      - [0.0, 0.0, 0.0, 1.0]
+
+mapping:
+  min_depth: 0.25
+  max_depth: 3.5
+  voxel_resolution: 0.05
+  # Native navigation grid. Keep export scale at 1; visual upsampling does not
+  # create additional occupancy information.
+  grid_resolution: 0.05
+  ground_max_height: 0.12
+  obs_min_height: 0.18
+  obs_max_height: 1.80
+  obs_min_density: 3
+  pad_obstacles: 0.20
+
+keyframes:
+  min_frame_period_sec: 0.8
+  keyframe_min_translation_m: 0.06
+  keyframe_min_yaw_deg: 8.0
+  force_every_sec: 4.0

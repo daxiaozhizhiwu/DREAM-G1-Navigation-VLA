@@ -1,0 +1,50 @@
+{
+  "schema_version": "dream/operator-navigation-map-edits/v1",
+  "source_map_yaml": "lidar_nav_map_latest.yaml",
+  "source_map_pgm_sha256": "2c8a576e5396a0a0a2d6ce87963890fbfd89077098f2a7e64fd5c1e6954a83a1",
+  "operator_reviewed_full_map": false,
+  "display_mapping": {
+    "source_raster_size": [372, 352],
+    "rerun_view_contains_top_and_bottom_annotation_rows": true,
+    "attachment_scale_approximately": 2.5,
+    "correction": "screen coordinates were mapped against the complete annotated raster, not only the occupancy area"
+  },
+  "edits": [
+    {
+      "edit_id": "operator_marked_door_01_corrected",
+      "operation": "set_known_free",
+      "evidence": "operator annotated the blue rectangle as a physically traversable doorway",
+      "pgm_rectangle_inclusive": {
+        "row_min": 145,
+        "row_max": 162,
+        "column_min": 110,
+        "column_max": 129
+      },
+      "world_bounds_xy_m": [
+        -8.907943442463875,
+        0.22574819996953,
+        -7.907943427562714,
+        1.125748213380575
+      ],
+      "output_value": 254
+    },
+    {
+      "edit_id": "operator_marked_glass_01_corrected",
+      "operation": "set_occupied",
+      "evidence": "operator annotated the red segment as glass and therefore non-traversable",
+      "pgm_rectangle_inclusive": {
+        "row_min": 135,
+        "row_max": 140,
+        "column_min": 127,
+        "column_max": 181
+      },
+      "world_bounds_xy_m": [
+        -8.057943429797888,
+        1.325748216360807,
+        -5.3079433888196945,
+        1.6257482208311558
+      ],
+      "output_value": 0
+    }
+  ]
+}

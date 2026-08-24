@@ -1,0 +1,157 @@
+# G1 + RealSense D435i floor-observable extrinsic candidate from the
+# 2026-08-10 remount calibration. This file is deliberately separate from all
+# previous candidates. It has not been promoted to a navigation or
+# cross-sensor-fusion configuration.
+
+ros:
+  domain_id: 50
+  rmw_implementation: rmw_cyclonedds_cpp
+
+topics:
+  rgb: /camera/camera/color/image_raw
+  depth: /camera/camera/aligned_depth_to_color/image_raw
+  camera_info: /camera/camera/color/camera_info
+  odom:
+    - /localization/odom
+    - /low_fre/odom
+    - /odom
+
+frames:
+  map_frame: map
+  # The deployed Faster-LIO message labels its numeric map_T_dummy transform
+  # as torso_link even though TF exposes a separate dummy->torso_link static
+  # transform. The teleop relay audits that deployment and normalizes the
+  # numeric pose to base_footprint without deleting z/roll/pitch.
+  base_frame: base_footprint
+  camera_frame: camera_color_optical_frame
+
+camera:
+  depth_unit: 0.001
+  target_height: 360
+  target_width: 640
+  max_sync_delta_sec: 0.25
+
+calibration:
+  status: current_teleop_full_pose_floor_candidate_awaiting_multipose_and_physical_height_validation
+  application_scope: fresh_empty_map_mapping_without_cross_sensor_navigation
+  source_run: g1_d435i_calib_multipose_20260810_095800
+  source_data: debug/g1_live_mapping/g1_d435i_calib_multipose_20260810_095800/relay_recent
+  selected_stationary_input: debug/g1_live_mapping/g1_d435i_calib_multipose_20260810_095800/calibration/stationary_balanced_input
+  audit: debug/g1_live_mapping/g1_d435i_calib_multipose_20260810_095800/calibration/strict_stationary_balanced_v1/g1_ground_extrinsic_audit.json
+  candidate: debug/g1_live_mapping/g1_d435i_calib_multipose_20260810_095800/calibration/strict_stationary_balanced_v1/g1_ground_extrinsic_candidate.yaml
+  physical_constraint:
+    camera_installation_changed_since_previous_candidate: true
+    camera_lidar_rigid_transform_requires_target_calibration: true
+    base_x_y_and_yaw_reused_from_previous_mount: true
+  estimated:
+    - gravity_alignment_roll_pitch
+    - base_to_camera_translation_z
+  not_observable_from_unmarked_floor:
+    - yaw_about_gravity
+    - base_frame_translation_x
+    - base_frame_translation_y
+  acquisition:
+    d435i_serial: '401622070679'
+    source_profile: 640x480_at_15hz
+    transport_resolution: 640x360
+    usb_link: usb_2_1
+    saved_frame_count: 180
+    rgb_depth_timestamp_delta_sec: 0.0
+    rgb_odom_delta_median_sec: 0.112995
+    rgb_odom_delta_p95_sec: 0.144474
+  pose_diversity:
+    selected_pose_count: 29
+    independent_pose_clusters: 4
+    translation_span_m: 0.228398
+    yaw_span_deg: 86.936265
+  held_out_validation:
+    accepted_floor_frames: 7
+    passed_floor_frames: 7
+    ground_normal_error_p95_deg: 1.230034
+    camera_height_error_p95_m: 0.006448
+    ground_z_rms_median_m: 0.007704
+  repeatability:
+    formally_passed_fit_count: 3
+    base_to_camera_z_std_m: 0.000356
+    base_to_camera_z_span_m: 0.000699
+    tilt_correction_std_deg: 0.037734
+    tilt_correction_span_deg: 0.075405
+    note: >-
+      The 0.012 m RANSAC sensitivity run was rejected because it retained 17
+      robust training frames while the frozen minimum was 18; the gate was not
+      relaxed.
+  observed_camera_height_above_map_ground_m: 1.277041
+  physically_measured_camera_height_m: null
+  fresh_empty_map_smoke:
+    passed: true
+    run: g1_d435i_calib_smoke_20260810_101100
+    audit: debug/g1_live_mapping/g1_d435i_calib_smoke_20260810_101100/calibration/candidate_static_smoke_v1/g1_ground_extrinsic_audit.json
+    accepted_floor_frames: 10
+    passed_floor_frames: 10
+    residual_tilt_correction_deg: 1.451233
+    residual_base_to_camera_z_m: -0.002263
+    refit_ground_normal_error_p95_deg: 0.092762
+    refit_camera_height_error_p95_m: 0.001449
+    refit_ground_z_rms_median_m: 0.007178
+    note: >-
+      The smoke run is intentionally stationary, so the calibration tool's
+      overall decision remains rejected_candidate_not_applied only because
+      independent pose diversity is not expected in this validation run.
+  physically_validated_complete_6dof: false
+  runtime_pose_contract:
+    source_topic: /localization/odom
+    source_frame_id: map
+    source_reported_child_frame_id: torso_link
+    source_numeric_frame_id: dummy
+    published_child_frame_id: base_footprint
+    projection: full_6dof_source_pose_preserved
+    evidence_run: debug/g1_complete_teleop_twin_20260811_112628
+    rejected_contracts:
+      - map_to_base_footprint_with_z_roll_pitch_projected_out
+      - treating_numeric_map_T_dummy_as_map_T_torso_link
+  current_teleop_floor_refit:
+    source_frames: debug/g1_complete_teleop_twin_20260811_112628/twin/active_object/rgbd_frames/relay_recent
+    accepted_stationary_frames: 3
+    passed_ground_consistency_frames: 3
+    world_tilt_deg_range: [0.0109, 0.0222]
+    ground_z_error_m_max: 0.000182
+    ground_plane_rms_m_max: 0.009058
+    limitation: stationary_diagnostic_candidate_requires_future_multipose_validation
+  current_teleop_floor_refit_20260811_133836:
+    source_run: debug/g1_complete_teleop_twin_20260811_133836
+    source_frames: semantic/g1_complete_teleop_twin_20260811_133836
+    accepted_stationary_frames: 3
+    input_world_tilt_deg_range: [4.6867, 4.7159]
+    corrected_world_tilt_deg_range: [0.0148, 0.0307]
+    corrected_ground_z_m_range: [-0.00164, 0.00020]
+    correction_source: synchronized_rgb_depth_and_live_map_T_base_no_manual_dimensions
+    limitation: diagnostic_floor_observable_roll_pitch_z_refit_pending_physical_multipose_validation
+
+# T_base_footprint_camera_optical refitted from the current teleop deployment.
+# Roll/pitch and z are estimated from the visible floor; x, y and yaw retain
+# the previous nominal gauges because an unmarked floor does not constrain
+# them. This remains diagnostic and the runtime ground gate stays strict.
+extrinsics:
+  base_to_camera:
+    matrix:
+      - [0.00190223, -0.93740215, 0.34824358, 0.25]
+      - [-0.99984596, -0.00785911, -0.01569366, 0.0]
+      - [0.01744816, -0.34816009, -0.93727270, 1.17930000]
+      - [0.0, 0.0, 0.0, 1.0]
+
+mapping:
+  min_depth: 0.25
+  max_depth: 3.5
+  voxel_resolution: 0.05
+  grid_resolution: 0.05
+  ground_max_height: 0.12
+  obs_min_height: 0.18
+  obs_max_height: 1.80
+  obs_min_density: 3
+  pad_obstacles: 0.20
+
+keyframes:
+  min_frame_period_sec: 0.8
+  keyframe_min_translation_m: 0.06
+  keyframe_min_yaw_deg: 8.0
+  force_every_sec: 4.0

@@ -1,0 +1,58 @@
+{
+  "schema_version": "dream/g1-active-fixed-stack/v1",
+  "stack_id": "g1_fixed_stack_20260814_mapnav153610_rev0004_obstacles_v2",
+  "selected_at": "2026-08-19T13:59:57+08:00",
+  "coarse_bundle": {
+    "path": "/opt/DREAM/configs/demo/g1_reviewed_coarse_20260814_mapnav153610_rev0004.json",
+    "active_alias": "/opt/DREAM/configs/demo/g1_reviewed_coarse_active.json",
+    "sha256": "bf3d0f4dd2480c186e5f32c4974d3e9fdc23ad5bf197c436c8ee43184a5eede3",
+    "verification": "PASS_OPERATOR_TABLE2_GEOMETRY_CORRECTION",
+    "review_revision": 4,
+    "table_ids": ["table_1", "table_2"],
+    "table_semantics": {"table_1": "large_table", "table_2": "small_table"}
+  },
+  "fixed_navigation_map": {
+    "yaml": "/opt/DREAM/configs/navigation/active_fixed_map/active_map.yaml",
+    "active_directory_alias": "/opt/DREAM/configs/navigation/active_fixed_map",
+    "yaml_sha256": "cd9101b0d11a843d4343a30485a1f89d40d9a7f10cad74f91880265d64689b57",
+    "pgm_sha256": "796477878ed00c68a4c3c4b3543078ce25be01dc60c344d2a7c3c1dcc15994fe",
+    "sidecar_sha256": "d4ce1f8c1f9dba203497e8d2a953f64d65e17e5b06c54ff939c767c78ed87293",
+    "structural_validation": "PASS",
+    "operator_adjustments": [
+      "two green-marked regions set to known free",
+      "one red-marked region set to occupied",
+      "three operator-marked missing obstacles set occupied",
+      "table2 corrected to a 0.90 m round occupied footprint at (1.60,1.20)"
+    ],
+    "full_map_operator_reviewed": false
+  },
+  "reviewed_to_navigation_alignment": {
+    "status": "PASS_SAME_SESSION_PROVENANCE",
+    "path": "/opt/DREAM/configs/navigation/g1_reviewed_navigation_alignment.json",
+    "sha256": "6c6fb88d884939e31adeebdc00f54ab19b9043adfa4116c7d06ceaa6667fd9b1",
+    "method": "same_mapping_session_frame_provenance_with_time_corrected_trajectory_crosscheck",
+    "shared_frame_id": "map",
+    "reviewed_map_T_navigation_map": "identity",
+    "trajectory_rmse_m": 0.0833846763780822,
+    "trajectory_maximum_residual_m": 0.18886453535606063,
+    "dispatch_allowed": false
+  },
+  "inspection_viewpoints": {
+    "status": "PASS_OPERATOR_REVIEWED_MAP_BOUND_1_PLUS_1",
+    "requirements": {"table_1": 1, "table_2": 1},
+    "active_path": "/opt/DREAM/configs/navigation/g1_reviewed_inspection_viewpoints.yaml",
+    "sha256": "a2a779e323aabca1cd89a3aeba2d0b2d490a5015f7afbdf67f1494775fc26e5c",
+    "schema_version": "dream/navigation-map-inspection-viewpoints/v2",
+    "map_content_sha256": "796477878ed00c68a4c3c4b3543078ce25be01dc60c344d2a7c3c1dcc15994fe",
+    "operator_reviewed": true,
+    "dispatch_allowed": false
+  },
+  "readiness": {
+    "offline_reviewed_coarse_twin": true,
+    "fixed_map_relocalization_with_reviewed_frame": false,
+    "inspection_viewpoint_review": true,
+    "navigation_shadow": false,
+    "navigation_live": false,
+    "reason": "new assets are internally consistent; relocalization and navigation runtime tests are still required before dispatch"
+  }
+}

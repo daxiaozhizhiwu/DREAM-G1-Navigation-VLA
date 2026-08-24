@@ -1,0 +1,151 @@
+{
+  "schema_version": "pbd-ag/active-baseline-matrix/v1",
+  "scene": "hotel_suite_large",
+  "base_config": "/opt/DREAM/configs/simulation/hotel_suite_large_full_pipeline.yaml",
+  "base_config_sha256": "ad15116e24d485147723154677e077d709d71a7aec5c466779a09fb865677673",
+  "methods": [
+    "pbd_ag",
+    "frontier",
+    "geometry_only",
+    "random"
+  ],
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "protocol": {
+    "frame_budget": 300,
+    "path_budget_m": 75.0,
+    "goal_budget": null,
+    "goal_budget_enforced": false,
+    "vlm_call_budget": 0,
+    "online_fixture_vlm": "disabled",
+    "auto_stop": false,
+    "shared_perception_and_memory_backend": true,
+    "ground_truth_visible_to_algorithm": false
+  },
+  "run_script": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/run_all.sh",
+  "runs": [
+    {
+      "scene": "hotel_suite_large",
+      "method": "pbd_ag",
+      "seed": 7,
+      "episode_id": "aaai27_active_v2_hotel_suite_large_pbd_ag_seed007",
+      "config": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_pbd_ag_seed007.yaml",
+      "config_sha256": "255c0daf4c8adb92d4768f6ba33464d731be9da309e7dae4ffdcb454870da2f6",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_pbd_ag_seed007.yaml --episode-id aaai27_active_v2_hotel_suite_large_pbd_ag_seed007",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "hotel_suite_large",
+      "method": "pbd_ag",
+      "seed": 17,
+      "episode_id": "aaai27_active_v2_hotel_suite_large_pbd_ag_seed017",
+      "config": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_pbd_ag_seed017.yaml",
+      "config_sha256": "9aab9d63115096f6be193989f1c481f7808c4205623df54b4de03da12a1a993e",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_pbd_ag_seed017.yaml --episode-id aaai27_active_v2_hotel_suite_large_pbd_ag_seed017",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "hotel_suite_large",
+      "method": "pbd_ag",
+      "seed": 27,
+      "episode_id": "aaai27_active_v2_hotel_suite_large_pbd_ag_seed027",
+      "config": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_pbd_ag_seed027.yaml",
+      "config_sha256": "3f60dc7683178d1b0735ed95aa9ffd66bd2dfe61f40a48c36f11a00d8c2dd695",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_pbd_ag_seed027.yaml --episode-id aaai27_active_v2_hotel_suite_large_pbd_ag_seed027",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "hotel_suite_large",
+      "method": "frontier",
+      "seed": 7,
+      "episode_id": "aaai27_active_v2_hotel_suite_large_frontier_seed007",
+      "config": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_frontier_seed007.yaml",
+      "config_sha256": "fc3bd6d593e0715a1f87a35009fcbc08df1ad6fc87622363d189235aa08c8e3c",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_frontier_seed007.yaml --episode-id aaai27_active_v2_hotel_suite_large_frontier_seed007",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "hotel_suite_large",
+      "method": "frontier",
+      "seed": 17,
+      "episode_id": "aaai27_active_v2_hotel_suite_large_frontier_seed017",
+      "config": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_frontier_seed017.yaml",
+      "config_sha256": "22a19cfe356ef00dc78d670ac346cd31dfea19dd7d865fbcba440dbd10d3654b",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_frontier_seed017.yaml --episode-id aaai27_active_v2_hotel_suite_large_frontier_seed017",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "hotel_suite_large",
+      "method": "frontier",
+      "seed": 27,
+      "episode_id": "aaai27_active_v2_hotel_suite_large_frontier_seed027",
+      "config": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_frontier_seed027.yaml",
+      "config_sha256": "720b31c68159a80d8a3bcaa61d998287280f9707c315551782a35b7fa4c9835e",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_frontier_seed027.yaml --episode-id aaai27_active_v2_hotel_suite_large_frontier_seed027",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "hotel_suite_large",
+      "method": "geometry_only",
+      "seed": 7,
+      "episode_id": "aaai27_active_v2_hotel_suite_large_geometry_only_seed007",
+      "config": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_geometry_only_seed007.yaml",
+      "config_sha256": "440a384a6385b4a5d8822ba00264ebbed7718520e3c9d445afec60e3f7fe84c2",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_geometry_only_seed007.yaml --episode-id aaai27_active_v2_hotel_suite_large_geometry_only_seed007",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "hotel_suite_large",
+      "method": "geometry_only",
+      "seed": 17,
+      "episode_id": "aaai27_active_v2_hotel_suite_large_geometry_only_seed017",
+      "config": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_geometry_only_seed017.yaml",
+      "config_sha256": "c571d3f54c6175b731c90e9465758be40ad3a16b0986828398e2a4e6f1b5c91a",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_geometry_only_seed017.yaml --episode-id aaai27_active_v2_hotel_suite_large_geometry_only_seed017",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "hotel_suite_large",
+      "method": "geometry_only",
+      "seed": 27,
+      "episode_id": "aaai27_active_v2_hotel_suite_large_geometry_only_seed027",
+      "config": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_geometry_only_seed027.yaml",
+      "config_sha256": "a2a92c8d03c6202ca40647f192e40fcfd63b0a088832b28005f83c09732b7fc6",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_geometry_only_seed027.yaml --episode-id aaai27_active_v2_hotel_suite_large_geometry_only_seed027",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "hotel_suite_large",
+      "method": "random",
+      "seed": 7,
+      "episode_id": "aaai27_active_v2_hotel_suite_large_random_seed007",
+      "config": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_random_seed007.yaml",
+      "config_sha256": "24e64b3283801ffdfe59eb2c102e9e3201898b6c549b64786148d0a4958eff86",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_random_seed007.yaml --episode-id aaai27_active_v2_hotel_suite_large_random_seed007",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "hotel_suite_large",
+      "method": "random",
+      "seed": 17,
+      "episode_id": "aaai27_active_v2_hotel_suite_large_random_seed017",
+      "config": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_random_seed017.yaml",
+      "config_sha256": "6c963fcc5507aeaec935765172f562725997287c4df84b9696a3933751d67998",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_random_seed017.yaml --episode-id aaai27_active_v2_hotel_suite_large_random_seed017",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "hotel_suite_large",
+      "method": "random",
+      "seed": 27,
+      "episode_id": "aaai27_active_v2_hotel_suite_large_random_seed027",
+      "config": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_random_seed027.yaml",
+      "config_sha256": "9449a599f0988818bddc965b7735ae932b8d53fa6a0a6cdd21532e79f729cfce",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_random_seed027.yaml --episode-id aaai27_active_v2_hotel_suite_large_random_seed027",
+      "requires_blip2_server": false
+    }
+  ]
+}

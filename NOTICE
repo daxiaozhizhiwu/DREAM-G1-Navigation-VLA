@@ -16,3 +16,15 @@ Third-party source, submodules, models, SDKs and assets remain subject to their
 own licenses. Model weights and hardware-specific runtime packages are not
 redistributed by this repository.
 
+Notable third-party components:
+
+  SAM 2: https://github.com/facebookresearch/sam2
+  Included as a pinned Git submodule; see that repository's LICENSE.
+
+  AnyGrasp SDK: https://github.com/graspnet/anygrasp_sdk
+  Included only as a pinned upstream reference plus project-side Python
+  integration. Machine-bound licenses, SDK binaries and model weights are not
+  redistributed; users must obtain them from the official project.
+
+  DREAM ROS 2 bridge assets retain the Apache-2.0 license stored at
+  src/dream_ros2_bridge/LICENSE.

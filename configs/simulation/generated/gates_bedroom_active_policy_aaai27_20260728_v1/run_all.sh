@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd /opt/DREAM
+
+echo '[baseline-matrix] aaai27_active_v1_gates_bedroom_pbd_ag_seed007'
+bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_pbd_ag_seed007.yaml --episode-id aaai27_active_v1_gates_bedroom_pbd_ag_seed007
+echo '[baseline-matrix] aaai27_active_v1_gates_bedroom_pbd_ag_seed017'
+bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_pbd_ag_seed017.yaml --episode-id aaai27_active_v1_gates_bedroom_pbd_ag_seed017
+echo '[baseline-matrix] aaai27_active_v1_gates_bedroom_pbd_ag_seed027'
+bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_pbd_ag_seed027.yaml --episode-id aaai27_active_v1_gates_bedroom_pbd_ag_seed027
+echo '[baseline-matrix] aaai27_active_v1_gates_bedroom_frontier_seed007'
+bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_frontier_seed007.yaml --episode-id aaai27_active_v1_gates_bedroom_frontier_seed007
+echo '[baseline-matrix] aaai27_active_v1_gates_bedroom_frontier_seed017'
+bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_frontier_seed017.yaml --episode-id aaai27_active_v1_gates_bedroom_frontier_seed017
+echo '[baseline-matrix] aaai27_active_v1_gates_bedroom_frontier_seed027'
+bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_frontier_seed027.yaml --episode-id aaai27_active_v1_gates_bedroom_frontier_seed027
+echo '[baseline-matrix] aaai27_active_v1_gates_bedroom_geometry_only_seed007'
+bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_geometry_only_seed007.yaml --episode-id aaai27_active_v1_gates_bedroom_geometry_only_seed007
+echo '[baseline-matrix] aaai27_active_v1_gates_bedroom_geometry_only_seed017'
+bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_geometry_only_seed017.yaml --episode-id aaai27_active_v1_gates_bedroom_geometry_only_seed017
+echo '[baseline-matrix] aaai27_active_v1_gates_bedroom_geometry_only_seed027'
+bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_geometry_only_seed027.yaml --episode-id aaai27_active_v1_gates_bedroom_geometry_only_seed027
+echo '[baseline-matrix] aaai27_active_v1_gates_bedroom_random_seed007'
+bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_random_seed007.yaml --episode-id aaai27_active_v1_gates_bedroom_random_seed007
+echo '[baseline-matrix] aaai27_active_v1_gates_bedroom_random_seed017'
+bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_random_seed017.yaml --episode-id aaai27_active_v1_gates_bedroom_random_seed017
+echo '[baseline-matrix] aaai27_active_v1_gates_bedroom_random_seed027'
+bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/gates_bedroom_active_policy_aaai27_20260728_v1/gates_bedroom_random_seed027.yaml --episode-id aaai27_active_v1_gates_bedroom_random_seed027

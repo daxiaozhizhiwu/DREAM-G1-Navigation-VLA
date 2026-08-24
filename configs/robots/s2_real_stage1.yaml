@@ -1,0 +1,212 @@
+# S2 real-robot stage-1 contract, measured on 2026-07-30.
+#
+# Stage 1 permits read-only mapping and coarse semantic perception.  It does
+# not authorize autonomous fine-grained inspection or chassis motion.
+
+schema_version: dream_s2_real/v1
+deployment_stage: coarse_mapping_no_motion
+motion_authorized: false
+
+hosts:
+  dream_gpu: 10.11.32.63
+  bridge_laptop: 10.11.32.179
+  s2_controller: 192.168.127.10
+  ssh_user: fq
+
+network:
+  controller_interface: enp0s31f6
+  controller_host_cidr: 192.168.127.100/24
+  laptop_wifi_interface: wlp2s0
+  gpu_wifi_interface: wlxfc221c100c12
+  ros_domain_controller_side: 0
+  ros_domain_gpu_side: 44
+  transport_boundary: application_allowlist
+  no_proxy_hosts:
+    - 10.11.32.179
+    - 192.168.127.10
+  transparent_dual_nic_dds: false
+
+authority:
+  navigation_repository: /home/dream/nav2
+  navigation_git_commit: fbe0e4a7491de35552fab13fea1279d2db43822e
+  navigation_owns:
+    - mapping
+    - localization
+    - map_to_odom_to_base_link
+    - planning
+    - control
+    - recovery
+    - chassis_command
+  dream_owns:
+    - semantic_mapping
+    - coarse_fixture_confirmation
+    - persistent_graph
+    - selective_vlm
+    - inspection_queue
+    - high_level_navigation_goals
+  forbidden_dream_publishers:
+    - /cmd_vel
+    - /s2_nav2/cmd_vel_raw
+    - /s2_nav2/cmd_vel_smoothed
+    - /s2_nav2/cmd_vel
+    - /move/ManualMoveCmd
+    - /move/AutoMoveCmd
+
+navigation:
+  action_name: /navigate_to_pose
+  goal_frame: map
+  adapter_url: http://10.11.32.179:5102
+  require_explicit_frame_id: true
+  require_map_session_id: true
+  map_topic: /s2_lidar_slam/map
+  adapted_odom_topic: /s2_lidar_slam/odom
+  live_map_resolution_m: 0.05
+  preview_motion_enabled: false
+
+camera:
+  device_model: controller_integrated_rgb_sparse_depth
+  # The production S2 camera is rigidly mounted.  Inspection viewpoints can
+  # therefore change only through chassis/base yaw, never a camera pan/tilt.
+  mount_fixed: true
+  pan_tilt_available: false
+  inspection_base_yaw_only: true
+  rgb_topic: /driver/camera/camera_front/image/Data
+  point_cloud_topic: /driver/camera/camera_front/point_cloud/Data
+  frame_id: camera_front
+  image_width: 640
+  image_height: 400
+  rgb_encoding: bgr8
+  nominal_rgb_hz: 24.5
+  nominal_cloud_hz: 25.8
+  nominal_cloud_points: 2130
+  intrinsics_source: /driver/camera/GetCameraInfo depth_map_intrinsic
+  K:
+    - [393.21017456, 0.0, 318.47058105]
+    - [0.0, 392.78759766, 196.82644653]
+    - [0.0, 0.0, 1.0]
+  distortion_model: plumb_bob
+  distortion:
+    - -0.0413818695
+    - 0.0460656248
+    - -0.0012548822
+    - 0.0005590498
+    - 0.0
+  point_axes: optical_right_down_forward
+  rgb_cloud_projection:
+    status: provisional_pass
+    audit_sample: DREAM/audits/s2_live_20260730/rgb_cloud_pair_a
+    matched_source_delta_sec: 0.0
+    projected_in_bounds: 2113
+    input_points: 2114
+  T_base_camera_service_candidate:
+    translation_m: [0.3436000049, 0.0, 0.1990000010]
+    quaternion_xyzw:
+      [-0.4984046677, -0.5022562209, -0.5041604517, -0.4951299978]
+    physically_revalidated: false
+  timestamp_policy:
+    pair_in_controller_time_first: true
+    restamp_after_pairing: true
+    controller_clock_offset_sec_observed: 10431947.73
+  standardization:
+    enabled: true
+    autostart: false
+    standardized_frame_id: camera_front_optical
+    max_source_pair_delta_sec: 0.02
+    source_queue_size: 40
+    max_publish_hz: 2.0
+    depth_encoding: 32FC1
+    depth_unit: meter
+    invalid_depth: nan
+    depth_completion: false
+    min_depth_m: 0.10
+    max_depth_m: 5.50
+    output_topics:
+      rgb: /dream/s2/camera/color/image_raw
+      depth: /dream/s2/camera/aligned_depth_to_color/image_raw
+      camera_info: /dream/s2/camera/color/camera_info
+      points: /dream/s2/camera/depth/color/points
+      pair_audit: /dream/s2/camera/pair_audit
+
+relay:
+  pose_udp_port: 56010
+  map_tcp_port: 56012
+  camera_tcp_port: 56020
+  regular_camera_fps: 2.0
+  regular_width: 640
+  regular_height: 400
+  max_regular_bandwidth_mbps: 5.0
+  raw_lidar_over_wifi: false
+  raw_rgb_dds_over_wifi: false
+  camera_tcp:
+    enabled: true
+    autostart: false
+    sender_target_host: 10.11.32.63
+    receiver_bind_host: 0.0.0.0
+    receiver_allowed_peer_ip: 10.11.32.179
+    port: 56020
+    send_fps: 2.0
+    # Field evidence on the 100-Mbit controller path:
+    # on-demand 20/20 pairs at 2.085 Hz and 41.19 Mbit/s, versus continuous
+    # subscription at 0.35 Hz and 98.29 Mbit/s.
+    subscription_mode: on_demand
+    subscription_period_sec: 0.5
+    subscription_timeout_sec: 0.4
+    # Evaluate the latest already-received map->base_link TF before opening a
+    # high-bandwidth raw-camera subscription window.  The first window and a
+    # periodic refresh are unconditional; otherwise base motion is required.
+    keyframe_gate:
+      enabled: true
+      min_translation_m: 0.10
+      min_yaw_deg: 8.0
+      force_interval_sec: 2.0
+    jpeg_quality: 80
+    depth_png_compression: 3
+    max_header_bytes: 131072
+    max_payload_bytes: 2097152
+    max_packet_bytes: 300000
+    connect_timeout_sec: 3.0
+    send_timeout_sec: 3.0
+    reconnect_delay_sec: 1.0
+    # Raw RGB may pause for tens of seconds on the measured 100-Mbit controller
+    # link.  Keep partial-frame timeout strict, but do not treat source silence
+    # as a malformed TCP frame.
+    idle_timeout_sec: 60.0
+    partial_frame_timeout_sec: 2.0
+    keepalive_idle_sec: 10
+    keepalive_interval_sec: 3
+    keepalive_count: 3
+    output_depth_encoding: 32FC1
+    output_depth_unit: meter
+    output_invalid_depth: nan
+    nav_binding:
+      required: true
+      source_session_state_file: /tmp/dream_s2_nav_source_session_state.json
+      receiver_session_state_topic: /s2_relay/session_state
+      global_frame: map
+      base_frame: base_link
+      max_pose_capture_delta_sec: 0.10
+    output_topics:
+      rgb: /s2_relay/color/image_raw
+      depth: /s2_relay/depth/image_rect_raw
+      camera_info: /s2_relay/color/camera_info
+      pair_audit: /s2_relay/camera_audit
+      capture_odom: /s2_relay/capture_odom
+
+capabilities:
+  lidar_mapping: true
+  nav2_preview: true
+  coarse_rgb_sparse_depth_mapping: true
+  coarse_fixture_confirmation: true
+  fine_grained_inspection: false
+  autonomous_fixture_centered_viewpoint: false
+  limitation: >-
+    The current camera is mounted near floor height.  Its RGB and sparse
+    camera cloud are aligned, but tabletop fine objects are often outside a
+    useful close-view geometry.  Stage 1 therefore validates coarse autonomous
+    mapping only.
+
+safety:
+  physical_estop_required_for_motion_tests: true
+  collision_command_chain_revalidation_required: true
+  preview_fallback_must_not_change_parking: true
+  health_requires_map_tf_lifecycle_action: true

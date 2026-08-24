@@ -1,0 +1,54 @@
+schema_version: dream/navigation-map-inspection-viewpoints/v2
+frame_id: navigation_map
+bundle_id: g1_reviewed_coarse_20260814_mapnav105931_rev0002
+bundle_path: /opt/DREAM/configs/demo/g1_reviewed_coarse_20260814_mapnav105931_rev0002.json
+bundle_sha256: 711823ba6f8d414d3af1c0bbc12f33290995874dd73cb8053a193b8b33da5360
+navigation_map:
+  map_id: sha256:1b095c40c616
+  content_sha256: 1b095c40c61684f7b5adec211956f19d5b6b5851aa73e4bdb64778c4dc53e4d8
+  frame_id: map
+  frame_semantics: operator-approved LiDAR navigation OccupancyGrid
+  yaml: /opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v2.yaml
+  pgm: /opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v2.pgm
+  resolution_m: 0.05000000074505806
+  origin:
+  - -14.407943524881969
+  - -9.224251875608925
+  - 0
+  mode: trinary
+  negate: 0
+  occupied_thresh: 0.65
+  free_thresh: 0.196
+  g1map: /opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v2.g1map.json
+  g1map_sha256: c7b118d25bb97d0839dc435304e948f8597e9a2843912c830f0653792337ef50
+  g1map_format: g1pilot-editable-map-v1
+  g1map_anchor_pose:
+  - 0.8112455261196648
+  - -0.2542833132826328
+  - 2.2573946114355783
+  robot_radius_m: 0.3
+requirements:
+  table_1: 1
+  table_2: 1
+operator_reviewed: true
+created_at: '2026-08-14T13:18:47+08:00'
+updated_at: '2026-08-14T13:21:16+08:00'
+viewpoints:
+  table_1:
+  - viewpoint_id: table_1::navigation_fixed_01
+    navigation_goal_xyt:
+    - -9.1359
+    - -0.0708
+    - 3.11174752338069
+    yaw_deg: 178.29
+    fixed_orientation: true
+    source: operator_click_on_bound_lidar_navigation_map
+  table_2:
+  - viewpoint_id: table_2::navigation_fixed_01
+    navigation_goal_xyt:
+    - -2.8589
+    - 0.6193
+    - 0.5651376117957639
+    yaw_deg: 32.38
+    fixed_orientation: true
+    source: operator_click_on_bound_lidar_navigation_map

@@ -1,0 +1,38 @@
+schema_version: dream/reviewed-inspection-viewpoints/v1
+frame_id: reviewed_map
+bundle_id: g1_reviewed_coarse_20260812_rev0002
+bundle_path: /opt/DREAM/configs/demo/g1_reviewed_coarse_20260812_rev0002.json
+bundle_sha256: 5d130268219c39bfbf68f909cc74497001d0b52b9ef2651fcb21d0a0fa379250
+requirements:
+  table_1: 2
+  table_2: 1
+operator_reviewed: true
+created_at: '2026-08-13T17:28:36+08:00'
+updated_at: '2026-08-13T17:30:27+08:00'
+viewpoints:
+  table_1:
+  - viewpoint_id: table_1::reviewed_fixed_01
+    reviewed_goal_xyt:
+    - -10.9345
+    - 2.2358
+    - -1.6364207066698835
+    yaw_deg: -93.76
+    fixed_orientation: true
+    source: operator_map_click_or_numeric_review
+  - viewpoint_id: table_1::reviewed_fixed_02
+    reviewed_goal_xyt:
+    - -8.9937
+    - 1.3433
+    - -3.0897563748055616
+    yaw_deg: -177.03
+    fixed_orientation: true
+    source: operator_map_click_or_numeric_review
+  table_2:
+  - viewpoint_id: table_2::reviewed_fixed_01
+    reviewed_goal_xyt:
+    - -2.6604
+    - 1.8297
+    - 0.26878070480712674
+    yaw_deg: 15.4
+    fixed_orientation: true
+    source: operator_map_click_or_numeric_review

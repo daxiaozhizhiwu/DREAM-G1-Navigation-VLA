@@ -1,0 +1,87 @@
+# G1 + RealSense candidate for the camera mount used on 2026-07-31.
+#
+# IMPORTANT:
+# - roll/pitch and base_to_camera.z were estimated from two independent
+#   post-remount RGB-D mapping runs and passed run-stratified held-out checks;
+# - base_to_camera.x/y and yaw remain the nominal mounting assumptions because
+#   an unmarked floor does not make them observable;
+# - use this file for a fresh, no-motion Rerun smoke test only until x/y/yaw
+#   are physically measured or recovered by a camera-LiDAR target calibration;
+# - never resume a map created with the previous extrinsic.
+
+ros:
+  domain_id: 50
+  rmw_implementation: rmw_cyclonedds_cpp
+
+topics:
+  rgb: /camera/camera/color/image_raw
+  depth: /camera/camera/aligned_depth_to_color/image_raw
+  camera_info: /camera/camera/color/camera_info
+  odom:
+    - /localization/odom
+    - /low_fre/odom
+    - /odom
+
+frames:
+  map_frame: map
+  base_frame: base_link
+  camera_frame: camera_color_optical_frame
+
+camera:
+  depth_unit: 0.001
+  target_height: 360
+  target_width: 640
+  max_sync_delta_sec: 0.25
+
+calibration:
+  status: live_no_motion_validated_floor_observable_candidate
+  application_scope: fresh_manual_mapping_without_cross_sensor_navigation
+  source_runs:
+    - g1_manual_20260731_153900
+    - g1_manual_20260731_155941
+  audit: debug/g1_live_mapping/g1_manual_20260731_155941/calibration/g1_ground_joint_20260731/g1_ground_extrinsic_audit.json
+  estimated:
+    - gravity_alignment_roll_pitch
+    - base_to_camera_translation_z
+  not_observable_from_unmarked_floor:
+    - yaw_about_gravity
+    - base_frame_translation_x
+    - base_frame_translation_y
+  cross_run_uncertainty:
+    gravity_alignment_half_difference_deg: 1.335
+    base_to_camera_z_half_difference_m: 0.003277
+  live_no_motion_smoke:
+    run: g1_extrinsic_smoke_20260731_164452
+    accepted_floor_frames: 11
+    passed_floor_frames: 11
+    ground_normal_error_p95_deg: 3.495
+    ground_z_median_m: -0.00340
+    ground_z_rms_median_m: 0.01311
+    camera_height_error_p95_m: 0.02929
+  physically_validated_complete_6dof: false
+
+# T_robot_center_camera_optical.
+extrinsics:
+  base_to_camera:
+    matrix:
+      - [0.005793548692345232, -0.8522542576936557, 0.5230957035157002, 0.25]
+      - [-0.999813441871084, -0.014575688625417773, -0.01267401889659928, 0.0]
+      - [0.018425966662455284, -0.5229246882144032, -0.8521797076957555, 0.5578047920541869]
+      - [0.0, 0.0, 0.0, 1.0]
+
+mapping:
+  min_depth: 0.25
+  max_depth: 3.5
+  voxel_resolution: 0.05
+  grid_resolution: 0.05
+  ground_max_height: 0.12
+  obs_min_height: 0.18
+  obs_max_height: 1.80
+  obs_min_density: 3
+  pad_obstacles: 0.20
+
+keyframes:
+  min_frame_period_sec: 0.8
+  keyframe_min_translation_m: 0.06
+  keyframe_min_yaw_deg: 8.0
+  force_every_sec: 4.0

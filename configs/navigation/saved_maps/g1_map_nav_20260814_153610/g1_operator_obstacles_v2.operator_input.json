@@ -1,0 +1,45 @@
+{
+  "schema_version": "dream/operator-navigation-map-edits/v2",
+  "source_map_pgm_sha256": "4c63e0c292094733d2c377ce3bba15b50d46fdb8b3ac6dd6d8bce9201cecb7c5",
+  "source_raster_size": [338, 374],
+  "source_annotation": "/home/dream/.codex/attachments/705c3667-939f-4432-a770-fa0efa379f42/codex-clipboard-59d54048-28b7-484a-a78e-55c9ced1f75e.png",
+  "display_registration": {
+    "screenshot_map_origin_xy": [544, 202],
+    "screenshot_to_rendered_map_scale": 0.73925,
+    "rendered_map_scale_from_pgm": 3,
+    "registration_score": 0.59808755
+  },
+  "edits": [
+    {
+      "edit_id": "operator_red_missing_obstacle_left_01",
+      "operation": "set_occupied",
+      "evidence": "operator red polyline marking a missing left-side corridor obstacle",
+      "pgm_polyline_row_column": [[196, 164], [201, 176], [200, 185], [183, 191], [169, 199]],
+      "thickness_cells": 3
+    },
+    {
+      "edit_id": "operator_red_missing_obstacle_right_01",
+      "operation": "set_occupied",
+      "evidence": "operator red polyline marking a missing right-side corridor obstacle",
+      "pgm_polyline_row_column": [[198, 228], [183, 232], [170, 238], [158, 241], [143, 248]],
+      "thickness_cells": 3
+    },
+    {
+      "edit_id": "operator_red_missing_obstacle_upper_01",
+      "operation": "set_occupied",
+      "evidence": "operator red marking of a short missing obstacle near the upper corridor",
+      "pgm_polyline_row_column": [[129, 225], [131, 229], [136, 236]],
+      "thickness_cells": 3
+    },
+    {
+      "edit_id": "operator_red_table2_full_round_obstacle_01",
+      "operation": "set_occupied",
+      "evidence": "operator red table2 center corrected by screenshot registration; radius uses reviewed 0.87 m round-table diameter",
+      "pgm_circle": {
+        "center_row": 252,
+        "center_column": 194,
+        "radius_cells": 9
+      }
+    }
+  ]
+}

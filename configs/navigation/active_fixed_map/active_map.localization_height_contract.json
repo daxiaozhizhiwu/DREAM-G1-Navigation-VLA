@@ -1,0 +1,31 @@
+{
+  "schema_version": "dream/g1-fixed-map-localization-height-contract/v1",
+  "map_yaml": "/opt/DREAM/configs/navigation/active_fixed_map/active_map.yaml",
+  "map_pgm_sha256": "796477878ed00c68a4c3c4b3543078ce25be01dc60c344d2a7c3c1dcc15994fe",
+  "map_builder": {
+    "algorithm": "DynamicOccupancyMap",
+    "source_sha256": "42442a533af9628f4b7c7670b6be57fde3aa0228544d07bad3380b0d894b42e5",
+    "input_frame": "floor-aligned FAST-LIO map",
+    "base_obstacle_height_m": [0.1, 0.8],
+    "overhang_height_m": [0.35, 1.6],
+    "overhang_inflation_m": 0.1,
+    "output_occupancy": "union of confirmed base and overhang occupied cells"
+  },
+  "live_localization": {
+    "input_frame": "current-scan /cloud_registered_world_nav already floor-aligned by the live FAST-LIO calibration; inverted through same-stamp odometry",
+    "transport_native_z_m": "unclipped compact current FAST-LIO world scan",
+    "floor_aligned_height_equation": "h=z_world; no hard-coded torso-to-lidar transform",
+    "matching_height_m": [0.1, 1.6],
+    "planar_x_equation": "p_local=R(yaw_odom+pi)^T*(p_world-t_odom)",
+    "planar_y_equation": "same-stamp odom inversion; pi converts torso +X to physical chest-forward",
+    "configuration": "/opt/dream-workspace/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/src/g1_hybrid_localization/config/hybrid_2d_localization.yaml",
+    "configuration_sha256": "7faf68e7a4b29f907aebe4ee1bec06af28e610e788fc9dec54917ceb545a613e"
+  },
+  "live_audit_2026_08_17": {
+    "static_transform": "torso_link<-mid360_real_frame xyz=(0.0002835,0.00003,0.40618)m rpy=(0,2.30,180)deg",
+    "full_static_transform_xy_nearest_neighbor_within_0_20_m_ratio": 0.842,
+    "uncorrected_xy_nearest_neighbor_within_0_20_m_ratio": 0.56,
+    "corrected_matching_points_per_frame_typical": [2300, 2400],
+    "status": "legacy fixed-transform path superseded by live FAST-LIO world-cloud inversion; physical-forward yaw verified by front/back wall sectors and motion test"
+  }
+}

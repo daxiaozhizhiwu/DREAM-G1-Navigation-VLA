@@ -1,0 +1,100 @@
+ros:
+  domain_id: 50
+  rmw_implementation: rmw_cyclonedds_cpp
+topics:
+  rgb: /camera/camera/color/image_raw
+  depth: /camera/camera/aligned_depth_to_color/image_raw
+  camera_info: /camera/camera/color/camera_info
+  odom:
+  - /localization/odom
+  - /low_fre/odom
+  - /odom
+frames:
+  map_frame: map
+  base_frame: base_footprint
+  camera_frame: camera_color_optical_frame
+camera:
+  depth_unit: 0.001
+  target_height: 360
+  target_width: 640
+  max_sync_delta_sec: 0.25
+calibration:
+  status: field_validated_charuco_handeye_plus_ground_candidate
+  application_scope: fresh_empty_map_no_motion_smoke_then_manual_teleop_mapping
+  source_run: g1_charuco_extrinsic_calibration_20260812_094810
+  source_data: /opt/DREAM/debug/g1_charuco_extrinsic_calibration_20260812_094810/capture
+  audit: /opt/DREAM/debug/g1_charuco_extrinsic_calibration_20260812_094810/capture/solution/charuco_ground_extrinsic_audit.json
+  board:
+    squares_x: 6
+    squares_y: 4
+    square_length_m: 0.03
+    marker_length_m: 0.022
+    dictionary: DICT_4X4_50_ids_0_to_11
+    legacy_pattern: true
+  acquisition:
+    accepted_samples: 8
+    translation_span_xy_m: 0.8012314355026975
+    yaw_span_deg: 94.10115511076528
+    reprojection_rms_px_max: 0.48261204398270335
+    rgb_pose_delta_sec_max: 0.05386066436767578
+  handeye:
+    method: PARK_with_HORAUD_consensus
+    fixed_board_translation_max_m: 0.10311303107207029
+    fixed_board_rotation_max_deg: 1.619716238257484
+    leave_one_out_x_std_m: 0.010607288646226608
+    leave_one_out_y_std_m: 0.021897299325275992
+    leave_one_out_yaw_std_deg: 2.774038726414759
+  ground_validation:
+    audit: /opt/DREAM/debug/g1_charuco_extrinsic_calibration_20260812_094810/capture/solution/ground_refinement/g1_ground_extrinsic_audit.json
+    audit_sha256: 0abfca0c31866bbfe7cd654a898f97f94d069dc13062efc5b26b0dccaebfc7cf
+    decision: offline_validated_candidate_not_applied
+    training_robust_frames: 3
+    held_out_frames: 2
+    held_out_normal_error_p95_deg: 1.6534165858080065
+    held_out_height_error_p95_m: 0.011238531550829555
+    held_out_ground_rms_median_m: 0.010221115899148165
+    observed_camera_height_m: 1.304390732395894
+  physically_validated_complete_6dof: false
+  formal_acceptance_blocker: no independent surveyed base_T_board or camera optical-center
+    measurement
+  runtime_pose_contract:
+    source_topic: /localization/odom
+    source_frame_id: map
+    source_reported_child_frame_id: torso_link
+    source_numeric_frame_id: dummy
+    published_child_frame_id: base_footprint
+    projection: full_6dof_source_pose_preserved
+extrinsics:
+  base_to_camera:
+    matrix:
+    - - -0.09599170166408313
+      - 0.7662447848323456
+      - -0.6353381170123418
+      - -0.19206810026521556
+    - - 0.9951414499376038
+      - 0.059840848730612906
+      - -0.07818291014840517
+      - 0.06537026910210339
+    - - -0.02188807501130457
+      - -0.6397562055505123
+      - -0.7682661710838957
+      - 1.2623604241879218
+    - - 0.0
+      - 0.0
+      - 0.0
+      - 1.0
+mapping:
+  min_depth: 0.25
+  max_depth: 3.5
+  voxel_resolution: 0.05
+  grid_resolution: 0.05
+  ground_max_height: 0.12
+  obs_min_height: 0.18
+  obs_max_height: 1.8
+  obs_min_density: 3
+  pad_obstacles: 0.2
+keyframes:
+  min_frame_period_sec: 0.8
+  keyframe_min_translation_m: 0.06
+  keyframe_min_yaw_deg: 8.0
+  force_every_sec: 4.0

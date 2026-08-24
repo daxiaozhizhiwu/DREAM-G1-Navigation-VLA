@@ -1,0 +1,78 @@
+{
+  "schema_version": "dream/operator-navigation-map-edit-report/v1",
+  "status": "PASS",
+  "source_yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/lidar_nav_map_latest.yaml",
+  "source_pgm_sha256": "2c8a576e5396a0a0a2d6ce87963890fbfd89077098f2a7e64fd5c1e6954a83a1",
+  "output_yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v1.yaml",
+  "output_pgm": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v1.pgm",
+  "output_sidecar": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v1.g1map.json",
+  "output_preview": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v1.review_preview.png",
+  "output_sha256": {
+    "yaml": "c8053558820640ac099c14a2da9a16e205532073c95317449379fe1a84c95ee1",
+    "pgm": "37cae7114d04366dce1312a1958f9699e76ee111e3f00eca69bda095192b30bc",
+    "sidecar": "e5d2b7013b87e07f5c9b8bd69056e5d6db449575f2d2eebdbf0766450103b022"
+  },
+  "dimensions": [
+    372,
+    352
+  ],
+  "resolution_m": 0.05000000074505806,
+  "changes": [
+    {
+      "edit_id": "operator_marked_door_01",
+      "changed_cells": 85,
+      "prior_value_counts": {
+        "0": 84,
+        "205": 1,
+        "254": 170
+      },
+      "output_value": 254,
+      "pgm_rectangle_inclusive": {
+        "row_min": 116,
+        "row_max": 132,
+        "column_min": 114,
+        "column_max": 128
+      },
+      "world_bounds_xy_m": [
+        -8.707943439483643,
+        1.725748222321272,
+        -7.957943428307772,
+        2.575748234987259
+      ],
+      "evidence": "operator annotated the blue rectangle as a physically traversable doorway"
+    },
+    {
+      "edit_id": "operator_marked_glass_01",
+      "changed_cells": 134,
+      "prior_value_counts": {
+        "0": 40,
+        "205": 27,
+        "254": 107
+      },
+      "output_value": 0,
+      "pgm_rectangle_inclusive": {
+        "row_min": 97,
+        "row_max": 99,
+        "column_min": 124,
+        "column_max": 181
+      },
+      "world_bounds_xy_m": [
+        -8.207943432033062,
+        3.375748246908188,
+        -5.3079433888196945,
+        3.525748249143362
+      ],
+      "evidence": "operator annotated the red segment as glass and therefore non-traversable"
+    }
+  ],
+  "changed_to_known_free_cells": 85,
+  "changed_to_occupied_cells": 134,
+  "post_edit_safety_0_30m": {
+    "safe_cells": 15424,
+    "components": 14,
+    "largest_component_cells": 13167,
+    "second_component_cells": 2046
+  },
+  "operator_reviewed_full_map": false,
+  "navigation_dispatch_approved": false
+}

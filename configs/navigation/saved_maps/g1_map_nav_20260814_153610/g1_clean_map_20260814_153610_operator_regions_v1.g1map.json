@@ -1,0 +1,86 @@
+{
+  "format": "g1pilot-editable-map-v1",
+  "frame_id": "map",
+  "anchor_pose": [
+    -1.0015331905192402,
+    -2.086301744931489,
+    0.9844157792435737
+  ],
+  "anchor_semantics": "authoritative_final_map_nav_pose_at_snapshot_save; metadata_reference_only_for_fixed-map auto-relocalization",
+  "source_run": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_153610",
+  "operator_reviewed": false,
+  "operator_reviewed_regions": true,
+  "source_map_yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/lidar_nav_map_latest.yaml",
+  "source_map_pgm_sha256": "1b123ea555af7e7a39732902ad8017cd2a039b7a9bbc1f56fbb4195cc32bdfce",
+  "operator_edits": [
+    {
+      "edit_id": "operator_green_passable_01",
+      "operation": "set_known_free",
+      "evidence": "operator marked the first green rectangle as physically traversable",
+      "pgm_rectangle_inclusive": {
+        "row_min": 83,
+        "row_max": 105,
+        "column_min": 250,
+        "column_max": 261
+      },
+      "output_value": 254,
+      "changed_cells": 223,
+      "prior_value_counts": {
+        "0": 223,
+        "254": 53
+      },
+      "world_bounds_xy_m": [
+        4.393756831915056,
+        8.51711724528414,
+        4.993756840855752,
+        9.667117262420476
+      ]
+    },
+    {
+      "edit_id": "operator_green_passable_02",
+      "operation": "set_known_free",
+      "evidence": "operator marked the second green rectangle as physically traversable",
+      "pgm_rectangle_inclusive": {
+        "row_min": 129,
+        "row_max": 140,
+        "column_min": 228,
+        "column_max": 245
+      },
+      "output_value": 254,
+      "changed_cells": 58,
+      "prior_value_counts": {
+        "0": 58,
+        "254": 158
+      },
+      "world_bounds_xy_m": [
+        3.2937568155237784,
+        6.767117219207108,
+        4.1937568289348235,
+        7.367117228147805
+      ]
+    },
+    {
+      "edit_id": "operator_red_non_traversable_01",
+      "operation": "set_occupied",
+      "evidence": "operator marked the red rectangle as physically non-traversable",
+      "pgm_rectangle_inclusive": {
+        "row_min": 125,
+        "row_max": 135,
+        "column_min": 215,
+        "column_max": 225
+      },
+      "output_value": 0,
+      "changed_cells": 58,
+      "prior_value_counts": {
+        "0": 63,
+        "254": 58
+      },
+      "world_bounds_xy_m": [
+        2.6437568058380236,
+        7.017117222932399,
+        3.1937568140336623,
+        7.567117231128037
+      ]
+    }
+  ]
+}

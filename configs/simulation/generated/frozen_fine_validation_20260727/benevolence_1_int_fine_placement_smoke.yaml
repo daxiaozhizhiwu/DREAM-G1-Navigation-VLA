@@ -1,0 +1,11 @@
+extends: ../../benevolence_1_int_full_pipeline.yaml
+
+experiment:
+  name: benevolence_1_int_fine_placement_smoke
+
+simulation:
+  seed: 7
+  num_frames: 8
+
+evaluation:
+  pose_seed: 7

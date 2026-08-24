@@ -1,0 +1,289 @@
+{
+  "schema_version": "dream/supp-active-inspection-matrix/v1",
+  "scene": "hotel_suite_large",
+  "development_smoke_seed": 31,
+  "formal_held_out_seeds": [
+    37,
+    47,
+    57,
+    67,
+    77
+  ],
+  "policies": {
+    "combined": {
+      "fixture_target_policy": "dream",
+      "fixture_priority_enabled": true,
+      "definition": "0.8 graph-state uncertainty + 0.2 proximity"
+    },
+    "uncertainty_only": {
+      "fixture_target_policy": "uncertainty_only",
+      "fixture_priority_enabled": true,
+      "definition": "graph-state uncertainty only"
+    },
+    "proximity_only": {
+      "fixture_target_policy": "geometry_only",
+      "fixture_priority_enabled": true,
+      "definition": "proximity only"
+    },
+    "frontier_only": {
+      "fixture_target_policy": "geometry_only",
+      "fixture_priority_enabled": false,
+      "definition": "standard frontier exploration; fixture inspection disabled"
+    }
+  },
+  "formal_budgets": {
+    "semantic_keyframes": 300,
+    "path_length_m": 75.0,
+    "coarse_vlm_calls": 0,
+    "fine_inspection_transactions": 6
+  },
+  "base_config": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v2/hotel_suite_large_pbd_ag_seed007.yaml",
+  "base_config_sha256": "255c0daf4c8adb92d4768f6ba33464d731be9da309e7dae4ffdcb454870da2f6",
+  "source_sha256": {
+    "live_mapper": "ffc1681d27776775ad05ba95be1a5273a04f08cbccf51964ece7958de386207e",
+    "runner": "7c05d70f4ca4669f3180e854e30f0c055e7520f2a5a352ac7fa0a5f718eea846",
+    "fine_worker": "8bd7472de2df49fa0686326658773edce26b37d692879343da31f0474733f19b"
+  },
+  "records": [
+    {
+      "phase": "smoke",
+      "scene": "hotel_suite_large",
+      "policy": "combined",
+      "seed": 31,
+      "episode_id": "aaai27_supp_active_v1_smoke_r2_hotel_suite_large_combined_seed031",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_smoke_combined_seed031.yaml",
+      "config_sha256": "132d713939a331c845c2ee1e7e8e29f703ca2375314d11ef3fb35b17c87195dc",
+      "normalized_fairness_sha256": "245acc5cb934d277a612202076faa3e9ab7c732e7ef276d723acf67f805c99a5"
+    },
+    {
+      "phase": "smoke",
+      "scene": "hotel_suite_large",
+      "policy": "uncertainty_only",
+      "seed": 31,
+      "episode_id": "aaai27_supp_active_v1_smoke_r2_hotel_suite_large_uncertainty_only_seed031",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_smoke_uncertainty_only_seed031.yaml",
+      "config_sha256": "dc751c4ffe791589d4f2b0ea2f567fb6f161fc0d95f17ca56fd0291bfaed15a3",
+      "normalized_fairness_sha256": "245acc5cb934d277a612202076faa3e9ab7c732e7ef276d723acf67f805c99a5"
+    },
+    {
+      "phase": "smoke",
+      "scene": "hotel_suite_large",
+      "policy": "proximity_only",
+      "seed": 31,
+      "episode_id": "aaai27_supp_active_v1_smoke_r2_hotel_suite_large_proximity_only_seed031",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_smoke_proximity_only_seed031.yaml",
+      "config_sha256": "4ab1bade9c5e5165cbb2cb588273f3a8be04aca292f108ec28d6ed9cdcf77adf",
+      "normalized_fairness_sha256": "245acc5cb934d277a612202076faa3e9ab7c732e7ef276d723acf67f805c99a5"
+    },
+    {
+      "phase": "smoke",
+      "scene": "hotel_suite_large",
+      "policy": "frontier_only",
+      "seed": 31,
+      "episode_id": "aaai27_supp_active_v1_smoke_r2_hotel_suite_large_frontier_only_seed031",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_smoke_frontier_only_seed031.yaml",
+      "config_sha256": "d1c613ac76bcaff22670d6b54183357e7b28145dc104dab93b22b9fe5b4a32e4",
+      "normalized_fairness_sha256": "245acc5cb934d277a612202076faa3e9ab7c732e7ef276d723acf67f805c99a5"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "combined",
+      "seed": 37,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_combined_seed037",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_combined_seed037.yaml",
+      "config_sha256": "4b11fdf21471fad5667f69fc3be230801e623827aeb0e6d27389d13f51b29b09",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "uncertainty_only",
+      "seed": 37,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_uncertainty_only_seed037",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_uncertainty_only_seed037.yaml",
+      "config_sha256": "1a09dd89523ba4f9053ed9590e8be141fd301aa21fc4e4a032682cb90a6ec0ae",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "proximity_only",
+      "seed": 37,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_proximity_only_seed037",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_proximity_only_seed037.yaml",
+      "config_sha256": "331b92e594b403783d7ffb0e7cfd6f44cad9362fde1308d2921185a0e358437c",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "frontier_only",
+      "seed": 37,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_frontier_only_seed037",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_frontier_only_seed037.yaml",
+      "config_sha256": "40e8fd5820f552ae055b9bdbd4855f05344f315255cd954505d4866b1a0c4ed3",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "combined",
+      "seed": 47,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_combined_seed047",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_combined_seed047.yaml",
+      "config_sha256": "85533c7832f1c3802e5a0c92050e2258aa730ad950fc3ef8f6413dc81e4dfdb5",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "uncertainty_only",
+      "seed": 47,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_uncertainty_only_seed047",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_uncertainty_only_seed047.yaml",
+      "config_sha256": "520a5fb0f859f5cf481794535d0e779edfac6f6122c89bd78a765cfed3b7dfd4",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "proximity_only",
+      "seed": 47,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_proximity_only_seed047",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_proximity_only_seed047.yaml",
+      "config_sha256": "222e626d2d1277b308fecf45016162d92266eb8f03f9ec7f06dc2e5199350de5",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "frontier_only",
+      "seed": 47,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_frontier_only_seed047",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_frontier_only_seed047.yaml",
+      "config_sha256": "a5c8508f9f269ace6cfc7ba4ece971c5abbbb61d68786348984dfd6e0e66177b",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "combined",
+      "seed": 57,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_combined_seed057",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_combined_seed057.yaml",
+      "config_sha256": "50f5408aff62cd3fc6b21314565664612e18e584dd3ae68923401e3b4c2d7e5c",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "uncertainty_only",
+      "seed": 57,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_uncertainty_only_seed057",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_uncertainty_only_seed057.yaml",
+      "config_sha256": "3f4b873f05f1734c2f20bd8a0a5a76d57da2286a82e7f0bfba8bf34939cf935e",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "proximity_only",
+      "seed": 57,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_proximity_only_seed057",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_proximity_only_seed057.yaml",
+      "config_sha256": "c1f0e416474abced59a1ea166e53c082d32ebb3dc74d27ccc21276136417f350",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "frontier_only",
+      "seed": 57,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_frontier_only_seed057",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_frontier_only_seed057.yaml",
+      "config_sha256": "eb16b7d00b33c1513a72c0790e798f92ee03a5056d6e1c94fec6ea4a65041dcb",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "combined",
+      "seed": 67,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_combined_seed067",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_combined_seed067.yaml",
+      "config_sha256": "229bfd986bac36ebaeb2029c24817dc9b9f13a1fc2894cf52190762d8bc7fa41",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "uncertainty_only",
+      "seed": 67,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_uncertainty_only_seed067",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_uncertainty_only_seed067.yaml",
+      "config_sha256": "1931bfcf3475e0b6b6959c55df9199cc1e5b6179ca6f80bc189c46eb1e29fbf7",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "proximity_only",
+      "seed": 67,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_proximity_only_seed067",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_proximity_only_seed067.yaml",
+      "config_sha256": "8c7d794c7bdaf7fe5fae2ef64c1daafd06fbbfc071f51bc8746c682db4b5c13f",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "frontier_only",
+      "seed": 67,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_frontier_only_seed067",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_frontier_only_seed067.yaml",
+      "config_sha256": "39aced42a13917f87e4cf915534fd7183e9e6d5d4444981fe371235e0bb9f61d",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "combined",
+      "seed": 77,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_combined_seed077",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_combined_seed077.yaml",
+      "config_sha256": "d3fb5748e237ac53c654ceda5ce8a5630c8349f406bc6930fc9d62034f5a4967",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "uncertainty_only",
+      "seed": 77,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_uncertainty_only_seed077",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_uncertainty_only_seed077.yaml",
+      "config_sha256": "8d8cc6aafde452b413a44a9a9ebfaeaf253be2aa16d85db1e367141dd77072c4",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "proximity_only",
+      "seed": 77,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_proximity_only_seed077",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_proximity_only_seed077.yaml",
+      "config_sha256": "17d8a46fae6c7fcd55f2c39d2de88955a391ed7862eb34a4ab280a48acf3e3b6",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    },
+    {
+      "phase": "formal",
+      "scene": "hotel_suite_large",
+      "policy": "frontier_only",
+      "seed": 77,
+      "episode_id": "aaai27_supp_active_v1_formal_hotel_suite_large_frontier_only_seed077",
+      "config": "/opt/DREAM/configs/simulation/generated/aaai27_supp_active_inspection_20260730_v1/hotel_suite_large_formal_frontier_only_seed077.yaml",
+      "config_sha256": "b5ea854e85c8ff11c2b536fb1ef018e67b6f8ec33bbd23471c3f657aabd6b113",
+      "normalized_fairness_sha256": "b03eda6364a8b92a09604be4ac0100cd8c08b2d7ddb06028f967f085ef14d76c"
+    }
+  ]
+}

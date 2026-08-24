@@ -1,0 +1,87 @@
+{
+  "ok": true,
+  "source": "ros_occupancy_grid",
+  "map_topic": "/g1_lidar_slam/map_nav",
+  "frame_id": "map",
+  "width": 338,
+  "height": 374,
+  "resolution_m": 0.05000000074505806,
+  "origin": [
+    -8.10624335434946,
+    -4.88288295439142,
+    0.0
+  ],
+  "paths": {
+    "yaml": "/tmp/g1_dream_map_nav_export/g1_map_nav_active_mapping_20260814_153610_2678801/lidar_nav_map_latest.yaml",
+    "pgm": "/tmp/g1_dream_map_nav_export/g1_map_nav_active_mapping_20260814_153610_2678801/lidar_nav_map_latest.pgm",
+    "raw_pgm": "/tmp/g1_dream_map_nav_export/g1_map_nav_active_mapping_20260814_153610_2678801/lidar_nav_map_latest_raw.pgm",
+    "json": "/tmp/g1_dream_map_nav_export/g1_map_nav_active_mapping_20260814_153610_2678801/lidar_nav_map_latest.json"
+  },
+  "occupancy_filter": {
+    "enabled": true,
+    "radius_cells": 2,
+    "min_support_cells": 3,
+    "max_component_cells": 2,
+    "unknown_boundary_protected": true,
+    "occupied_cells_raw": 9842,
+    "occupied_cells_filtered": 9841,
+    "removed_sparse_cells": 1,
+    "removed_tiny_component_cells": 0
+  },
+  "map_stamp": 1786693546.2151358,
+  "map_updated_at": "2026-08-14T15:45:46.318+08:00",
+  "robot_xyt": [
+    -1.0015331905192402,
+    -2.086301744931489,
+    0.9844157792435737
+  ],
+  "pose_valid": true,
+  "pose_validation_reason": "ok",
+  "pose_source": "odom_same_map_frame",
+  "pose_source_stamp": 1786693547.979702,
+  "pose_age_sec": 0.08222174644470215,
+  "updated_at": "2026-08-14T15:45:48.061+08:00",
+  "coordinate_contract": "Scene-graph coordinates must be transformed into this same map frame before combined FQPlanner publication.",
+  "semantic_alignment": {
+    "valid": false,
+    "physically_validated": false,
+    "reason": "inlier_ratio_below_gate",
+    "method": "robust_paired_robot_trajectory_se2",
+    "sample_count": 88,
+    "latest_pair_status": "pose_pair_time_skew_above_gate",
+    "semantic_from_lidar": null,
+    "semantic_from_lidar_se2": null,
+    "inlier_count": 9,
+    "outlier_count": 79,
+    "inlier_ratio": 0.10227272727272728,
+    "motion_baseline": {
+      "translation_m": 11.258741104640837,
+      "semantic_translation_m": 11.260403704006253,
+      "lidar_translation_m": 11.258741104640837,
+      "yaw_deg": 178.8324853359168,
+      "semantic_yaw_deg": 178.8324853359168,
+      "lidar_yaw_deg": 179.13590533564735,
+      "required_translation_m": 0.8,
+      "required_yaw_deg": 35.0
+    },
+    "residual": {
+      "position_rmse_m": 0.02505547556736146,
+      "position_median_m": 0.01123147797028617,
+      "position_max_m": 0.067457386700987,
+      "yaw_rmse_deg": 1.3252902989697415,
+      "yaw_median_deg": 0.37836434787581047,
+      "yaw_max_deg": 3.5902741811500136,
+      "heading_position_disagreement_deg": 0.13848731681056192
+    },
+    "pair_time_skew_sec": {
+      "median": 0.15879583358764648,
+      "max": 0.6243946552276611,
+      "gate": 1.5
+    },
+    "source_frame": "map",
+    "target_frame": "dream_semantic_map",
+    "semantic_pose_file": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/semantic/g1_map_nav_active_mapping_20260814_153610/nav_map_latest.json",
+    "state_file": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/semantic/g1_map_nav_active_mapping_20260814_153610/lidar_semantic_alignment_samples.json",
+    "updated_at": "2026-08-14T15:45:48+0800"
+  }
+}

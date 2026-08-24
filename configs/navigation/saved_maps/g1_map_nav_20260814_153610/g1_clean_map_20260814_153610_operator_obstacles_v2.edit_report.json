@@ -1,0 +1,167 @@
+{
+  "schema_version": "dream/operator-navigation-map-edit-report/v1",
+  "status": "PASS",
+  "display_coordinate_mapping_verified": true,
+  "source_yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_regions_v1.yaml",
+  "source_pgm_sha256": "4c63e0c292094733d2c377ce3bba15b50d46fdb8b3ac6dd6d8bce9201cecb7c5",
+  "output_yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_obstacles_v2.yaml",
+  "output_pgm": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_obstacles_v2.pgm",
+  "output_sidecar": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_obstacles_v2.g1map.json",
+  "output_preview": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_obstacles_v2.review_preview.png",
+  "output_sha256": {
+    "yaml": "cd9101b0d11a843d4343a30485a1f89d40d9a7f10cad74f91880265d64689b57",
+    "pgm": "796477878ed00c68a4c3c4b3543078ce25be01dc60c344d2a7c3c1dcc15994fe",
+    "sidecar": "d4ce1f8c1f9dba203497e8d2a953f64d65e17e5b06c54ff939c767c78ed87293"
+  },
+  "dimensions": [
+    338,
+    374
+  ],
+  "resolution_m": 0.05000000074505806,
+  "changes": [
+    {
+      "edit_id": "operator_red_missing_obstacle_left_01",
+      "operation": "set_occupied",
+      "evidence": "operator red polyline marking a missing left-side corridor obstacle",
+      "pgm_polyline_row_column": [
+        [
+          196,
+          164
+        ],
+        [
+          201,
+          176
+        ],
+        [
+          200,
+          185
+        ],
+        [
+          183,
+          191
+        ],
+        [
+          169,
+          199
+        ]
+      ],
+      "thickness_cells": 3,
+      "geometry_type": "polyline",
+      "output_value": 0,
+      "changed_cells": 260,
+      "prior_value_counts": {
+        "0": 36,
+        "205": 19,
+        "254": 241
+      },
+      "world_bounds_xy_m": [
+        -0.006243233650053526,
+        3.6171171722684505,
+        1.9937567961522689,
+        5.467117199835599
+      ]
+    },
+    {
+      "edit_id": "operator_red_missing_obstacle_right_01",
+      "operation": "set_occupied",
+      "evidence": "operator red polyline marking a missing right-side corridor obstacle",
+      "pgm_polyline_row_column": [
+        [
+          198,
+          228
+        ],
+        [
+          183,
+          232
+        ],
+        [
+          170,
+          238
+        ],
+        [
+          158,
+          241
+        ],
+        [
+          143,
+          248
+        ]
+      ],
+      "thickness_cells": 3,
+      "geometry_type": "polyline",
+      "output_value": 0,
+      "changed_cells": 250,
+      "prior_value_counts": {
+        "0": 59,
+        "254": 250
+      },
+      "world_bounds_xy_m": [
+        3.1937568140336623,
+        3.7671171745036247,
+        4.443756832660114,
+        6.767117219207108
+      ]
+    },
+    {
+      "edit_id": "operator_red_missing_obstacle_upper_01",
+      "operation": "set_occupied",
+      "evidence": "operator red marking of a short missing obstacle near the upper corridor",
+      "pgm_polyline_row_column": [
+        [
+          129,
+          225
+        ],
+        [
+          131,
+          229
+        ],
+        [
+          136,
+          236
+        ]
+      ],
+      "thickness_cells": 3,
+      "geometry_type": "polyline",
+      "output_value": 0,
+      "changed_cells": 60,
+      "prior_value_counts": {
+        "0": 22,
+        "254": 60
+      },
+      "world_bounds_xy_m": [
+        3.043756811798488,
+        6.867117220697224,
+        3.843756823719417,
+        7.467117229637921
+      ]
+    },
+    {
+      "edit_id": "operator_red_table2_full_round_obstacle_01",
+      "operation": "set_occupied",
+      "evidence": "operator red table2 center corrected by screenshot registration; radius uses reviewed 0.87 m round-table diameter",
+      "pgm_circle": {
+        "center_row": 252,
+        "center_column": 194,
+        "radius_cells": 9
+      },
+      "geometry_type": "circle",
+      "output_value": 0,
+      "changed_cells": 209,
+      "prior_value_counts": {
+        "0": 44,
+        "205": 6,
+        "254": 203
+      },
+      "world_bounds_xy_m": [
+        1.1437567834862818,
+        0.7171171290550831,
+        2.093756797642385,
+        1.6671171432111862
+      ]
+    }
+  ],
+  "changed_to_known_free_cells": 0,
+  "changed_to_occupied_cells": 779,
+  "operator_reviewed_full_map": false,
+  "navigation_dispatch_approved": false
+}

@@ -1,0 +1,118 @@
+{
+  "schema_version": "dream/reviewed-navigation-map-alignment/v1",
+  "operator_reviewed": false,
+  "same_session_frame_provenance_validated": true,
+  "time_corrected_trajectory_crosscheck_passed": true,
+  "dispatch_alignment_accepted": true,
+  "created_at_ns": 1786694895852233452,
+  "method": "same_mapping_session_frame_provenance_with_time_corrected_trajectory_crosscheck",
+  "reviewed_map_T_navigation_map": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "yaw_deg": 0.0,
+  "translation_xy_m": [
+    0.0,
+    0.0
+  ],
+  "reviewed_frame_id": "map",
+  "navigation_frame_id": "map",
+  "same_mapping_run": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_153610",
+  "reviewed_bundle": "/opt/DREAM/configs/demo/g1_reviewed_coarse_20260814_mapnav153610_rev0001.json",
+  "reviewed_bundle_sha256": "bbb9a3f5d7652d2c7cb090ddf0fa9b8e7e956d3f2c5322316a835176b3fd5c94",
+  "navigation_map_yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_regions_v1.yaml",
+  "navigation_map_yaml_sha256": "6cdccaa1c7c8f4e456ebe5aacbf28fc0566261c393703c582f86fc88e459ab24",
+  "navigation_map_pgm": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_regions_v1.pgm",
+  "navigation_map_sha256": "4c63e0c292094733d2c377ce3bba15b50d46fdb8b3ac6dd6d8bce9201cecb7c5",
+  "navigation_map_sidecar": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_regions_v1.g1map.json",
+  "navigation_map_sidecar_sha256": "4f8779aceda574bba5c1663449a8425cae46cf3b76819f0097699c7226f9fc89",
+  "navigation_map_anchor_pose": [
+    -1.0015331905192402,
+    -2.086301744931489,
+    0.9844157792435737
+  ],
+  "provenance_evidence": {
+    "semantic_used_config": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/semantic/g1_map_nav_active_mapping_20260814_153610/used_config.yaml",
+    "semantic_run_summary": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/semantic/g1_map_nav_active_mapping_20260814_153610/run_summary.json",
+    "teleop_source_summary": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/teleop_sources/summary.json",
+    "lidar_metadata": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/semantic/g1_map_nav_active_mapping_20260814_153610/lidar_nav_map_latest.json",
+    "semantic_nav_metadata": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/semantic/g1_map_nav_active_mapping_20260814_153610/nav_map_latest.json",
+    "source_pose_topic": "/localization/odom",
+    "semantic_pose_topic": "/dream/teleop/fast_lio_pose_full",
+    "lidar_map_topic": "/g1_lidar_slam/map_nav",
+    "shared_frame_id": "map",
+    "final_pose_delta_m": 0.0023272600880023327,
+    "final_pose_delta_yaw_deg": 0.007315300427421506
+  },
+  "trajectory_crosscheck": {
+    "passed": true,
+    "method": "sensor_timestamp_interpolation_then_iterative_planar_fit",
+    "sample_count": 88,
+    "required_sample_count": 60,
+    "inlier_count": 73,
+    "inlier_ratio": 0.8295454545454546,
+    "translation_span_m": 15.336437402431066,
+    "diagnostic_reviewed_map_T_navigation_map": [
+      [
+        0.999995135901882,
+        -0.0031190018559090205,
+        0.0,
+        0.009589589702688528
+      ],
+      [
+        0.0031190018559093535,
+        0.9999951359018819,
+        0.0,
+        0.005807350025955227
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "diagnostic_translation_xy_m": [
+      0.009589589702688528,
+      0.005807350025955227
+    ],
+    "diagnostic_yaw_deg": 0.1787059323849006,
+    "position_rmse_m": 0.0833846763780822,
+    "position_median_m": 0.056790639749107315,
+    "position_maximum_m": 0.18886453535606063,
+    "inlier_threshold_m": 0.2
+  },
+  "rmse_m": 0.0833846763780822,
+  "maximum_residual_m": 0.18886453535606063,
+  "landmark_count": 0,
+  "landmark_ids": [],
+  "safety_note": "Identity is selected from shared frame provenance; the fitted trajectory transform is diagnostic and must remain near identity."
+}

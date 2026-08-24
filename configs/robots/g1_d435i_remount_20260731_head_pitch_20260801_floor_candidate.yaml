@@ -1,0 +1,91 @@
+# G1 + RealSense configuration after the rigid head angle adjustment on
+# 2026-08-01.  The camera and MID-360 were not moved relative to each other;
+# only the complete head assembly changed its fixed angle relative to the G1.
+
+ros:
+  domain_id: 50
+  rmw_implementation: rmw_cyclonedds_cpp
+
+topics:
+  rgb: /camera/camera/color/image_raw
+  depth: /camera/camera/aligned_depth_to_color/image_raw
+  camera_info: /camera/camera/color/camera_info
+  odom:
+    - /localization/odom
+    - /low_fre/odom
+    - /odom
+
+frames:
+  map_frame: map
+  base_frame: base_link
+  camera_frame: camera_color_optical_frame
+
+camera:
+  depth_unit: 0.001
+  target_height: 360
+  target_width: 640
+  max_sync_delta_sec: 0.25
+
+calibration:
+  status: live_no_motion_validated_floor_observable_candidate
+  application_scope: fresh_manual_mapping_without_cross_sensor_navigation
+  source_run: g1_head_recalib_20260801_132758
+  audit: debug/g1_live_mapping/g1_head_recalib_20260801_132758/calibration/g1_head_mapping_strict_20260801_133620/g1_ground_extrinsic_audit.json
+  physical_constraint:
+    camera_lidar_rigid_transform_changed: false
+    complete_head_fixed_angle_changed: true
+    base_x_y_and_yaw_reused_from_previous_mount: true
+  estimated:
+    - gravity_alignment_roll_pitch
+    - base_to_camera_translation_z
+  not_observable_from_unmarked_floor:
+    - yaw_about_gravity
+    - base_frame_translation_x
+    - base_frame_translation_y
+  stationary_odom_audit:
+    dog_odom_translation_span_m: 0.99237
+    accepted_as_true_robot_motion: false
+    note: stationary odometry drift is not counted as independent physical viewpoints
+  held_out_validation:
+    accepted_floor_frames: 10
+    passed_floor_frames: 10
+    ground_normal_error_p95_deg: 0.17725
+    camera_height_error_p95_m: 0.00453
+    ground_z_rms_median_m: 0.00998
+  live_no_motion_smoke:
+    run: g1_head_smoke_20260801_134234
+    audit: debug/g1_live_mapping/g1_head_smoke_20260801_134234/calibration/g1_head_candidate_smoke_20260801_134912/g1_ground_extrinsic_audit.json
+    accepted_floor_frames: 10
+    passed_floor_frames: 10
+    residual_tilt_correction_deg: 0.59842
+    ground_normal_error_p95_deg: 2.75585
+    camera_height_error_p95_m: 0.02854
+    ground_z_rms_median_m: 0.01445
+  physically_validated_complete_6dof: false
+
+# T_robot_center_camera_optical.  Compared with the previous head pose, the
+# gravity-aligned rotation changes by 16.582 deg and z changes by 3.77 mm.
+extrinsics:
+  base_to_camera:
+    matrix:
+      - [0.0045690655348730545, -0.6678867764998047, 0.7442488679311766, 0.25]
+      - [-0.9999846400418096, -0.005386695393280178, 0.0013050644399543055, 0.0]
+      - [0.003137406666413255, -0.7442433992246353, -0.6679011299511101, 0.5615779302645262]
+      - [0.0, 0.0, 0.0, 1.0]
+
+mapping:
+  min_depth: 0.25
+  max_depth: 3.5
+  voxel_resolution: 0.05
+  grid_resolution: 0.05
+  ground_max_height: 0.12
+  obs_min_height: 0.18
+  obs_max_height: 1.80
+  obs_min_density: 3
+  pad_obstacles: 0.20
+
+keyframes:
+  min_frame_period_sec: 0.8
+  keyframe_min_translation_m: 0.06
+  keyframe_min_yaw_deg: 8.0
+  force_every_sec: 4.0

@@ -1,0 +1,39 @@
+{
+  "schema_version": "dream/g1-coarse-pose-integrity-audit/v1",
+  "bundle_id": "g1_reviewed_coarse_20260814_mapnav105931_rev0002",
+  "source_run": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_105931",
+  "status": "FAIL_QUARANTINED",
+  "root_cause": "raw full FAST-LIO pose and navigation yaw-corrected planar pose were simultaneously published on /lidar_odometry/pose_fixed",
+  "evidence": {
+    "semantic_keyframes": 144,
+    "raw_full_pose_family_frames": 51,
+    "navigation_corrected_planar_family_frames": 93,
+    "adjacent_near_180_degree_keyframe_jumps": 55,
+    "adjacent_over_120_degree_keyframe_jumps": 78,
+    "maximum_adjacent_yaw_jump_deg": 179.999976,
+    "saved_camera_pose_samples": 5419,
+    "saved_camera_pose_near_180_degree_jumps": 1606,
+    "pose_tf_received": 5453,
+    "pose_tf_published": 5419,
+    "pose_tf_rejected": 30
+  },
+  "affected": [
+    "semantic RGB-D voxel map",
+    "reviewed semantic 2-D context",
+    "nvblox/scene mesh geometry",
+    "metric object centers, OBBs and yaw",
+    "semantic-to-navigation alignment and derived metric assertions"
+  ],
+  "not_affected": [
+    "NX DynamicOccupancyMap /g1_lidar_slam/map_nav",
+    "operator-edited fixed LiDAR PGM/YAML/g1map trio"
+  ],
+  "recoverable_inputs": [
+    "rgb",
+    "depth",
+    "intrinsics",
+    "base_pose",
+    "camera_pose"
+  ],
+  "required_action": "rebuild the coarse semantic map and mesh with the isolated raw full-pose topic, then repeat manual review and alignment; do not dispatch navigation using this coarse bundle"
+}

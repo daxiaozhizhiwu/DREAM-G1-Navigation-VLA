@@ -1,0 +1,17 @@
+# S2 base_link -> camera_front_optical candidate measured from the controller
+# service on 2026-07-30.
+#
+# IMPORTANT: this file intentionally remains fail-closed.  The Stage-1
+# observation recorder will refuse to start until the rigid transform is
+# physically checked, `physically_validated` is changed to true, and the three
+# provenance strings below are replaced with the real calibration record.
+schema_version: dream/s2-base-camera-extrinsic/v1
+parent_frame: base_link
+child_frame: camera_front_optical
+translation_m: [0.3436000049, 0.0, 0.1990000010]
+quaternion_xyzw:
+  [-0.4984046677, -0.5022562209, -0.5041604517, -0.4951299978]
+physically_validated: false
+calibration_id: UNVALIDATED_CONTROLLER_SERVICE_CANDIDATE
+validated_at_utc: NOT_VALIDATED
+validation_method: NOT_VALIDATED

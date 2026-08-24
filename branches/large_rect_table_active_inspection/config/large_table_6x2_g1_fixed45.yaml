@@ -1,0 +1,90 @@
+schema_version: dream/large-rect-table-active-inspection-config/v1
+seed: 23
+room:
+  x_limits_m: [-5.2, 5.2]
+  y_limits_m: [-3.6, 3.6]
+table:
+  table_id: meeting_table_001
+  class_name: conference table
+  true_center_xy_m: [0.0, 0.0]
+  true_size_xy_m: [6.0, 2.0]
+  top_z_m: 0.76
+  thickness_m: 0.10
+  coarse_bbox_min: [-3.18, -1.12, 0.64]
+  coarse_bbox_max: [3.18, 1.12, 0.82]
+camera:
+  # Taken from saved G1 D435i CameraInfo / calibration evidence. The physical
+  # 6DoF extrinsic remains a candidate, so real deployment must still fail closed.
+  width: 640
+  height: 360
+  fx: 604.7376708984375
+  fy: 453.16619873046875
+  cx: 324.6304626464844
+  cy: 190.3746337890625
+  height_m: 1.277041
+  forward_offset_m: 0.25
+  downward_pitch_deg: 45.0
+  min_depth_m: 0.20
+  max_depth_m: 5.5
+  image_margin_px: 12
+inspection:
+  required_fine_coverage: 0.98
+  minimum_actual_gain: 0.015
+  minimum_predicted_gain: 0.010
+  maximum_views: 24
+  no_new_object_streak: 2
+  boundary_stability_m: 0.10
+  boundary_history: 3
+  surface_grid_resolution_m: 0.10
+  reference_fine_object_height_m: 0.122
+  minimum_reference_object_height_px: 30.0
+  candidate_spacing_m: 0.65
+  standoff_m: 0.52
+  candidate_standoffs_m: [0.39, 0.42, 0.52, 0.62]
+  robot_radius_m: 0.38
+  # The coarse bbox already contains 0.12 m margin beyond the true tabletop;
+  # 0.39 m beyond that prior means 0.51 m from the physical edge in this fixture.
+  safety_margin_m: 0.0
+  required_long_sides: [north, south]
+  minimum_distinct_positions_per_long_side: 4
+  long_side_bin_size_m: 1.20
+  incomplete_long_side_bonus: 3.00
+  new_long_side_bin_bonus: 2.50
+  semantic_reinspection_bonus: 1.50
+  require_multiview_track_confirmation: true
+  association_gate_m: 0.10
+  association_ambiguity_margin_m: 0.025
+  maximum_single_object_planar_span_m: 0.11
+  proposal_cluster_neighbor_radius_m: 0.012
+  reject_unsplit_oversized_components: true
+  minimum_component_pixels: 28
+  maximum_component_pixels: 18000
+  above_table_min_m: 0.018
+  above_table_max_m: 0.30
+vlm:
+  model: qwen3-vl-flash
+  base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  input_width: 640
+  input_height: 360
+  timeout_sec: 45
+  max_retries: 1
+simulation:
+  initial_robot_xyt: [-4.35, -2.65, 0.0]
+  coke_can_positions_xy_m:
+    - [-2.62, -0.50]
+    - [-2.05, 0.42]
+    - [-1.38, -0.12]
+    - [-0.74, 0.60]
+    - [-0.12, -0.54]
+    - [0.55, 0.18]
+    - [1.20, -0.58]
+    - [1.74, 0.54]
+    - [2.22, -0.04]
+    - [2.68, 0.58]
+  can_radius_m: 0.033
+  can_height_m: 0.122
+demo:
+  fps: 20
+  navigation_seconds_per_view: 0.45
+  capture_seconds_per_view: 0.65
+  final_seconds: 2.0

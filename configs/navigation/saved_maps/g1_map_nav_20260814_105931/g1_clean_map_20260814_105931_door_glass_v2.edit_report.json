@@ -1,0 +1,80 @@
+{
+  "schema_version": "dream/operator-navigation-map-edit-report/v1",
+  "status": "PASS",
+  "display_coordinate_mapping_verified_against_rerun_renderer": true,
+  "source_yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/lidar_nav_map_latest.yaml",
+  "source_pgm_sha256": "2c8a576e5396a0a0a2d6ce87963890fbfd89077098f2a7e64fd5c1e6954a83a1",
+  "output_yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v2.yaml",
+  "output_pgm": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v2.pgm",
+  "output_sidecar": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v2.g1map.json",
+  "output_preview": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v2.review_preview.png",
+  "output_sha256": {
+    "yaml": "c094f66c7566fa2a902470ce51e9bd3c5ab914aef6988f2cade7d7c8089915b9",
+    "pgm": "1b095c40c61684f7b5adec211956f19d5b6b5851aa73e4bdb64778c4dc53e4d8",
+    "sidecar": "c7b118d25bb97d0839dc435304e948f8597e9a2843912c830f0653792337ef50"
+  },
+  "dimensions": [
+    372,
+    352
+  ],
+  "resolution_m": 0.05000000074505806,
+  "changes": [
+    {
+      "edit_id": "operator_marked_door_01_corrected",
+      "changed_cells": 112,
+      "prior_value_counts": {
+        "0": 112,
+        "254": 248
+      },
+      "output_value": 254,
+      "pgm_rectangle_inclusive": {
+        "row_min": 145,
+        "row_max": 162,
+        "column_min": 110,
+        "column_max": 129
+      },
+      "world_bounds_xy_m": [
+        -8.907943442463875,
+        0.22574819996953,
+        -7.907943427562714,
+        1.125748213380575
+      ],
+      "evidence": "operator annotated the blue rectangle as a physically traversable doorway"
+    },
+    {
+      "edit_id": "operator_marked_glass_01_corrected",
+      "changed_cells": 282,
+      "prior_value_counts": {
+        "0": 48,
+        "254": 282
+      },
+      "output_value": 0,
+      "pgm_rectangle_inclusive": {
+        "row_min": 135,
+        "row_max": 140,
+        "column_min": 127,
+        "column_max": 181
+      },
+      "world_bounds_xy_m": [
+        -8.057943429797888,
+        1.325748216360807,
+        -5.3079433888196945,
+        1.6257482208311558
+      ],
+      "evidence": "operator annotated the red segment as glass and therefore non-traversable"
+    }
+  ],
+  "changed_to_known_free_cells": 112,
+  "changed_to_occupied_cells": 282,
+  "post_edit_safety_0_30m": {
+    "safe_cells": 15240,
+    "components": 14,
+    "largest_component_cells": 12057,
+    "second_component_cells": 2972,
+    "saved_robot_pose_safe": true,
+    "saved_robot_component_cells": 12057
+  },
+  "topology_note": "glass removes a false traversable connection; the corrected doorway remains known-free",
+  "operator_reviewed_full_map": false,
+  "navigation_dispatch_approved": false
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "pbd-ag/active-baseline-matrix/v1",
+  "scene": "hotel_suite_large",
+  "base_config": "/opt/DREAM/configs/simulation/hotel_suite_large_full_pipeline.yaml",
+  "base_config_sha256": "ad15116e24d485147723154677e077d709d71a7aec5c466779a09fb865677673",
+  "methods": [
+    "pbd_ag",
+    "geometry_only"
+  ],
+  "seeds": [
+    7
+  ],
+  "protocol": {
+    "frame_budget": 100,
+    "path_budget_m": 25.0,
+    "goal_budget": null,
+    "goal_budget_enforced": false,
+    "vlm_call_budget": 0,
+    "online_fixture_vlm": "disabled",
+    "auto_stop": false,
+    "shared_perception_and_memory_backend": true,
+    "ground_truth_visible_to_algorithm": false
+  },
+  "run_script": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_smoke_20260728_v2/run_all.sh",
+  "runs": [
+    {
+      "scene": "hotel_suite_large",
+      "method": "pbd_ag",
+      "seed": 7,
+      "episode_id": "aaai27_active_smoke_v2_hotel_suite_large_pbd_ag_seed007",
+      "config": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_smoke_20260728_v2/hotel_suite_large_pbd_ag_seed007.yaml",
+      "config_sha256": "eeef37e9dd90fc1f00cf619563d144d57423e014c1da6d52c8d48a4828ea7b36",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_smoke_20260728_v2/hotel_suite_large_pbd_ag_seed007.yaml --episode-id aaai27_active_smoke_v2_hotel_suite_large_pbd_ag_seed007",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "hotel_suite_large",
+      "method": "geometry_only",
+      "seed": 7,
+      "episode_id": "aaai27_active_smoke_v2_hotel_suite_large_geometry_only_seed007",
+      "config": "/opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_smoke_20260728_v2/hotel_suite_large_geometry_only_seed007.yaml",
+      "config_sha256": "77a5f8ea5b73144fed724dadc608aa0da502744174e761ef15458ecb8abfdfa0",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/hotel_suite_large_active_policy_smoke_20260728_v2/hotel_suite_large_geometry_only_seed007.yaml --episode-id aaai27_active_smoke_v2_hotel_suite_large_geometry_only_seed007",
+      "requires_blip2_server": false
+    }
+  ]
+}

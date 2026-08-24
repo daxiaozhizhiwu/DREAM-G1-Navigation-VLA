@@ -68,10 +68,20 @@ memory/
 *.tar.gz
 *.pdf
 
+# Curated project documentation, reviewed maps and reusable visual assets
+!docs/**/*.png
+!docs/**/*.jpg
+!docs/**/*.jpeg
+!docs/**/*.zip
+!*.pdf
+!assets/twin/coke_can_v1/visual/textures/*.png
+!src/anygrasp_manipulation/example_data/*.png
+!configs/**/*.pgm
+!configs/**/*.png
+!src/dream_ros2_bridge/config/ORBvoc.txt.tar.gz
+
 # Hardware-specific large assets
 src/checkpoints/
-src/dream_ros2_bridge/meshes/
-src/dream_ros2_bridge/config/ORBvoc.txt*
 
 # Personal documents
 *简历*

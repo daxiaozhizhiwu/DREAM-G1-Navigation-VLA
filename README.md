@@ -50,17 +50,27 @@ flowchart LR
 
 ```text
 src/dream/                 DREAM核心Python包
-src/dream_ros2_bridge/     ROS 2桥接源码（大型机器人Mesh已排除）
+src/dream_ros2_bridge/     ROS 2桥接、URDF、机器人Mesh与ORB词典
+src/anygrasp_manipulation/ AnyGrasp Python集成层（受限二进制与许可证已排除）
 tools/                     G1、仿真、场景图、孪生和评估工具
 configs/                   通用配置与配置模板
 tests/                     单元测试、故障恢复和接口合同测试
 deploy/                    部署辅助脚本
-assets/                    可公开的小型对象资产元数据/几何
+branches/                  可复用的主动细检研究分支
+assets/                    可公开的对象几何、材质与纹理
+third_party/               SAM2、AnyGrasp官方仓库精确版本子模块
 ```
 
-AnyGrasp 属于单独许可的可选外部依赖，未作为本仓库源码再分发；如需抓取能力，请按其官方仓库要求独立安装并申请许可证。
+AnyGrasp 属于单独许可的可选外部依赖。本仓库保留项目的 Python 集成代码和官方子模块版本引用，但不重新分发其机器绑定许可证、SDK 二进制或模型权重；使用者须按官方要求独立申请。
 
 ## 安装概览
+
+完整克隆（包含固定版本第三方子模块）：
+
+```bash
+git clone --recurse-submodules https://github.com/daxiaozhizhiwu/DREAM-G1-Navigation-VLA.git
+cd DREAM-G1-Navigation-VLA
+```
 
 基础 Python 环境：
 
@@ -81,7 +91,7 @@ pip install -e .
 pytest -q tests
 ```
 
-实机工作流依赖预先审核的地图、机器人标定、SONIC/Token 运行包和现场安全流程。公开仓库不附带真实场地地图、机器人序列号、相机标定、模型权重或实验数据。请先根据 [开源范围说明](docs/OPEN_SOURCE_SCOPE.md) 准备自己的资产。
+实机工作流依赖预先审核的地图、机器人标定、SONIC/Token 运行包和现场安全流程。仓库包含项目开发期间使用的审核地图、配置与机器人几何资产，便于复现代码结构；它们不能直接视为另一场地或另一台机器人的安全参数。原始采集数据、实验结果、日志、模型权重、许可证和密钥仍未公开，详见 [开源范围说明](docs/OPEN_SOURCE_SCOPE.md) 和 [仓库内容清单](docs/PROJECT_CONTENTS.md)。
 
 ## 安全
 

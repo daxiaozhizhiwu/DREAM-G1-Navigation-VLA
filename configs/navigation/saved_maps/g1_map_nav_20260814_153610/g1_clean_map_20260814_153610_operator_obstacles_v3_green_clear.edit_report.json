@@ -1,0 +1,101 @@
+{
+  "schema_version": "dream/operator-navigation-map-edit-report/v1",
+  "status": "PASS",
+  "display_coordinate_mapping_verified": true,
+  "source_yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_obstacles_v2.yaml",
+  "source_pgm_sha256": "796477878ed00c68a4c3c4b3543078ce25be01dc60c344d2a7c3c1dcc15994fe",
+  "output_yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_obstacles_v3_green_clear.yaml",
+  "output_pgm": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_obstacles_v3_green_clear.pgm",
+  "output_sidecar": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_obstacles_v3_green_clear.g1map.json",
+  "output_preview": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_obstacles_v3_green_clear.review_preview.png",
+  "output_sha256": {
+    "yaml": "a6c57810cd6553fcf54f7391da504072b3d22f3a93d610cae0386e15c382fc6f",
+    "pgm": "96060426d32d4dab4c18495b43e2b72a12306dd1c0ee6eafd6b5ca22eb422fbc",
+    "sidecar": "92fe22df7b3e38e7ae089ea5ea2294a907d414accc93f94f92b4555cbff3a0b8"
+  },
+  "dimensions": [
+    338,
+    374
+  ],
+  "resolution_m": 0.05000000074505806,
+  "changes": [
+    {
+      "edit_id": "operator_green_clear_upper_doorway_01",
+      "operation": "set_known_free",
+      "evidence": "operator green rectangle marks a false occupied patch; verified empty floor",
+      "pgm_rectangle_inclusive": {
+        "row_min": 132,
+        "row_max": 139,
+        "column_min": 232,
+        "column_max": 238
+      },
+      "geometry_type": "rectangle",
+      "output_value": 254,
+      "changed_cells": 34,
+      "prior_value_counts": {
+        "0": 34,
+        "254": 22
+      },
+      "world_bounds_xy_m": [
+        3.4937568185040107,
+        6.817117219952166,
+        3.843756823719417,
+        7.217117225912631
+      ]
+    },
+    {
+      "edit_id": "operator_green_clear_left_doorway_02",
+      "operation": "set_known_free",
+      "evidence": "operator green rectangle marks a false occupied patch; verified empty floor",
+      "pgm_rectangle_inclusive": {
+        "row_min": 190,
+        "row_max": 202,
+        "column_min": 192,
+        "column_max": 201
+      },
+      "geometry_type": "rectangle",
+      "output_value": 254,
+      "changed_cells": 21,
+      "prior_value_counts": {
+        "0": 13,
+        "205": 8,
+        "254": 109
+      },
+      "world_bounds_xy_m": [
+        1.4937567887016883,
+        3.6671171730135086,
+        1.9937567961522689,
+        4.317117182699263
+      ]
+    },
+    {
+      "edit_id": "operator_green_clear_right_doorway_03",
+      "operation": "set_known_free",
+      "evidence": "operator green rectangle marks a false occupied patch; verified empty floor",
+      "pgm_rectangle_inclusive": {
+        "row_min": 201,
+        "row_max": 213,
+        "column_min": 208,
+        "column_max": 217
+      },
+      "geometry_type": "rectangle",
+      "output_value": 254,
+      "changed_cells": 14,
+      "prior_value_counts": {
+        "0": 11,
+        "205": 3,
+        "254": 116
+      },
+      "world_bounds_xy_m": [
+        2.293756800622617,
+        3.11711716481787,
+        2.793756808073198,
+        3.7671171745036247
+      ]
+    }
+  ],
+  "changed_to_known_free_cells": 69,
+  "changed_to_occupied_cells": 0,
+  "operator_reviewed_full_map": false,
+  "navigation_dispatch_approved": false
+}

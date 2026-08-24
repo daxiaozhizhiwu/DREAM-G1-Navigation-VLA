@@ -1,0 +1,52 @@
+{
+  "schema_version": "pbd-ag/active-baseline-matrix/v1",
+  "scene": "Benevolence_1_int",
+  "run_script": "/opt/DREAM/configs/simulation/generated/benevolence_active_baselines_seed007_pathmatched_20260725/run_all.sh",
+  "runs": [
+    {
+      "scene": "Benevolence_1_int",
+      "method": "nearest",
+      "seed": 7,
+      "episode_id": "benevolence_active_pathmatched_Benevolence_1_int_nearest_seed007",
+      "config": "/opt/DREAM/configs/simulation/generated/benevolence_active_baselines_seed007_pathmatched_20260725/Benevolence_1_int_nearest_seed007.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/benevolence_active_baselines_seed007_pathmatched_20260725/Benevolence_1_int_nearest_seed007.yaml --episode-id benevolence_active_pathmatched_Benevolence_1_int_nearest_seed007",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "Benevolence_1_int",
+      "method": "random",
+      "seed": 7,
+      "episode_id": "benevolence_active_pathmatched_Benevolence_1_int_random_seed007",
+      "config": "/opt/DREAM/configs/simulation/generated/benevolence_active_baselines_seed007_pathmatched_20260725/Benevolence_1_int_random_seed007.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/benevolence_active_baselines_seed007_pathmatched_20260725/Benevolence_1_int_random_seed007.yaml --episode-id benevolence_active_pathmatched_Benevolence_1_int_random_seed007",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "Benevolence_1_int",
+      "method": "frontier",
+      "seed": 7,
+      "episode_id": "benevolence_active_pathmatched_Benevolence_1_int_frontier_seed007",
+      "config": "/opt/DREAM/configs/simulation/generated/benevolence_active_baselines_seed007_pathmatched_20260725/Benevolence_1_int_frontier_seed007.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/benevolence_active_baselines_seed007_pathmatched_20260725/Benevolence_1_int_frontier_seed007.yaml --episode-id benevolence_active_pathmatched_Benevolence_1_int_frontier_seed007",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "Benevolence_1_int",
+      "method": "geometry_only",
+      "seed": 7,
+      "episode_id": "benevolence_active_pathmatched_Benevolence_1_int_geometry_only_seed007",
+      "config": "/opt/DREAM/configs/simulation/generated/benevolence_active_baselines_seed007_pathmatched_20260725/Benevolence_1_int_geometry_only_seed007.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/benevolence_active_baselines_seed007_pathmatched_20260725/Benevolence_1_int_geometry_only_seed007.yaml --episode-id benevolence_active_pathmatched_Benevolence_1_int_geometry_only_seed007",
+      "requires_blip2_server": false
+    },
+    {
+      "scene": "Benevolence_1_int",
+      "method": "vlfm",
+      "seed": 7,
+      "episode_id": "benevolence_active_pathmatched_Benevolence_1_int_vlfm_seed007",
+      "config": "/opt/DREAM/configs/simulation/generated/benevolence_active_baselines_seed007_pathmatched_20260725/Benevolence_1_int_vlfm_seed007.yaml",
+      "command": "bash tools/run_simulated_world_model_experiment.sh --config /opt/DREAM/configs/simulation/generated/benevolence_active_baselines_seed007_pathmatched_20260725/Benevolence_1_int_vlfm_seed007.yaml --episode-id benevolence_active_pathmatched_Benevolence_1_int_vlfm_seed007",
+      "requires_blip2_server": true
+    }
+  ]
+}

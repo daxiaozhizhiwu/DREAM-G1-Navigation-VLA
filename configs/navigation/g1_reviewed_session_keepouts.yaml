@@ -1,0 +1,10 @@
+schema_version: dream/reviewed-session-keepouts/v1
+frame_id: reviewed_map
+
+# The current room contains glass that may be absent from a 2-D LiDAR map.
+# Add each glass wall/door as a polygon in reviewed-map metres, inspect the
+# overlay in Rerun, then change this to true.  Until then the navigation branch
+# still computes shadow routes but refuses live goal dispatch.
+operator_reviewed: false
+polygons_reviewed_map: []
+

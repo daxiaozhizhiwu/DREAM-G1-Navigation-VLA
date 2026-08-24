@@ -1,0 +1,52 @@
+{
+  "format": "g1pilot-editable-map-v1",
+  "frame_id": "map",
+  "anchor_pose": [
+    0.8112455261196648,
+    -0.2542833132826328,
+    2.2573946114355783
+  ],
+  "anchor_semantics": "authoritative_final_map_nav_pose_at_snapshot_save; metadata_reference_only_for_fixed-map auto-relocalization",
+  "source_run": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_105931",
+  "operator_reviewed": false,
+  "map_edit_status": "operator_regions_applied_full_map_review_pending",
+  "source_map_sha256": "2c8a576e5396a0a0a2d6ce87963890fbfd89077098f2a7e64fd5c1e6954a83a1",
+  "operator_edits": [
+    {
+      "edit_id": "operator_marked_door_01",
+      "operation": "set_known_free",
+      "evidence": "operator annotated the blue rectangle as a physically traversable doorway",
+      "pgm_rectangle_inclusive": {
+        "row_min": 116,
+        "row_max": 132,
+        "column_min": 114,
+        "column_max": 128
+      },
+      "world_bounds_xy_m": [
+        -8.707943439483643,
+        1.725748222321272,
+        -7.957943428307772,
+        2.575748234987259
+      ],
+      "output_value": 254
+    },
+    {
+      "edit_id": "operator_marked_glass_01",
+      "operation": "set_occupied",
+      "evidence": "operator annotated the red segment as glass and therefore non-traversable",
+      "pgm_rectangle_inclusive": {
+        "row_min": 97,
+        "row_max": 99,
+        "column_min": 124,
+        "column_max": 181
+      },
+      "world_bounds_xy_m": [
+        -8.207943432033062,
+        3.375748246908188,
+        -5.3079433888196945,
+        3.525748249143362
+      ],
+      "output_value": 0
+    }
+  ]
+}
