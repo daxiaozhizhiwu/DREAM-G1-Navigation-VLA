@@ -4,12 +4,20 @@
 
 本仓库由 `daxiaozhizhiwu <1635611987@qq.com>` 负责开源整理和维护。为了排除实验数据、日志、密钥、个人材料及不能再分发的第三方二进制，公开仓库采用独立的干净Git历史，而不是直接推送原开发目录的完整历史。
 
-完成本次PBD-AG品牌提交后，公开仓库共有3次提交，作者均为`daxiaozhizhiwu`。因此GitHub Contributors和Blame会显示：
+完成本次协作者登记提交后，公开仓库共有4次提交，作者均为`daxiaozhizhiwu`。因此当前GitHub Contributors和Blame会显示：
 
-- `daxiaozhizhiwu`：3次提交，占公开仓库提交数100%；
+- `daxiaozhizhiwu`：4次提交，占公开仓库提交数100%；
 - 当前可归责文本行：100%显示为`1635611987@qq.com`。
 
 这表示公开打包、发布和后续维护记录，不表示上游DREAM源码全部由当前维护者原创。
+
+## 受邀协作者
+
+| GitHub账号 | 提交邮箱 | 仓库权限 | 当前贡献状态 |
+|---|---|---|---|
+| [YeLuo-123](https://github.com/YeLuo-123)（Shirley Zhang） | `3283926032@qq.com` | Write（邀请已发送，等待接受） | 0次提交；首次合并提交后自动进入GitHub Contributors统计 |
+
+协作者应在本地设置与GitHub账号关联的提交邮箱，并通过功能分支和Pull Request提交改进。仓库权限或文档登记本身不会伪造提交次数、代码行归属或贡献比例。
 
 ## 继承的DREAM历史
 
