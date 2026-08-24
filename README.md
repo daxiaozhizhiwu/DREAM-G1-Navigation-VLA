@@ -100,10 +100,9 @@ tests/                     单元测试、故障恢复和接口合同测试
 deploy/                    部署辅助脚本
 branches/                  可复用的主动细检研究分支
 assets/                    可公开的对象几何、材质与纹理
-third_party/               SAM2、AnyGrasp官方仓库精确版本子模块
 ```
 
-AnyGrasp 属于单独许可的可选外部依赖。本仓库保留项目的 Python 集成代码和官方子模块版本引用，但不重新分发其机器绑定许可证、SDK 二进制或模型权重；使用者须按官方要求独立申请。
+AnyGrasp 属于单独许可的可选外部依赖。本仓库只保留项目侧 Python 集成代码，不重新分发 SDK、机器绑定许可证、二进制或模型权重；使用者须按官方要求独立获取。SAM2 也需从官方仓库单独安装。
 
 ## 与VLA项目顺序对接
 
@@ -250,10 +249,10 @@ bash tools/g1_fixed_map_relocalize_navigation_workflow.sh start
 
 ## 安装概览
 
-完整克隆（包含固定版本第三方子模块）：
+克隆项目源码：
 
 ```bash
-git clone --recurse-submodules https://github.com/daxiaozhizhiwu/PBD-AG.git
+git clone https://github.com/daxiaozhizhiwu/PBD-AG.git
 cd PBD-AG
 ```
 

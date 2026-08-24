@@ -27,7 +27,7 @@ If you are cloning DREAM from scratch:
 
 ```bash
 mkdir -p "$(dirname "$DREAM_ROOT")"
-git clone https://github.com/BJHYZJ/DREAM.git --recursive "$DREAM_ROOT"
+git clone https://github.com/BJHYZJ/DREAM.git "$DREAM_ROOT"
 cd "$DREAM_ROOT"
 ```
 
@@ -37,7 +37,6 @@ repository:
 ```bash
 export DREAM_ROOT="/absolute/path/to/DREAM"
 cd "$DREAM_ROOT"
-git submodule update --init --recursive
 ```
 
 Keep `DREAM_ROOT` set in each terminal that follows this guide. You can add the
@@ -80,6 +79,8 @@ conda activate anygrasp
 conda env config vars set PYTHONNOUSERSITE=1
 conda deactivate && conda activate anygrasp
 
+mkdir -p "$DREAM_ROOT/third_party"
+git clone https://github.com/facebookresearch/sam2.git "$DREAM_ROOT/third_party/segment-anything-2"
 cd "$DREAM_ROOT/third_party/segment-anything-2"
 pip install -e .
 
@@ -150,6 +151,9 @@ pip install git+https://github.com/luca-medeiros/lang-segment-anything.git
 ```
 
 Set AnyGrasp binary modules (`python==3.10` example):
+
+Obtain the licensed AnyGrasp SDK separately and place it at
+`$DREAM_ROOT/third_party/anygrasp_sdk` before running the following commands.
 
 ```bash
 cd "$DREAM_ROOT"
