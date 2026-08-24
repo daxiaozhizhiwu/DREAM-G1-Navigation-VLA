@@ -1,0 +1,10 @@
+diff --git a/bin/s2_autonomous_mapping b/bin/s2_autonomous_mapping
+--- a/bin/s2_autonomous_mapping
++++ b/bin/s2_autonomous_mapping
+@@ -147,6 +147,7 @@ timeout --foreground --signal=INT --kill-after=5s "${MAX_RUNTIME}" \
+   /usr/bin/python3 "${ROOT}/tools/s2_frontier_explorer.py" "$@" \
+   --max-goals "${MAX_GOALS}" \
++  --min-frontier-cells 5 \
+   --min-goal-distance-m 0.60 \
+   --max-goal-distance-m 1.50 \
+   --goal-clearance-m 0.30 \

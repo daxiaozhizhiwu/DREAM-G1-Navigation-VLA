@@ -1,0 +1,22 @@
+{
+  "schema_version": "dream/sim-map-calibration/v1",
+  "calibration_id": "synthetic_gates_world_aligned_identity",
+  "sim_T_map": [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0, 0.0],
+    [0.0, 0.0, 0.0, 1.0]
+  ],
+  "correspondence_count": 3,
+  "rmse_m": 0.0,
+  "median_error_m": 0.0,
+  "max_error_m": 0.0,
+  "method": "rigid_kabsch_se3",
+  "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "created_at_ns": 0,
+  "readiness": "diagnostic_fixture",
+  "scale": 1.0,
+  "units": "metres",
+  "synthetic_fixture": true,
+  "warning": "Valid only because this demo replays a Gates experiment whose map frame was generated from the same OmniGibson world. Never use this identity for a real G1 run."
+}

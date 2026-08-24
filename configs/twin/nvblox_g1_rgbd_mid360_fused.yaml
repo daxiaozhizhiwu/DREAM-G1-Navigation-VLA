@@ -1,0 +1,55 @@
+/**:
+  ros__parameters:
+    # Static RGB-D + LiDAR fusion. Release 3.2 dynamic mode cannot be combined
+    # with LiDAR in the stock bringup, so dynamic-object masks are a later gate.
+    global_frame: map
+    voxel_size: 0.04
+    num_cameras: 1
+    use_tf_transforms: true
+    mapping_type: "static_tsdf"
+    tick_period_ms: 10
+    integrate_depth_rate_hz: 15.0
+    integrate_color_rate_hz: 5.0
+    integrate_lidar_rate_hz: 10.0
+    update_mesh_rate_hz: 3.0
+    update_esdf_rate_hz: 5.0
+    publish_layer_rate_hz: 2.0
+    publish_debug_vis_rate_hz: 1.0
+    clear_map_outside_radius_rate_hz: 0.0
+    print_rates_to_console: true
+    print_timings_to_console: true
+    print_delays_to_console: true
+    print_queue_drops_to_console: true
+    print_statistics_on_console_period_ms: 10000
+    use_color: true
+    use_depth: true
+    use_lidar: true
+    lidar_width: 1800
+    lidar_height: 300
+    lidar_min_valid_range_m: 0.30
+    lidar_max_valid_range_m: 20.0
+    use_non_equal_vertical_fov_lidar_params: true
+    min_angle_below_zero_elevation_rad: 0.1221730476
+    max_angle_above_zero_elevation_rad: 0.9599310886
+    maximum_input_queue_length: 15
+    map_clearing_radius_m: -1.0
+    map_clearing_frame_id: map
+    input_qos: "SENSOR_DATA"
+    layer_streamer_bandwidth_limit_mbps: 250.0
+    layer_visualization_exclusion_height_m: 3.2
+    layer_visualization_exclusion_radius_m: -1.0
+    static_mapper:
+      # See nvblox_g1_rgbd.yaml: Isaac ROS 3.2 aborts when preprocessing an
+      # unmasked static depth frame, so this must remain disabled here too.
+      do_depth_preprocessing: false
+      depth_preprocessing_num_dilations: 1
+      projective_integrator_max_integration_distance_m: 20.0
+      projective_integrator_truncation_distance_vox: 4.0
+      projective_integrator_weighting_mode: "inverse_square_tsdf_distance_penalty"
+      projective_integrator_max_weight: 5.0
+      raycast_subsampling_factor: 4
+      workspace_bounds_type: "height_bounds"
+      workspace_bounds_min_height_m: -0.50
+      workspace_bounds_max_height_m: 3.20
+      mesh_integrator_min_weight: 0.1
+      mesh_integrator_weld_vertices: true

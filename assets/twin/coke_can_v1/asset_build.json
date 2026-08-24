@@ -1,0 +1,158 @@
+{
+  "asset_id": "coke_can_v1",
+  "canonical_frame": {
+    "canonical_from_source_linear": [
+      [
+        0.0,
+        0.0,
+        0.0903353622448026
+      ],
+      [
+        0.09265175718849841,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.09254055638081596,
+        0.0
+      ]
+    ],
+    "canonical_from_source_translation_m": [
+      0.0002037965772242754,
+      0.0004148019169329082,
+      -3.2389194733285586e-05
+    ],
+    "front_axis": "+X",
+    "origin": "bottom_center",
+    "up_axis": "+Z"
+  },
+  "claims": {
+    "mass_or_inertia_measured": false,
+    "metric_size": "measured diameter and height",
+    "physical_dynamics_validated": false,
+    "visual_geometry": "Hunyuan3D generated, texture-aware decimated"
+  },
+  "collision": {
+    "faces": 128,
+    "mesh": "collision/coke_can_v1_collision.obj",
+    "type": "32-sided convex cylinder",
+    "vertices": 66
+  },
+  "measurement": {
+    "diameter_m": 0.058,
+    "height_m": 0.096,
+    "mass_kg": null,
+    "provided_by_user": true
+  },
+  "registration": {
+    "faces": 15000,
+    "mesh": "registration/coke_can_v1_registration.obj",
+    "symmetry": {
+      "axis": "+Z",
+      "type": "continuous_axial"
+    }
+  },
+  "runtime_visual": {
+    "bbox_error_m": 0.0,
+    "bbox_max_m": [
+      0.029,
+      0.029,
+      0.096
+    ],
+    "bbox_min_m": [
+      -0.029,
+      -0.029,
+      0.0
+    ],
+    "faces": 15000,
+    "obj": "visual/coke_can_v1.obj",
+    "textures": {
+      "base_color": {
+        "runtime_size": [
+          2048,
+          2048
+        ],
+        "sha256": "c9150e6cb7f6f477731a6984d17ecec576c21e5eda17e81cb34fd6ab91e01058",
+        "source": "texture_pbr_20250901.png",
+        "source_size": [
+          4096,
+          4096
+        ]
+      },
+      "metallic": {
+        "runtime_size": [
+          2048,
+          2048
+        ],
+        "sha256": "17628224053106883377dac14fb9238f69690e8657a9acc6e71a70cbec31abf0",
+        "source": "texture_pbr_20250901_metallic.png",
+        "source_size": [
+          4096,
+          4096
+        ]
+      },
+      "normal": {
+        "runtime_size": [
+          2048,
+          2048
+        ],
+        "sha256": "8c268cc990fe685b392d3dc40e03251c5388f1333f3bb47be4fcc43bf5b48959",
+        "source": "texture_pbr_20250901_normal.png",
+        "source_size": [
+          4096,
+          4096
+        ]
+      },
+      "roughness": {
+        "runtime_size": [
+          2048,
+          2048
+        ],
+        "sha256": "d73d2a10bbc22447bcafd7971fb8e68cab7b262e114e4196d0a7891131487c14",
+        "source": "texture_pbr_20250901_roughness.png",
+        "source_size": [
+          4096,
+          4096
+        ]
+      }
+    },
+    "usd": "visual/coke_can_v1.usda",
+    "usd_faces": 15000,
+    "usd_vertices": 10255,
+    "vertices": 7498
+  },
+  "schema_version": "dream/coke-can-asset-build/v1",
+  "semantic_class": "cola_can",
+  "source": {
+    "archive": "/opt/dream-workspace/\u7269\u4f53\u6a21\u578b\u548c\u56fe\u7247/\u53ef\u4e50\u7f50/411d90f95077a3638d66f1262dea0c4c.zip",
+    "archive_sha256": "767281ad4b1b0d2552fc98e60612110d8efdf69b33103cf48f1dcbd2f666b5dd",
+    "decimated_obj_bounds_before_metric_scale": {
+      "max": [
+        0.308523,
+        1.037733,
+        0.31877
+      ],
+      "min": [
+        -0.317477,
+        0.00035,
+        -0.323282
+      ]
+    },
+    "obj_bounds": {
+      "max": [
+        0.308441,
+        1.037564,
+        0.318768
+      ],
+      "min": [
+        -0.317449,
+        -0.0,
+        -0.323227
+      ]
+    },
+    "obj_faces": 50000,
+    "obj_vertices": 24998,
+    "source_up_axis": "+Y"
+  }
+}

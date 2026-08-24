@@ -1,0 +1,12 @@
+extends: house_single_floor_full_pipeline.yaml
+experiment:
+  name: house_single_floor_adapter_smoke
+simulation:
+  num_frames: 40
+  explore_num_goals: 3
+exploration:
+  fixture_priority_enabled: false
+  auto_stop: false
+evaluation:
+  prefix_benchmark: false
+

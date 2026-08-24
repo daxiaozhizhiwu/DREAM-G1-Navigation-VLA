@@ -1,0 +1,46 @@
+extends: hotel_suite_large_full_pipeline.yaml
+
+experiment:
+  name: house_single_floor_full_pipeline
+
+simulation:
+  scene: house_single_floor
+  seed: 7
+  num_frames: 2000
+  explore_num_goals: 36
+  explore_goal_candidates: 64
+  explore_min_goal_distance_m: 2.0
+
+exploration:
+  fixture_class_min_similarity: bed=0.10,desk=0.10,nightstand=0.10,table=0.10,fridge=0.11
+  fixture_class_dbscan_eps_m: bed=0.36,desk=0.32,nightstand=0.28,table=0.32,fridge=0.40
+  fixture_class_min_cluster_points: bed=100,desk=80,nightstand=60,table=70,fridge=70
+  auto_stop_min_frames: 300
+  stalled_navigation_stop_frames: 140
+
+taxonomy:
+  fixture_classes: [bed, desk, nightstand, table, fridge]
+  evaluated_classes: [bed, desk, nightstand, table, fridge, shelf, television, door]
+  class_aliases:
+    coffee table: table
+    breakfast table: table
+  class_file: configs/scene_graph/house_single_floor_classes.txt
+
+mapping:
+  queries: floor,bed,desk,nightstand,table,fridge,shelf,television,door
+  class_min_similarity: floor=0.08,bed=0.10,desk=0.10,nightstand=0.10,table=0.10,fridge=0.11,shelf=0.09,television=0.10,door=0.09
+  class_dbscan_eps: bed=0.36,desk=0.32,nightstand=0.28,table=0.32,fridge=0.40,shelf=0.32,television=0.28,door=0.32
+  class_dbscan_min_samples: bed=12,desk=12,nightstand=10,table=10,fridge=10,shelf=8,television=10,door=6
+  class_min_points_per_object: bed=100,desk=80,nightstand=60,table=70,fridge=70,shelf=30,television=40,door=30
+  association_fragment_classes: bed,desk,table
+
+inspection:
+  target_fixture_classes: table
+  max_targets: 4
+  class_min_projected_support_area_ratio: ""
+  class_min_depth_consistent_surface_ratio: ""
+
+evaluation:
+  pose_seed: 7
+  ground_truth_aggregate_fixture_classes: [shelf]
+  dynamic_object_schedule: configs/simulation/house_single_floor_fine_objects.json

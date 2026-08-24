@@ -1,0 +1,86 @@
+extends: unseen_household_generalization.yaml
+
+experiment:
+  name: gates_bedroom_full_pipeline
+
+simulation:
+  scene: gates_bedroom
+  trav_map_with_objects: false
+  open_doors_on_start: true
+  seed: 7
+  # The first run showed that the compact scene was already mapped by roughly
+  # 300--340 keyframes.  Keep a 420-frame ceiling for convergence margin
+  # without spending another 550 frames after the graph has stabilized.
+  # Shared formal upper bound; auto-stop may terminate this compact scene
+  # earlier once exploration and the fixture graph are stable.
+  num_frames: 600
+  explore_num_goals: 20
+  explore_goal_candidates: 56
+  explore_min_goal_distance_m: 1.35
+  initial_pose_policy: largest_component
+  initial_pose_min_clearance_m: 0.35
+
+exploration:
+  fixture_class_prompt_aliases: "floor=floor|wood floor|tile floor|ground;bed=bed|double bed|single bed;desk=desk|writing desk|work desk;nightstand=nightstand|bedside table|bedside cabinet;table=table|breakfast table|coffee table|dining table;shelf=shelf|bookcase|bookshelf;sofa=sofa|couch;armchair=armchair|lounge chair"
+  fixture_class_min_similarity: bed=0.10,desk=0.10,nightstand=0.10,table=0.105,shelf=0.105,sofa=0.105,armchair=0.105
+  fixture_min_score_margin: 0.012
+  fixture_class_dbscan_eps_m: bed=0.36,desk=0.32,nightstand=0.28,table=0.32,shelf=0.32,sofa=0.40,armchair=0.32
+  fixture_class_min_cluster_points: bed=100,desk=80,nightstand=55,table=65,shelf=40,sofa=80,armchair=60
+  fixture_class_min_height_m: bed=0.55,shelf=0.50,sofa=0.45,armchair=0.45
+  fixture_class_min_horizontal_span_m: bed=0.60,desk=0.40,nightstand=0.25,table=0.35,shelf=0.45,sofa=0.70,armchair=0.40
+  fixture_class_min_horizontal_minor_span_m: bed=0.60,desk=0.40,nightstand=0.25,table=0.35,shelf=0.18,sofa=0.50,armchair=0.35
+  fixture_class_max_bbox_min_z_m: bed=0.55
+  fixture_horizontal_slab_classes: ""
+  fixture_revisit_merge_classes: ""
+  online_fixture_vlm_verify: true
+  auto_stop_min_frames: 200
+  stalled_navigation_stop_frames: 100
+  frontier_goal_min_hold_frames: 14
+
+taxonomy:
+  fixture_classes: [bed, desk, nightstand, table, shelf, sofa, armchair]
+  evaluated_classes: [bed, desk, nightstand, table, shelf, sofa, armchair]
+  class_aliases:
+    breakfast table: table
+    coffee table: table
+    bookcase: shelf
+  class_file: configs/scene_graph/gates_bedroom_classes.txt
+
+mapping:
+  queries: floor,bed,desk,nightstand,table,shelf,sofa,armchair,wall,chair,lamp,ottoman,cabinet
+  class_prompt_aliases: "floor=floor|wood floor|tile floor|ground;bed=bed|double bed|single bed;desk=desk|writing desk|work desk;nightstand=nightstand|bedside table|bedside cabinet;table=table|breakfast table|coffee table|dining table;shelf=shelf|bookcase|bookshelf;sofa=sofa|couch;armchair=armchair|lounge chair"
+  class_min_similarity: floor=0.08,bed=0.10,desk=0.10,nightstand=0.10,table=0.105,shelf=0.105,sofa=0.105,armchair=0.105
+  min_score_margin: 0.012
+  class_dbscan_eps: bed=0.36,desk=0.32,nightstand=0.28,table=0.32,shelf=0.32,sofa=0.40,armchair=0.32
+  class_dbscan_min_samples: bed=12,desk=10,nightstand=8,table=10,shelf=8,sofa=12,armchair=10
+  class_min_points_per_object: bed=100,desk=80,nightstand=55,table=65,shelf=40,sofa=80,armchair=60
+  class_min_height_m: bed=0.55,shelf=0.50,sofa=0.45,armchair=0.45
+  class_min_horizontal_span_m: bed=0.60,desk=0.40,nightstand=0.25,table=0.35,shelf=0.45,sofa=0.70,armchair=0.40
+  class_min_horizontal_minor_span_m: bed=0.60,desk=0.40,nightstand=0.25,table=0.35,shelf=0.18,sofa=0.50,armchair=0.35
+  class_max_bbox_min_z_m: bed=0.55
+  horizontal_slab_classes: ""
+  association_fragment_merge: false
+  association_fragment_classes: ""
+  mllm_include_classes: bed,desk,nightstand,table,shelf,sofa,armchair
+
+inspection:
+  target_fixture_classes: [bed, desk, nightstand, table, shelf]
+  support_focus_classes: [bed, desk, nightstand, table]
+  support_focus_height_offsets_m: {bed: 0.0, desk: 0.0, nightstand: 0.08, table: 0.0}
+  max_targets: 0
+  class_min_projected_support_area_ratio: nightstand=0.06
+  class_min_depth_consistent_surface_ratio: bed=0.25,desk=0.10,nightstand=0.35,table=0.10,shelf=0.20
+
+evaluation:
+  pose_seed: 7
+  ground_truth_aggregate_fixture_classes: [shelf]
+  ground_truth_fixture_assembly_xy_gap_m: 0.15
+  ground_truth_fixture_assembly_max_yaw_difference_deg: 20.0
+  ground_truth_max_fixture_horizontal_span_m: 3.5
+  observable_gt_depth_tolerance_m: 0.18
+  observable_gt_samples_per_axis: 4
+  observable_gt_min_visible_samples: 2
+  observable_gt_min_visible_ratio: 0.05
+  observable_gt_frame_stride: 2
+  observable_gt_prefix_frame_stride: 4
+  dynamic_object_schedule: configs/simulation/gates_bedroom_fine_objects.json

@@ -1,0 +1,51 @@
+{
+  "schema_version": "dream/benevolence_fine_results/frozen-v1",
+  "date": "2026-07-28",
+  "development_seed": 7,
+  "held_out_application_seeds": [
+    17,
+    27
+  ],
+  "ground_truth_count_per_seed": 12,
+  "config": {
+    "path": "configs/simulation/benevolence_1_int_fine_reconciliation_frozen_v1.json",
+    "sha256": "2db5ddf8713299177a7a61d15acf30886e1884e6c27e6f6f84803c95972831a2"
+  },
+  "implementation": {
+    "path": "tools/finalize_multiview_fine_graph.py",
+    "sha256": "ace7bc468190baeeb1431d398da76df25621565b5e2b1f291e1a461ca603ef91"
+  },
+  "results": {
+    "7": {
+      "precision": 0.9090909090909091,
+      "recall": 0.8333333333333334,
+      "f1": 0.8695652173913043,
+      "scene_graph_sha256": "d5925461597ce468d8448c2fd9c9764cfa073d52d95cd3653193ba41883c1d43",
+      "metrics_sha256": "78ebec7effcf3b151dfb17aa77ac71dc6979d71f6af5204f3756ee10b585bf21"
+    },
+    "17": {
+      "precision": 0.875,
+      "recall": 0.5833333333333334,
+      "f1": 0.7000000000000001,
+      "scene_graph_sha256": "7f81e55432f11d77fbfc169623604d069c687120fad23f993c0ca249b6f4639c",
+      "metrics_sha256": "b528d73f5cf51e6ee0b8c373f505e8b7e874003b6f6a87fc16a00be218a20f6b"
+    },
+    "27": {
+      "precision": 1.0,
+      "recall": 0.5833333333333334,
+      "f1": 0.7368421052631579,
+      "scene_graph_sha256": "d813d950cbf98cc6a044317da86cb33659f52c163f23da1927d50db518b0d425",
+      "metrics_sha256": "74d2c2267c69b5ce27f35ff88c764122be0507ff9472a93e0051eb6137ade178"
+    }
+  },
+  "aggregate": {
+    "precision_mean": 0.928030303030303,
+    "precision_sample_sd": 0.06461637162587872,
+    "recall_mean": 0.6666666666666667,
+    "recall_sample_sd": 0.14433756729740643,
+    "f1_mean": 0.7688024408848207,
+    "f1_sample_sd": 0.08918625469783485,
+    "matched_center_error_m_mean": 0.029971101024366353
+  },
+  "ground_truth_used_by_algorithm": false
+}

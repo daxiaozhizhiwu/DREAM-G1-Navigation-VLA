@@ -1,0 +1,80 @@
+{
+  "schema_version": "pbd-ag/controlled-navigation/v1",
+  "description": "Fixed sensor-only revisit trajectory for fair dynamic-memory evaluation. Coordinates specify camera viewpoints only and contain no object labels or dynamic event state.",
+  "initialize_at_first_goal": true,
+  "evaluation_frames": [
+    29,
+    59,
+    79,
+    99,
+    109,
+    119,
+    149,
+    159,
+    169,
+    199,
+    209,
+    219,
+    249,
+    269,
+    299
+  ],
+  "goals": [
+    {
+      "start_frame": 1,
+      "end_frame": 35,
+      "goal_id": "viewpoint_a_initial",
+      "label": "viewpoint_a_initial",
+      "goal_xyt": [0.30, -3.70, 3.141592653589793]
+    },
+    {
+      "start_frame": 36,
+      "end_frame": 85,
+      "goal_id": "viewpoint_b_first_revisit",
+      "label": "viewpoint_b_first_revisit",
+      "goal_xyt": [0.40, -3.00, -2.05]
+    },
+    {
+      "start_frame": 86,
+      "end_frame": 125,
+      "goal_id": "viewpoint_b_second_revisit",
+      "label": "viewpoint_b_second_revisit",
+      "goal_xyt": [0.40, -3.00, -2.05]
+    },
+    {
+      "start_frame": 126,
+      "end_frame": 175,
+      "goal_id": "viewpoint_a_disappearance_revisit",
+      "label": "viewpoint_a_disappearance_revisit",
+      "goal_xyt": [0.30, -3.70, 3.141592653589793]
+    },
+    {
+      "start_frame": 176,
+      "end_frame": 225,
+      "goal_id": "viewpoint_c_reparent_revisit",
+      "label": "viewpoint_c_reparent_revisit",
+      "goal_xyt": [0.30, -1.42, 3.141592653589793]
+    },
+    {
+      "start_frame": 226,
+      "end_frame": 250,
+      "goal_id": "viewpoint_b_final_audit",
+      "label": "viewpoint_b_final_audit",
+      "goal_xyt": [0.40, -3.00, -2.05]
+    },
+    {
+      "start_frame": 251,
+      "end_frame": 275,
+      "goal_id": "viewpoint_a_final_audit",
+      "label": "viewpoint_a_final_audit",
+      "goal_xyt": [0.30, -3.70, 3.141592653589793]
+    },
+    {
+      "start_frame": 276,
+      "end_frame": 299,
+      "goal_id": "viewpoint_c_final_audit",
+      "label": "viewpoint_c_final_audit",
+      "goal_xyt": [0.30, -1.42, 3.141592653589793]
+    }
+  ]
+}

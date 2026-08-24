@@ -1,0 +1,12 @@
+floor
+table
+desk
+nightstand
+shelf
+bed
+stand
+fridge
+television
+door
+cabinet
+counter

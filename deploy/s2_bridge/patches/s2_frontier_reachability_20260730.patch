@@ -1,0 +1,120 @@
+diff --git a/tools/s2_frontier_explorer.py b/tools/s2_frontier_explorer.py
+--- a/tools/s2_frontier_explorer.py
++++ b/tools/s2_frontier_explorer.py
+@@ -65,6 +65,47 @@ def cells_to_world(cells: np.ndarray, origin_x: float, origin_y: float, resolut
+     return result
+ 
+ 
++def reachable_free_mask(
++    grid: np.ndarray,
++    robot_cell: tuple[float, float],
++    start_search_radius_cells: int = 8,
++) -> np.ndarray:
++    """Return the 4-connected known-free component containing the robot."""
++    height, width = grid.shape
++    center_row = int(round(robot_cell[0]))
++    center_col = int(round(robot_cell[1]))
++    start: tuple[int, int] | None = None
++    best_distance = float("inf")
++    radius = max(0, int(start_search_radius_cells))
++    for row in range(max(0, center_row - radius), min(height, center_row + radius + 1)):
++        for col in range(max(0, center_col - radius), min(width, center_col + radius + 1)):
++            if grid[row, col] != 0:
++                continue
++            distance = (row - robot_cell[0]) ** 2 + (col - robot_cell[1]) ** 2
++            if distance < best_distance:
++                start = (row, col)
++                best_distance = float(distance)
++
++    reachable = np.zeros_like(grid, dtype=bool)
++    if start is None:
++        return reachable
++
++    queue = deque([start])
++    reachable[start] = True
++    while queue:
++        row, col = queue.popleft()
++        for next_row, next_col in (
++            (row - 1, col), (row + 1, col), (row, col - 1), (row, col + 1)
++        ):
++            if (
++                0 <= next_row < height
++                and 0 <= next_col < width
++                and grid[next_row, next_col] == 0
++                and not reachable[next_row, next_col]
++            ):
++                reachable[next_row, next_col] = True
++                queue.append((next_row, next_col))
++    return reachable
++
++
+ def approach_cell(
+     grid: np.ndarray,
+     frontier_cell: np.ndarray,
+@@ -166,6 +207,12 @@ def main() -> None:
+             now = time.monotonic()
+             self.blacklist = [entry for entry in self.blacklist if entry[2] > now]
+             candidates: list[tuple[float, float, float]] = []
++            robot_cell = (
++                (self.robot_xy[1] - float(info.origin.position.y)) / float(info.resolution) - 0.5,
++                (self.robot_xy[0] - float(info.origin.position.x)) / float(info.resolution) - 0.5,
++            )
++            reachable = reachable_free_mask(values, robot_cell)
+             for component in connected_components(mask):
+                 if len(component) < int(args.min_frontier_cells):
+                     continue
+@@ -180,10 +227,6 @@ def main() -> None:
+                 clearance_cells = int(
+                     math.ceil(float(args.goal_clearance_m) / float(info.resolution))
+                 )
+-                robot_cell = (
+-                    (self.robot_xy[1] - float(info.origin.position.y)) / float(info.resolution) - 0.5,
+-                    (self.robot_xy[0] - float(info.origin.position.x)) / float(info.resolution) - 0.5,
+-                )
+                 selected_cell = approach_cell(
+                     values, representative_cell, robot_cell,
+                     float(args.frontier_standoff_m) / float(info.resolution), clearance_cells,
+@@ -191,6 +234,8 @@ def main() -> None:
+                 )
+                 if selected_cell is None:
+                     continue
++                if not reachable[selected_cell]:
++                    continue
+                 selected_world = cells_to_world(
+                     np.asarray([selected_cell]), float(info.origin.position.x),
+                     float(info.origin.position.y), float(info.resolution),
+diff --git a/tests/test_frontier_explorer.py b/tests/test_frontier_explorer.py
+--- a/tests/test_frontier_explorer.py
++++ b/tests/test_frontier_explorer.py
+@@ -2,7 +2,12 @@
+ 
+ import numpy as np
+ 
+-from tools.s2_frontier_explorer import approach_cell, connected_components, frontier_mask
++from tools.s2_frontier_explorer import (
++    approach_cell,
++    connected_components,
++    frontier_mask,
++    reachable_free_mask,
++)
+ 
+ 
+ def main() -> None:
+@@ -25,6 +30,18 @@ def main() -> None:
+     row, col = selected
+     assert np.all(grid[row - 1 : row + 2, col - 1 : col + 2] == 0)
++
++    # A geometrically plausible goal in another free-space island must never
++    # be sent to Nav2 as an autonomous frontier target.
++    islands = np.full((9, 13), -1, dtype=np.int16)
++    islands[2:7, 1:5] = 0
++    islands[2:7, 8:12] = 0
++    islands[:, 6] = 100
++    reachable = reachable_free_mask(islands, (4.0, 2.0), start_search_radius_cells=2)
++    assert np.all(reachable[2:7, 1:5])
++    assert not np.any(reachable[2:7, 8:12])
++    assert not reachable[4, 6]
++
+     print("frontier exploration geometry: PASS")
+ 
+ 

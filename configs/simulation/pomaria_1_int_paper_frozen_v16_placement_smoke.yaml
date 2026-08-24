@@ -1,0 +1,10 @@
+extends: pomaria_1_int_paper_frozen_v16.yaml
+
+experiment:
+  name: pomaria_1_int_paper_frozen_v16_placement_smoke
+
+simulation:
+  num_frames: 1
+
+exploration:
+  auto_stop: false

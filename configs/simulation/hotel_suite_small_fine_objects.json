@@ -1,0 +1,56 @@
+{
+  "schema_version": "pbd-ag/dynamic-object-schedule/v2",
+  "description": "Twelve frozen fine objects distributed across the native bed and desk in hotel_suite_small. All positions are resolved from support AABBs and must pass the surface-placement manifest before any formal run.",
+  "fixed_base": true,
+  "objects": {
+    "small_bed_notebook_0_gt": {
+      "name": "inspection_notebook_small_bed_0", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "bed_mykwrc_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_mykwrc_0", "surface_uv": [0.15, 0.18]}}
+    },
+    "small_bed_cup_0_gt": {
+      "name": "inspection_cup_small_bed_0", "category": "teacup", "model": "cpozxi",
+      "initial": {"present": true, "parent_id": "bed_mykwrc_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_mykwrc_0", "surface_uv": [0.38, 0.18]}}
+    },
+    "small_bed_water_0_gt": {
+      "name": "inspection_water_small_bed_0", "category": "water_bottle", "model": "ackxiy", "evaluation_class_name": "plastic bottle",
+      "initial": {"present": true, "parent_id": "bed_mykwrc_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_mykwrc_0", "surface_uv": [0.62, 0.18]}}
+    },
+    "small_bed_pen_0_gt": {
+      "name": "inspection_pen_small_bed_0", "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "bed_mykwrc_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_mykwrc_0", "surface_uv": [0.85, 0.18]}}
+    },
+    "small_bed_tissue_0_gt": {
+      "name": "inspection_tissue_small_bed_0", "category": "box_of_tissues", "model": "zutrxn",
+      "initial": {"present": true, "parent_id": "bed_mykwrc_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_mykwrc_0", "surface_uv": [0.18, 0.78]}}
+    },
+    "small_bed_notebook_1_gt": {
+      "name": "inspection_notebook_small_bed_1", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "bed_mykwrc_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_mykwrc_0", "surface_uv": [0.42, 0.78]}}
+    },
+    "small_bed_cup_1_gt": {
+      "name": "inspection_cup_small_bed_1", "category": "teacup", "model": "cpozxi",
+      "initial": {"present": true, "parent_id": "bed_mykwrc_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_mykwrc_0", "surface_uv": [0.66, 0.78]}}
+    },
+    "small_bed_pen_1_gt": {
+      "name": "inspection_pen_small_bed_1", "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "bed_mykwrc_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_mykwrc_0", "surface_uv": [0.86, 0.78]}}
+    },
+    "small_desk_tissue_gt": {
+      "name": "inspection_tissue_small_desk", "category": "box_of_tissues", "model": "zutrxn",
+      "initial": {"present": true, "parent_id": "desk_sjugsf_0", "parent_class_name": "desk", "parent_relation": "on", "surface_placement": {"parent_id": "desk_sjugsf_0", "surface_uv": [0.50, 0.08]}}
+    },
+    "small_desk_notebook_gt": {
+      "name": "inspection_notebook_small_desk", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "desk_sjugsf_0", "parent_class_name": "desk", "parent_relation": "on", "surface_placement": {"parent_id": "desk_sjugsf_0", "surface_uv": [0.50, 0.36]}}
+    },
+    "small_desk_cup_gt": {
+      "name": "inspection_cup_small_desk", "category": "teacup", "model": "cpozxi",
+      "initial": {"present": true, "parent_id": "desk_sjugsf_0", "parent_class_name": "desk", "parent_relation": "on", "surface_placement": {"parent_id": "desk_sjugsf_0", "surface_uv": [0.50, 0.66]}}
+    },
+    "small_desk_water_gt": {
+      "name": "inspection_water_small_desk", "category": "water_bottle", "model": "ackxiy", "evaluation_class_name": "plastic bottle",
+      "initial": {"present": true, "parent_id": "desk_sjugsf_0", "parent_class_name": "desk", "parent_relation": "on", "surface_placement": {"parent_id": "desk_sjugsf_0", "surface_uv": [0.50, 0.92]}}
+    }
+  },
+  "events": []
+}

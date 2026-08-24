@@ -1,0 +1,20 @@
+{
+  "schema_version": "pbd-ag/dynamic-object-schedule/v2",
+  "description": "Ten frozen fine objects on three native support fixtures in Merom_0_int; fixed before any formal seed run.",
+  "fixed_base": true,
+  "objects": {
+    "merom_bed_tissue_gt": {"name": "inspection_tissue_box_merom_bed", "category": "box_of_tissues", "model": "zutrxn", "initial": {"present": true, "parent_id": "bed_zrumze_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_zrumze_0", "surface_uv": [0.25, 0.25]}}},
+    "merom_bed_notebook_gt": {"name": "inspection_notebook_merom_bed", "category": "notebook", "model": "aanuhi", "initial": {"present": true, "parent_id": "bed_zrumze_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_zrumze_0", "surface_uv": [0.75, 0.25]}}},
+    "merom_bed_cup_gt": {"name": "inspection_coffee_cup_merom_bed", "category": "teacup", "model": "cpozxi", "initial": {"present": true, "parent_id": "bed_zrumze_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_zrumze_0", "surface_uv": [0.25, 0.75]}}},
+    "merom_bed_water_gt": {"name": "inspection_water_bottle_merom_bed", "category": "water_bottle", "model": "ackxiy", "evaluation_class_name": "plastic bottle", "initial": {"present": true, "parent_id": "bed_zrumze_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_zrumze_0", "surface_uv": [0.75, 0.75]}}},
+
+    "merom_breakfast_tissue_gt": {"name": "inspection_tissue_box_merom_breakfast", "category": "box_of_tissues", "model": "zutrxn", "initial": {"present": true, "parent_id": "breakfast_table_skczfi_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_skczfi_0", "surface_uv": [0.22, 0.25]}}},
+    "merom_breakfast_notebook_gt": {"name": "inspection_notebook_merom_breakfast", "category": "notebook", "model": "aanuhi", "initial": {"present": true, "parent_id": "breakfast_table_skczfi_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_skczfi_0", "surface_uv": [0.78, 0.25]}}},
+    "merom_breakfast_cup_gt": {"name": "inspection_coffee_cup_merom_breakfast", "category": "teacup", "model": "cpozxi", "initial": {"present": true, "parent_id": "breakfast_table_skczfi_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_skczfi_0", "surface_uv": [0.50, 0.76]}}},
+
+    "merom_coffee_tissue_gt": {"name": "inspection_tissue_box_merom_coffee", "category": "box_of_tissues", "model": "zutrxn", "initial": {"present": true, "parent_id": "coffee_table_dnsjnv_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_dnsjnv_0", "surface_uv": [0.22, 0.25]}}},
+    "merom_coffee_notebook_gt": {"name": "inspection_notebook_merom_coffee", "category": "notebook", "model": "aanuhi", "initial": {"present": true, "parent_id": "coffee_table_dnsjnv_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_dnsjnv_0", "surface_uv": [0.78, 0.25]}}},
+    "merom_coffee_cup_gt": {"name": "inspection_coffee_cup_merom_coffee", "category": "teacup", "model": "cpozxi", "initial": {"present": true, "parent_id": "coffee_table_dnsjnv_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_dnsjnv_0", "surface_uv": [0.50, 0.76]}}}
+  },
+  "events": []
+}

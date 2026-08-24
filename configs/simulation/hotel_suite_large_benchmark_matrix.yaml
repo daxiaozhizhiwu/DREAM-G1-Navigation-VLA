@@ -1,0 +1,50 @@
+base_config: configs/simulation/hotel_suite_large_world_model.yaml
+seeds: [7, 17, 27]
+
+variants:
+  ours_oracle:
+    simulation:
+      trajectory_mode: dream_frontier
+    exploration:
+      fixture_priority_enabled: true
+    evaluation:
+      pose_protocol: oracle
+
+  frontier_only_oracle:
+    simulation:
+      trajectory_mode: dream_frontier
+    exploration:
+      fixture_priority_enabled: false
+    evaluation:
+      pose_protocol: oracle
+
+  ours_noisy_odom:
+    simulation:
+      trajectory_mode: dream_frontier
+    exploration:
+      fixture_priority_enabled: true
+    evaluation:
+      pose_protocol: noisy_odom
+      translation_noise_std_m: 0.03
+      yaw_noise_std_deg: 1.5
+
+  ours_drift:
+    simulation:
+      trajectory_mode: dream_frontier
+    exploration:
+      fixture_priority_enabled: true
+    evaluation:
+      pose_protocol: drift
+      translation_noise_std_m: 0.01
+      yaw_noise_std_deg: 0.5
+      translation_drift_m_per_m: 0.01
+      yaw_drift_deg_per_m: 0.3
+
+  oracle_coverage_goals:
+    simulation:
+      trajectory_mode: robot_explore
+    exploration:
+      fixture_priority_enabled: false
+      auto_stop: false
+    evaluation:
+      pose_protocol: oracle

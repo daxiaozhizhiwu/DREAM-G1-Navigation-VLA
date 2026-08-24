@@ -1,0 +1,90 @@
+.high-contrast-dropdown {
+  margin-bottom: 12px;
+}
+
+.high-contrast-dropdown .Select-control,
+.high-contrast-dropdown .select__control {
+  background: #f8fafc !important;
+  border: 2px solid #64748b !important;
+  color: #102033 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  min-height: 38px !important;
+}
+
+.high-contrast-dropdown .Select-value-label,
+.high-contrast-dropdown .Select-placeholder,
+.high-contrast-dropdown .Select-input > input,
+.high-contrast-dropdown .select__single-value,
+.high-contrast-dropdown .select__placeholder,
+.high-contrast-dropdown .select__input-container {
+  color: #102033 !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+.high-contrast-dropdown .Select-arrow,
+.high-contrast-dropdown .select__indicator {
+  color: #102033 !important;
+  border-top-color: #102033 !important;
+}
+
+.high-contrast-dropdown .Select-menu-outer,
+.high-contrast-dropdown .select__menu {
+  background: #f8fafc !important;
+  color: #102033 !important;
+  border: 2px solid #64748b !important;
+  font-weight: 700 !important;
+  z-index: 2000 !important;
+}
+
+.high-contrast-dropdown .VirtualizedSelectOption,
+.high-contrast-dropdown .Select-option,
+.high-contrast-dropdown .select__option {
+  background: #f8fafc !important;
+  color: #102033 !important;
+}
+
+.high-contrast-dropdown .VirtualizedSelectFocusedOption,
+.high-contrast-dropdown .Select-option.is-focused,
+.high-contrast-dropdown .select__option--is-focused {
+  background: #cbd5e1 !important;
+  color: #020617 !important;
+}
+
+input[type="number"]::placeholder {
+  color: #334155 !important;
+  opacity: 1 !important;
+}
+
+.native-click-map {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 78vh;
+  object-fit: contain;
+  object-position: left top;
+  cursor: crosshair;
+  image-rendering: pixelated;
+  border: 4px solid #d946ef;
+  border-radius: 4px;
+  background: #cbd5e1;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.native-click-map:hover {
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.28);
+}
+
+.native-map-caption {
+  margin-top: 8px;
+  padding: 8px 10px;
+  color: #cffafe;
+  background: #164e63;
+  border-left: 5px solid #22d3ee;
+  font-weight: 700;
+}

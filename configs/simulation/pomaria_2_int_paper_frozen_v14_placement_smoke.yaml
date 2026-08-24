@@ -1,0 +1,15 @@
+extends: pomaria_2_int_paper_frozen_v14.yaml
+
+experiment:
+  name: pomaria_2_int_paper_frozen_v14_placement_smoke
+
+simulation:
+  num_frames: 12
+  explore_num_goals: 2
+
+exploration:
+  fixture_priority_enabled: false
+  auto_stop: false
+
+evaluation:
+  prefix_benchmark: false

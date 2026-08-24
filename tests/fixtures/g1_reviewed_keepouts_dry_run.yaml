@@ -1,0 +1,6 @@
+schema_version: dream/reviewed-session-keepouts/v1
+frame_id: reviewed_map
+operator_reviewed: true
+fixture_only: true
+polygons_reviewed_map:
+  - [[0.0, 0.0], [0.2, 0.0], [0.2, 1.0], [0.0, 1.0]]

@@ -1,0 +1,30 @@
+{
+  "schema_version": "dream/g1-foundationpose-targets/v1",
+  "asset_registry": "assets.coke_can_demo.json",
+  "targets": [
+    {
+      "object_id": "replace_with_fine_detection_object_id_001",
+      "asset_id": "coke_can_v1",
+      "mesh_path": "../../assets/twin/coke_can_v1/registration/coke_can_v1_registration.obj",
+      "initial_mask_path": "coke_can_masks/coke_can_001.png"
+    },
+    {
+      "object_id": "replace_with_fine_detection_object_id_002",
+      "asset_id": "coke_can_v1",
+      "mesh_path": "../../assets/twin/coke_can_v1/registration/coke_can_v1_registration.obj",
+      "initial_mask_path": "coke_can_masks/coke_can_002.png"
+    },
+    {
+      "object_id": "replace_with_fine_detection_object_id_003",
+      "asset_id": "coke_can_v1",
+      "mesh_path": "../../assets/twin/coke_can_v1/registration/coke_can_v1_registration.obj",
+      "initial_mask_path": "coke_can_masks/coke_can_003.png"
+    }
+  ],
+  "notes": [
+    "Keep every target detected in the live bootstrap frame (currently one to eight).",
+    "Every object_id must be the persistent ID produced by fine-grained recognition.",
+    "Each 640x360 mask must correspond to that same physical instance in the first operation RGB-D frame.",
+    "The service never receives simulator ground truth; masks come from real fine detection or an explicitly labelled diagnostic ROI."
+  ]
+}

@@ -1,0 +1,18 @@
+DREAM-G1 Navigation, Inspection and Twin Integration
+
+This repository is a derivative engineering project based on:
+
+  DREAM: Dynamic Resilient Spatio-Semantic Memory with Hybrid Localization
+  for Mobile Manipulation
+  Upstream: https://github.com/BJHYZJ/DREAM
+  Copyright (c) 2026 BJHYZJ
+  License: MIT
+
+The original copyright notice and MIT license are retained in LICENSE.
+Subsequent G1 integration, fixed-map navigation, inspection, twin, VLA and
+Agent interface changes are maintained by GitHub user daxiaozhizhiwu.
+
+Third-party source, submodules, models, SDKs and assets remain subject to their
+own licenses. Model weights and hardware-specific runtime packages are not
+redistributed by this repository.
+

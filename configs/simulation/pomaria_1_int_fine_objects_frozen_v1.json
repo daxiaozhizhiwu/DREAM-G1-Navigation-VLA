@@ -1,0 +1,23 @@
+{
+  "schema_version": "pbd-ag/dynamic-object-schedule/v2",
+  "description": "Twelve frozen fine objects distributed uniformly across the four native tables in Pomaria_1_int.",
+  "fixed_base": true,
+  "objects": {
+    "p1_breakfast_tissue_gt": {"name": "inspection_tissue_box_p1_breakfast", "category": "box_of_tissues", "model": "zutrxn", "initial": {"present": true, "parent_id": "breakfast_table_uhrsex_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_uhrsex_0", "surface_uv": [0.25, 0.25]}}},
+    "p1_breakfast_notebook_gt": {"name": "inspection_notebook_p1_breakfast", "category": "notebook", "model": "aanuhi", "initial": {"present": true, "parent_id": "breakfast_table_uhrsex_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_uhrsex_0", "surface_uv": [0.75, 0.25]}}},
+    "p1_breakfast_cup_gt": {"name": "inspection_coffee_cup_p1_breakfast", "category": "teacup", "model": "cpozxi", "initial": {"present": true, "parent_id": "breakfast_table_uhrsex_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_uhrsex_0", "surface_uv": [0.50, 0.75]}}},
+
+    "p1_coffee0_tissue_gt": {"name": "inspection_tissue_box_p1_coffee0", "category": "box_of_tissues", "model": "zutrxn", "initial": {"present": true, "parent_id": "coffee_table_dnsjnv_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_dnsjnv_0", "surface_uv": [0.25, 0.25]}}},
+    "p1_coffee0_notebook_gt": {"name": "inspection_notebook_p1_coffee0", "category": "notebook", "model": "aanuhi", "initial": {"present": true, "parent_id": "coffee_table_dnsjnv_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_dnsjnv_0", "surface_uv": [0.75, 0.25]}}},
+    "p1_coffee0_pen_gt": {"name": "inspection_pen_p1_coffee0", "category": "pen", "model": "enfumt", "initial": {"present": true, "parent_id": "coffee_table_dnsjnv_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_dnsjnv_0", "surface_uv": [0.50, 0.75]}}},
+
+    "p1_coffee1_tissue_gt": {"name": "inspection_tissue_box_p1_coffee1", "category": "box_of_tissues", "model": "zutrxn", "initial": {"present": true, "parent_id": "coffee_table_gcollb_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_gcollb_0", "surface_uv": [0.15, 0.50]}}},
+    "p1_coffee1_notebook_gt": {"name": "inspection_notebook_p1_coffee1", "category": "notebook", "model": "aanuhi", "initial": {"present": true, "parent_id": "coffee_table_gcollb_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_gcollb_0", "surface_uv": [0.50, 0.50]}}},
+    "p1_coffee1_cup_gt": {"name": "inspection_coffee_cup_p1_coffee1", "category": "teacup", "model": "cpozxi", "initial": {"present": true, "parent_id": "coffee_table_gcollb_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_gcollb_0", "surface_uv": [0.85, 0.50]}}},
+
+    "p1_coffee2_tissue_gt": {"name": "inspection_tissue_box_p1_coffee2", "category": "box_of_tissues", "model": "zutrxn", "initial": {"present": true, "parent_id": "coffee_table_gpkbiw_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_gpkbiw_0", "surface_uv": [0.25, 0.25]}}},
+    "p1_coffee2_notebook_gt": {"name": "inspection_notebook_p1_coffee2", "category": "notebook", "model": "aanuhi", "initial": {"present": true, "parent_id": "coffee_table_gpkbiw_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_gpkbiw_0", "surface_uv": [0.75, 0.25]}}},
+    "p1_coffee2_pen_gt": {"name": "inspection_pen_p1_coffee2", "category": "pen", "model": "enfumt", "initial": {"present": true, "parent_id": "coffee_table_gpkbiw_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_gpkbiw_0", "surface_uv": [0.50, 0.75]}}}
+  },
+  "events": []
+}

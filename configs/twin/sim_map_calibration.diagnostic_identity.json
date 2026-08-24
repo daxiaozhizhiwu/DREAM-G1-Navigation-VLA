@@ -1,0 +1,21 @@
+{
+  "schema_version": "dream/sim-map-calibration/v1",
+  "calibration_id": "diagnostic_identity_not_calibrated",
+  "sim_T_map": [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0, 0.0],
+    [0.0, 0.0, 0.0, 1.0]
+  ],
+  "correspondence_count": 3,
+  "rmse_m": 0.0,
+  "median_error_m": 0.0,
+  "max_error_m": 0.0,
+  "method": "rigid_kabsch_se3",
+  "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "created_at_ns": 0,
+  "readiness": "diagnostic_fixture",
+  "scale": 1.0,
+  "units": "metres",
+  "warning": "Identity is a protocol fixture only. It is rejected for live simulator output unless the explicit diagnostic override is used."
+}

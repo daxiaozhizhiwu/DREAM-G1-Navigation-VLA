@@ -1,0 +1,43 @@
+{
+  "schema_version": "dream/object-twin-assets/v1",
+  "assets": [
+    {
+      "asset_id": "coke_can_v1",
+      "semantic_class": "cola_can",
+      "readiness": "production_ready",
+      "visual_usd": "../../assets/twin/coke_can_v1/visual/coke_can_v1.usda",
+      "registration_mesh": "../../assets/twin/coke_can_v1/registration/coke_can_v1_registration.obj",
+      "collision_mesh": "../../assets/twin/coke_can_v1/collision/coke_can_v1_collision.obj",
+      "canonical_size_m": [0.058, 0.058, 0.096],
+      "object_origin": "bottom_center",
+      "front_axis": "+X",
+      "up_axis": "+Z",
+      "object_T_asset": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "symmetry": {
+        "type": "continuous_axial",
+        "axis": "+Z",
+        "note": "Can-body yaw is treated as unobservable unless label texture evidence is reliable."
+      },
+      "mass_kg": null,
+      "proxy_geometry": {
+        "type": "cylinder",
+        "radius_m": 0.029,
+        "height_m": 0.096,
+        "collision_sections": 32
+      },
+      "provenance": {
+        "geometry_source": "Hunyuan3D image-to-3D OBJ supplied by the user",
+        "source_archive_sha256": "767281ad4b1b0d2552fc98e60612110d8efdf69b33103cf48f1dcbd2f666b5dd",
+        "metric_measurement": "user-measured diameter 58 mm and height 96 mm",
+        "asset_build_manifest": "../../assets/twin/coke_can_v1/asset_build.json",
+        "license_review": "not independently verified; required before external redistribution",
+        "mass_status": "not measured; kinematic twin use only until mass is provided"
+      }
+    }
+  ]
+}

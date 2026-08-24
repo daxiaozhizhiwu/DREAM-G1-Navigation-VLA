@@ -1,0 +1,54 @@
+seeds: [7, 17, 27]
+
+# Frozen AAAI-27 experiment set.  These three scenes have comparable household
+# scale and reachable support fixtures; Pomaria, restaurant and grocery are
+# intentionally excluded from the primary table for the documented
+# reachability / repeated-instance protocol reasons, not after inspecting these
+# runs' scores.
+scenes:
+  hotel_suite_large:
+    config: configs/simulation/hotel_suite_large_full_pipeline.yaml
+  gates_bedroom:
+    config: configs/simulation/gates_bedroom_full_pipeline.yaml
+  Benevolence_1_int:
+    config: configs/simulation/benevolence_1_int_full_pipeline.yaml
+
+variants:
+  ours:
+    run_fine_inspection: true
+    override:
+      exploration:
+        fixture_priority_enabled: true
+        # Camera pan/tilt now resolves arrival framing failures. Keep enough
+        # route alternatives for temporarily blocked sides of large fixtures
+        # without immediately making the fixture terminal.
+        fixture_goal_max_total_failures: 5
+        fixture_goal_retry_cooldown_frames: 30
+        # Keep the near 0.9 m view as the score optimum, but admit a farther
+        # reachable-side fallback when a large support is against a wall or
+        # another fixture blocks its near side. The projected-area, full
+        # surface-coverage, image-margin and line-of-sight contracts still gate
+        # every view, so this does not accept distant low-quality photos.
+        fixture_max_standoff_m: 4.0
+      inspection:
+        # Reuse the existing five-frame high-resolution burst budget as five
+        # distinct target-centred pan/tilt observations. The base remains at
+        # the reached navigation pose and only one selected frame reaches VLM.
+        camera_sweep_enabled: true
+        camera_sweep_yaw_offsets_deg: [-10.0, 0.0, 10.0]
+        camera_sweep_pitch_offsets_deg: [-8.0, 0.0, 8.0]
+        capture_burst_count: 5
+        # If the independent parent check finds that the selected view is
+        # foreground-occluded, try up to two already-captured alternatives
+        # before requesting a new navigation viewpoint.
+        camera_sweep_vlm_fallback_max_candidates: 3
+        # Preserve the workstation proxy for Codex/Rerun, but bypass its
+        # empirically unstable TLS tunnel only for the Qwen endpoint.
+        no_proxy_hosts: dashscope.aliyuncs.com
+      mapping:
+        # Formal metrics use the final graph. Sparse checkpoints preserve
+        # recovery/debug evidence without rebuilding 60 full SigLIP graphs.
+        semantic_checkpoint_every_frames: 100
+      evaluation:
+        pose_protocol: oracle
+        prefix_benchmark: false

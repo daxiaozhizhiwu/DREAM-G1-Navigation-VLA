@@ -1,0 +1,34 @@
+# Primary detector prompts for the July tabletop-cleanup demo.
+# Brand, fullness, trash/keep role, and power state are second-stage attributes.
+pen holder
+pen
+tissue box
+bottled water
+coffee cup
+cola bottle
+cola can
+potted plant
+used tissue
+snack wrapper
+plastic bottle
+milk carton
+laptop
+notebook
+mobile phone
+eyeglasses
+keys
+wallet
+earphones
+television
+remote control
+trash bin
+recycling bin
+
+# Geometry-first prompts. Brand/type are resolved by crop verification.
+drink bottle
+drink can
+thermos
+tray
+basket
+lamp
+table lamp

@@ -1,0 +1,16 @@
+extends: benevolence_2_int_full_pipeline.yaml
+
+experiment:
+  name: benevolence_2_int_paper_frozen_v15
+
+simulation:
+  num_frames: 600
+
+exploration:
+  auto_stop: false
+
+inspection:
+  support_focus_height_offsets_m: {bed: 0.0, table: 0.30}
+
+evaluation:
+  dynamic_object_schedule: configs/simulation/benevolence_2_int_fine_objects_surface_fixed_v2.json

@@ -1,0 +1,56 @@
+{
+  "schema_version": "pbd-ag/dynamic-object-schedule/v2",
+  "description": "Twelve frozen fine objects distributed over two breakfast tables, one coffee table, and one kitchen countertop in Rs_int. Formal runs require all placements to pass surface, clearance, and overlap validation.",
+  "fixed_base": true,
+  "objects": {
+    "rs_breakfast0_tissue_gt": {
+      "name": "inspection_tissue_rs_breakfast0", "category": "box_of_tissues", "model": "zutrxn",
+      "initial": {"present": true, "parent_id": "breakfast_table_skczfi_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_skczfi_0", "surface_uv": [0.18, 0.18]}}
+    },
+    "rs_breakfast0_notebook_gt": {
+      "name": "inspection_notebook_rs_breakfast0", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "breakfast_table_skczfi_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_skczfi_0", "surface_uv": [0.82, 0.18]}}
+    },
+    "rs_breakfast0_cup_gt": {
+      "name": "inspection_cup_rs_breakfast0", "category": "teacup", "model": "cpozxi",
+      "initial": {"present": true, "parent_id": "breakfast_table_skczfi_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_skczfi_0", "surface_uv": [0.50, 0.82]}}
+    },
+    "rs_breakfast1_tissue_gt": {
+      "name": "inspection_tissue_rs_breakfast1", "category": "box_of_tissues", "model": "zutrxn",
+      "initial": {"present": true, "parent_id": "breakfast_table_skczfi_1", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_skczfi_1", "surface_uv": [0.18, 0.18]}}
+    },
+    "rs_breakfast1_water_gt": {
+      "name": "inspection_water_rs_breakfast1", "category": "water_bottle", "model": "ackxiy", "evaluation_class_name": "plastic bottle",
+      "initial": {"present": true, "parent_id": "breakfast_table_skczfi_1", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_skczfi_1", "surface_uv": [0.82, 0.18]}}
+    },
+    "rs_breakfast1_pen_gt": {
+      "name": "inspection_pen_rs_breakfast1", "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "breakfast_table_skczfi_1", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_skczfi_1", "surface_uv": [0.50, 0.82]}}
+    },
+    "rs_coffee_notebook_gt": {
+      "name": "inspection_notebook_rs_coffee", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "coffee_table_fqluyq_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_fqluyq_0", "surface_uv": [0.18, 0.18]}}
+    },
+    "rs_coffee_cup_gt": {
+      "name": "inspection_cup_rs_coffee", "category": "teacup", "model": "cpozxi",
+      "initial": {"present": true, "parent_id": "coffee_table_fqluyq_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_fqluyq_0", "surface_uv": [0.82, 0.18]}}
+    },
+    "rs_coffee_pen_gt": {
+      "name": "inspection_pen_rs_coffee", "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "coffee_table_fqluyq_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_fqluyq_0", "surface_uv": [0.50, 0.82]}}
+    },
+    "rs_counter_tissue_gt": {
+      "name": "inspection_tissue_rs_counter", "category": "box_of_tissues", "model": "zutrxn",
+      "initial": {"present": true, "parent_id": "countertop_tpuwys_0", "parent_class_name": "countertop", "parent_relation": "on", "surface_placement": {"parent_id": "countertop_tpuwys_0", "surface_uv": [0.15, 0.50]}}
+    },
+    "rs_counter_notebook_gt": {
+      "name": "inspection_notebook_rs_counter", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "countertop_tpuwys_0", "parent_class_name": "countertop", "parent_relation": "on", "surface_placement": {"parent_id": "countertop_tpuwys_0", "surface_uv": [0.50, 0.50]}}
+    },
+    "rs_counter_water_gt": {
+      "name": "inspection_water_rs_counter", "category": "water_bottle", "model": "ackxiy", "evaluation_class_name": "plastic bottle",
+      "initial": {"present": true, "parent_id": "countertop_tpuwys_0", "parent_class_name": "countertop", "parent_relation": "on", "surface_placement": {"parent_id": "countertop_tpuwys_0", "surface_uv": [0.85, 0.50]}}
+    }
+  },
+  "events": []
+}

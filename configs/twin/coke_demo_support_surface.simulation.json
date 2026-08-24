@@ -1,0 +1,12 @@
+{
+  "schema_version": "dream/support-surface/v1",
+  "surface_id": "validation_table",
+  "frame_id": "map",
+  "center_xy_m": [0.0, 0.04],
+  "size_xy_m": [1.2, 0.82],
+  "surface_z_m": 0.75,
+  "maximum_height_above_support_m": 0.75,
+  "readiness": "diagnostic_fixture",
+  "source": "offline_simulation_table_geometry",
+  "real_world_calibration_claim": false
+}

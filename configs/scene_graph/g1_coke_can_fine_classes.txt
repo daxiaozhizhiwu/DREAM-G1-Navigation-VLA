@@ -1,0 +1,6 @@
+# Parameter-free, count-free table inspection vocabulary.
+# Every visible instance is retained; no expected quantity is supplied.
+cola can
+coke can
+coca cola can
+drink can

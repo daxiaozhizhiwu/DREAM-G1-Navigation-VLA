@@ -1,0 +1,5 @@
+floor
+table
+shelf
+armchair
+fridge

@@ -1,0 +1,38 @@
+{
+  "schema_version": "dream/object-twin-assets/v1",
+  "assets": [
+    {
+      "asset_id": "coke_can_v1",
+      "semantic_class": "cola_can",
+      "readiness": "pending_geometry",
+      "visual_usd": null,
+      "registration_mesh": null,
+      "collision_mesh": null,
+      "canonical_size_m": null,
+      "object_origin": "bottom_center",
+      "front_axis": "+X",
+      "up_axis": "+Z",
+      "object_T_asset": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "symmetry": {
+        "type": "continuous_axial",
+        "axis": "+Z"
+      },
+      "mass_kg": null,
+      "proxy_geometry": {
+        "type": "cylinder",
+        "dimensions_status": "pending_physical_measurement"
+      },
+      "provenance": {
+        "geometry_source": "not_generated",
+        "visual_generator_candidate": "Hunyuan3D",
+        "license_review": "pending",
+        "notes": "No dimensions or geometry in this entry are claimed as measured."
+      }
+    }
+  ]
+}

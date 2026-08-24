@@ -1,0 +1,10 @@
+# Coarse-map review taxonomy. Floor is the canonical graph root and is not
+# counted as a reviewable coarse object. Fine-grained tabletop items are
+# intentionally excluded and are added only by the later table inspection.
+floor
+table
+chair
+fridge
+cabinet
+fan
+television

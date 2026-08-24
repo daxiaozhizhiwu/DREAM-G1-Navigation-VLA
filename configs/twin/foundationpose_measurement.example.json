@@ -1,0 +1,29 @@
+{
+  "schema_version": "dream/foundationpose-measurement/v1",
+  "seq": 0,
+  "obs_id": 0,
+  "stamp_ns": 0,
+  "object_id": "REPLACE_WITH_SCENE_GRAPH_OBJECT_ID",
+  "asset_id": "REPLACE_WITH_PRODUCTION_READY_ASSET_ID",
+  "camera_T_object": [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0, 0.0],
+    [0.0, 0.0, 0.0, 1.0]
+  ],
+  "quality": 0.0,
+  "visible_ratio": 0.0,
+  "tracking_state": "INITIALIZING",
+  "covariance_6x6": [
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+  ],
+  "source": "REPLACE_WITH_APPROVED_DEPLOYMENT_SOURCE",
+  "inference_started_ns": null,
+  "inference_finished_ns": null,
+  "template_warning": "Format template only. Replace every placeholder, timestamp, transform, quality and covariance with runtime measurements. The placeholder source is intentionally rejected by the bridge. map_T_camera may be added here or resolved from mapping-run camera_pose/<obs_id>.npy."
+}

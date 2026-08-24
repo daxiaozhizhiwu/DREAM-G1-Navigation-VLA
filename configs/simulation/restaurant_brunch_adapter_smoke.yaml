@@ -1,0 +1,12 @@
+extends: restaurant_brunch_full_pipeline.yaml
+experiment:
+  name: restaurant_brunch_adapter_smoke
+simulation:
+  num_frames: 40
+  explore_num_goals: 3
+exploration:
+  fixture_priority_enabled: false
+  auto_stop: false
+evaluation:
+  prefix_benchmark: false
+

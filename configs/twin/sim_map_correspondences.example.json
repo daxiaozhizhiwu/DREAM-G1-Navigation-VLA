@@ -1,0 +1,28 @@
+{
+  "schema_version": "dream/sim-map-correspondences/v1",
+  "surveyed": false,
+  "instructions": "Replace every example coordinate with one surveyed physical landmark expressed in both DREAM map and simulator world metres.",
+  "correspondences": [
+    {
+      "id": "landmark_origin",
+      "map_point_m": [0.0, 0.0, 0.0],
+      "sim_point_m": [0.0, 0.0, 0.0]
+    },
+    {
+      "id": "landmark_x",
+      "map_point_m": [1.0, 0.0, 0.0],
+      "sim_point_m": [1.0, 0.0, 0.0]
+    },
+    {
+      "id": "landmark_y",
+      "map_point_m": [0.0, 1.0, 0.0],
+      "sim_point_m": [0.0, 1.0, 0.0]
+    },
+    {
+      "id": "landmark_elevated",
+      "map_point_m": [0.0, 0.0, 1.0],
+      "sim_point_m": [0.0, 0.0, 1.0]
+    }
+  ],
+  "warning": "Example identity coordinates are a format fixture, not a calibration result."
+}

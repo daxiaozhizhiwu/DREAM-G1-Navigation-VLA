@@ -1,0 +1,18 @@
+{
+  "source_frame": "colmap_world",
+  "target_frame": "map",
+  "description": "Replace these examples with at least three non-collinear points selected from the COLMAP and LiDAR 3D clouds.",
+  "source_points": [
+    [0.0, 0.0, 0.0],
+    [1.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0],
+    [0.0, 0.0, 1.0]
+  ],
+  "target_points": [
+    [0.0, 0.0, 0.0],
+    [1.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0],
+    [0.0, 0.0, 1.0]
+  ]
+}
+

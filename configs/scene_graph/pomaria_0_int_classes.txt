@@ -1,0 +1,8 @@
+floor
+bed
+table
+shelf
+cabinet
+sofa
+armchair
+television

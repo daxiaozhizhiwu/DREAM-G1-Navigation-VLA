@@ -1,0 +1,77 @@
+{
+  "schema_version": "pbd-ag/dynamic-object-schedule/v1",
+  "description": "Seed-independent dynamic object protocol for long-term service memory evaluation.",
+  "objects": {
+    "water_bottle_gt": {
+      "name": "dynamic_water_bottle",
+      "category": "water_bottle",
+      "model": "ackxiy",
+      "initial": {
+        "present": true,
+        "position": [-1.95, -3.40, 0.58],
+        "parent_id": "nightstand_maeowc_0",
+        "parent_relation": "on"
+      }
+    },
+    "coffee_cup_gt": {
+      "name": "dynamic_coffee_cup",
+      "category": "coffee_cup",
+      "model": "ckkwmj",
+      "initial": {
+        "present": false,
+        "parent_id": "desk_ohjotf_0",
+        "parent_relation": "on"
+      }
+    },
+    "notebook_gt": {
+      "name": "dynamic_notebook",
+      "category": "notebook",
+      "model": "aanuhi",
+      "initial": {
+        "present": true,
+        "position": [-0.65, -4.58, 0.73],
+        "parent_id": "desk_ohjotf_0",
+        "parent_relation": "on"
+      }
+    },
+    "pen_gt": {
+      "name": "dynamic_pen",
+      "category": "pen",
+      "model": "enfumt",
+      "initial": {
+        "present": true,
+        "position": [0.05, -4.58, 0.72],
+        "parent_id": "desk_ohjotf_0",
+        "parent_relation": "on"
+      }
+    }
+  },
+  "events": [
+    {
+      "frame": 50,
+      "type": "appear",
+      "object_id": "coffee_cup_gt",
+      "position": [-0.15, -4.58, 0.75],
+      "parent_id": "desk_ohjotf_0"
+    },
+    {
+      "frame": 100,
+      "type": "move",
+      "object_id": "notebook_gt",
+      "position": [0.12, -4.58, 0.73]
+    },
+    {
+      "frame": 150,
+      "type": "disappear",
+      "object_id": "water_bottle_gt"
+    },
+    {
+      "frame": 200,
+      "type": "reparent",
+      "object_id": "pen_gt",
+      "position": [-1.95, -1.42, 0.54],
+      "parent_id": "nightstand_maeowc_1",
+      "parent_relation": "on"
+    }
+  ]
+}

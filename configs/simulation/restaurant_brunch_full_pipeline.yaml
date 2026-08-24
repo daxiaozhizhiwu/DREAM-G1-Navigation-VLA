@@ -1,0 +1,127 @@
+extends: hotel_suite_large_full_pipeline.yaml
+
+experiment:
+  name: restaurant_brunch_full_pipeline
+
+simulation:
+  scene: restaurant_brunch
+  # DREAM plans from the live LiDAR occupancy map.  Using OmniGibson's
+  # object-filled map again in the pose executor applies a second safety
+  # erosion around dense restaurant furniture and disconnects the dining room
+  # from the kitchen.  Keep only structural walls in the execution proxy;
+  # furniture avoidance remains sensor-derived and algorithm-side.
+  trav_map_with_objects: false
+  # The benchmark episode treats rooms as initially accessible. This is a
+  # physical scene-state initialization only: DREAM receives no door identity,
+  # state, position, simulator segmentation, or prebuilt map.
+  open_doors_on_start: true
+  seed: 7
+  # Use the same bounded single-run protocol as the store; auto-stop may finish
+  # earlier once exploration and inspection are both settled.
+  num_frames: 600
+  explore_num_goals: 32
+  explore_goal_candidates: 64
+  explore_min_goal_distance_m: 1.8
+  initial_pose_policy: largest_component
+  initial_pose_xy: 1.0,-1.0
+  initial_yaw_deg: 90.0
+  initial_pose_min_clearance_m: 0.45
+
+sensor:
+  lidar:
+    # The RGB-D camera is 0.38 m ahead of the hidden Fetch navigation proxy.
+    # A point-robot inflation (0.18 m) allowed the base to stop beside a shelf
+    # while placing the camera inside its near field.  Use an embodiment-aware
+    # clearance for this dense restaurant mainline.
+    planning_obstacle_inflation_m: 0.55
+    # occupancy_min_hits=2 intentionally ignores isolated single-scan hits;
+    # wait for a third complete scan before issuing the first navigation goal.
+    navigation_warmup_frames: 3
+
+exploration:
+  fixture_class_prompt_aliases: "floor=floor|tile floor|restaurant floor|ground;table=table|dining table|breakfast table|restaurant table|commercial kitchen table;fridge=fridge|refrigerator|commercial refrigerator;shelf=shelf|storage shelf|restaurant shelf"
+  fixture_class_min_similarity: table=0.105,fridge=0.115,shelf=0.105
+  fixture_min_score_margin: 0.012
+  # In the dense restaurant route the safety-inflated LiDAR planner produces
+  # two independent moving keyframes over the same table before the remaining
+  # frontier closes.  Requiring three semantic checks leaves valid, stable
+  # tables permanently provisional once the robot stops.  Two observations
+  # still retain temporal confirmation (unlike the one-shot smoke profile)
+  # and the probabilistic memory / geometry gates remain active.
+  fixture_min_confirmations: 2
+  fixture_class_dbscan_eps_m: table=0.32,fridge=0.40,shelf=0.32
+  fixture_class_min_cluster_points: table=65,fridge=70,shelf=30
+  fixture_class_min_height_m: table=0.35,fridge=0.80,shelf=0.50
+  fixture_class_min_horizontal_span_m: table=0.50,fridge=0.45,shelf=0.50
+  # Adjacent restaurant tables can become connected by a sparse semantic
+  # bridge in the accumulated voxel map.  Treat a >3 m table cluster as an
+  # assembly candidate and split it at a physical/density gap before planning
+  # a camera view.  If no defensible split exists, reject the implausibly large
+  # cluster instead of repeatedly targeting a view that cannot fit in-frame.
+  fixture_class_max_horizontal_span_m: table=3.0
+  fixture_class_split_max_horizontal_span_m: table=3.0
+  fixture_class_split_min_gap_m: table=0.35
+  fixture_horizontal_slab_classes: ""
+  online_fixture_vlm_verify: true
+  auto_stop_min_frames: 260
+  stalled_navigation_stop_frames: 140
+  frontier_goal_min_hold_frames: 16
+  fixture_revisit_merge_classes: ""
+
+taxonomy:
+  # Keep every evaluated coarse class in the online world model. Only tables
+  # enter the inspection queue because the fine-object schedule uses tables as
+  # support surfaces.
+  fixture_classes: [table, fridge, shelf]
+  evaluated_classes: [table, fridge, shelf]
+  class_aliases:
+    breakfast table: table
+    coffee table: table
+    commercial kitchen table: table
+  class_file: configs/scene_graph/restaurant_brunch_classes.txt
+
+mapping:
+  queries: floor,table,fridge,shelf
+  class_prompt_aliases: ""
+  class_min_similarity: floor=0.08,table=0.105,fridge=0.115,shelf=0.105
+  min_score_margin: 0.012
+  class_dbscan_eps: table=0.32,fridge=0.40,shelf=0.32
+  class_dbscan_min_samples: table=10,fridge=10,shelf=8
+  class_min_points_per_object: table=65,fridge=70,shelf=30
+  class_min_height_m: table=0.35,fridge=0.80,shelf=0.50
+  class_min_horizontal_span_m: table=0.50,fridge=0.45,shelf=0.50
+  class_min_horizontal_minor_span_m: ""
+  class_max_horizontal_span_m: table=3.0
+  class_max_bbox_min_z_m: ""
+  class_split_max_horizontal_span_m: table=3.0
+  class_split_min_gap_m: table=0.35
+  horizontal_slab_classes: ""
+  vertical_panel_classes: ""
+  association_fragment_merge: true
+  association_fragment_classes: table
+  mllm_include_classes: table,fridge
+
+inspection:
+  target_fixture_classes: table
+  # The expanded benchmark places one or two small objects on every table.
+  # Aim the high-resolution camera at the support plane instead of merely
+  # centering the parent fixture's full 3D box.
+  support_focus_classes: [table]
+  support_focus_height_offsets_m: {table: 0.0}
+  # Inspect every confirmed target. A hard cap made the mapper keep scheduling
+  # additional tables after the online worker had already stopped consuming
+  # captures, leaving valid tasks permanently "in progress".
+  max_targets: 0
+  class_min_projected_support_area_ratio: ""
+  class_min_depth_consistent_surface_ratio: table=0.05
+
+evaluation:
+  pose_seed: 7
+  ground_truth_aggregate_fixture_classes: []
+  observable_gt_depth_tolerance_m: 0.18
+  observable_gt_samples_per_axis: 4
+  observable_gt_min_visible_samples: 2
+  observable_gt_min_visible_ratio: 0.05
+  observable_gt_frame_stride: 2
+  observable_gt_prefix_frame_stride: 4
+  dynamic_object_schedule: configs/simulation/restaurant_brunch_fine_objects.json

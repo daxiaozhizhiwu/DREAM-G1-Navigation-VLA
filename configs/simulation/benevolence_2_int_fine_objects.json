@@ -1,0 +1,56 @@
+{
+  "schema_version": "pbd-ag/dynamic-object-schedule/v2",
+  "description": "Twelve frozen fine objects distributed over two beds and one breakfast table in Benevolence_2_int. All placements use parent-relative support coordinates and are validated before formal runs.",
+  "fixed_base": true,
+  "objects": {
+    "b2_bed0_tissue_gt": {
+      "name": "inspection_tissue_box_b2_bed0", "category": "box_of_tissues", "model": "zutrxn",
+      "initial": {"present": true, "parent_id": "bed_fnzxxr_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_fnzxxr_0", "surface_uv": [0.25, 0.28]}}
+    },
+    "b2_bed0_notebook_gt": {
+      "name": "inspection_notebook_b2_bed0", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "bed_fnzxxr_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_fnzxxr_0", "surface_uv": [0.75, 0.28]}}
+    },
+    "b2_bed0_cup_gt": {
+      "name": "inspection_coffee_cup_b2_bed0", "category": "teacup", "model": "cpozxi",
+      "initial": {"present": true, "parent_id": "bed_fnzxxr_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_fnzxxr_0", "surface_uv": [0.25, 0.72]}}
+    },
+    "b2_bed0_pen_gt": {
+      "name": "inspection_pen_b2_bed0", "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "bed_fnzxxr_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_fnzxxr_0", "surface_uv": [0.75, 0.72]}}
+    },
+    "b2_bed1_tissue_gt": {
+      "name": "inspection_tissue_box_b2_bed1", "category": "box_of_tissues", "model": "zutrxn",
+      "initial": {"present": true, "parent_id": "bed_zrumze_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_zrumze_0", "surface_uv": [0.25, 0.28]}}
+    },
+    "b2_bed1_notebook_gt": {
+      "name": "inspection_notebook_b2_bed1", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "bed_zrumze_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_zrumze_0", "surface_uv": [0.75, 0.28]}}
+    },
+    "b2_bed1_cup_gt": {
+      "name": "inspection_coffee_cup_b2_bed1", "category": "teacup", "model": "cpozxi",
+      "initial": {"present": true, "parent_id": "bed_zrumze_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_zrumze_0", "surface_uv": [0.25, 0.72]}}
+    },
+    "b2_bed1_pen_gt": {
+      "name": "inspection_pen_b2_bed1", "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "bed_zrumze_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_zrumze_0", "surface_uv": [0.75, 0.72]}}
+    },
+    "b2_table_tissue_gt": {
+      "name": "inspection_tissue_box_b2_table", "category": "box_of_tissues", "model": "zutrxn",
+      "initial": {"present": true, "parent_id": "breakfast_table_bmnubh_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_bmnubh_0", "surface_uv": [0.22, 0.22]}}
+    },
+    "b2_table_notebook_gt": {
+      "name": "inspection_notebook_b2_table", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "breakfast_table_bmnubh_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_bmnubh_0", "surface_uv": [0.78, 0.22]}}
+    },
+    "b2_table_cup_gt": {
+      "name": "inspection_coffee_cup_b2_table", "category": "teacup", "model": "cpozxi",
+      "initial": {"present": true, "parent_id": "breakfast_table_bmnubh_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_bmnubh_0", "surface_uv": [0.22, 0.78]}}
+    },
+    "b2_table_pen_gt": {
+      "name": "inspection_pen_b2_table", "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "breakfast_table_bmnubh_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_bmnubh_0", "surface_uv": [0.78, 0.78]}}
+    }
+  },
+  "events": []
+}

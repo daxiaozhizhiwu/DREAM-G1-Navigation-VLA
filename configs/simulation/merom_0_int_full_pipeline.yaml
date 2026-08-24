@@ -1,0 +1,89 @@
+extends: unseen_household_generalization.yaml
+
+experiment:
+  name: merom_0_int_full_pipeline
+
+simulation:
+  scene: Merom_0_int
+  trav_map_with_objects: false
+  open_doors_on_start: true
+  seed: 7
+  num_frames: 600
+  explore_num_goals: 28
+  explore_goal_candidates: 72
+  explore_min_goal_distance_m: 1.50
+  initial_pose_policy: largest_component
+  initial_pose_min_clearance_m: 0.40
+
+exploration:
+  fixture_class_prompt_aliases: "floor=floor|wood floor|tile floor|ground;bed=bed|single bed|child bed;table=table|breakfast table|coffee table;laundry appliance=laundry appliance|washing machine|clothes washer|tumble dryer|clothes dryer;shower stall=shower stall|shower enclosure|shower cabin;sofa=sofa|couch;toilet=toilet|commode"
+  fixture_class_min_similarity: bed=0.105,table=0.105,laundry appliance=0.105,shower stall=0.105,sofa=0.105,toilet=0.105
+  fixture_min_score_margin: 0.010
+  fixture_class_dbscan_eps_m: bed=0.38,table=0.34,laundry appliance=0.36,shower stall=0.42,sofa=0.42,toilet=0.30
+  fixture_class_min_cluster_points: bed=80,table=55,laundry appliance=55,shower stall=70,sofa=75,toilet=45
+  fixture_class_min_height_m: bed=0.35,table=0.30,laundry appliance=0.65,shower stall=1.10,sofa=0.45,toilet=0.40
+  fixture_class_min_horizontal_span_m: bed=0.75,table=0.40,laundry appliance=0.45,shower stall=0.60,sofa=0.70,toilet=0.30
+  fixture_class_min_horizontal_minor_span_m: bed=0.55,table=0.30,laundry appliance=0.35,shower stall=0.45,sofa=0.50,toilet=0.25
+  fixture_class_max_bbox_min_z_m: bed=0.55
+  fixture_horizontal_slab_classes: ""
+  fixture_revisit_merge_classes: bed,table,sofa
+  online_fixture_vlm_verify: true
+  # Merom contains three connected activity zones. A 300-frame pilot stopped
+  # after only the lower zone stabilized, so convergence is not evaluated
+  # before 500 frames; the formal coarse cap remains 600 for every seed.
+  auto_stop_min_frames: 500
+  stalled_navigation_stop_frames: 180
+  frontier_goal_min_hold_frames: 14
+
+taxonomy:
+  fixture_classes: [bed, table, laundry appliance, shower stall, sofa, toilet]
+  evaluated_classes: [bed, table, laundry appliance, shower stall, sofa, toilet]
+  class_aliases:
+    breakfast table: table
+    coffee table: table
+    washer: laundry appliance
+    washing machine: laundry appliance
+    clothes washer: laundry appliance
+    clothes dryer: laundry appliance
+    dryer: laundry appliance
+  class_file: configs/scene_graph/merom_0_int_classes.txt
+
+mapping:
+  queries: floor,bed,table,laundry appliance,shower stall,sofa,toilet,wall,chair,armchair,bookcase,cabinet,bathtub
+  class_prompt_aliases: "floor=floor|wood floor|tile floor|ground;bed=bed|single bed|child bed;table=table|breakfast table|coffee table;laundry appliance=laundry appliance|washing machine|clothes washer|tumble dryer|clothes dryer;shower stall=shower stall|shower enclosure|shower cabin;sofa=sofa|couch;toilet=toilet|commode"
+  class_min_similarity: floor=0.08,bed=0.105,table=0.105,laundry appliance=0.105,shower stall=0.105,sofa=0.105,toilet=0.105
+  min_score_margin: 0.010
+  class_dbscan_eps: bed=0.38,table=0.34,laundry appliance=0.36,shower stall=0.42,sofa=0.42,toilet=0.30
+  class_dbscan_min_samples: bed=10,table=9,laundry appliance=9,shower stall=10,sofa=11,toilet=8
+  class_min_points_per_object: bed=80,table=55,laundry appliance=55,shower stall=70,sofa=75,toilet=45
+  class_min_height_m: bed=0.35,table=0.30,laundry appliance=0.65,shower stall=1.10,sofa=0.45,toilet=0.40
+  class_min_horizontal_span_m: bed=0.75,table=0.40,laundry appliance=0.45,shower stall=0.60,sofa=0.70,toilet=0.30
+  class_min_horizontal_minor_span_m: bed=0.55,table=0.30,laundry appliance=0.35,shower stall=0.45,sofa=0.50,toilet=0.25
+  class_max_bbox_min_z_m: bed=0.55
+  horizontal_slab_classes: ""
+  vertical_panel_classes: ""
+  association_fragment_merge: false
+  association_fragment_classes: ""
+  mllm_include_classes: bed,table,laundry appliance,shower stall,sofa,toilet
+
+inspection:
+  target_fixture_classes: [bed, table]
+  support_focus_classes: [bed, table]
+  support_focus_height_offsets_m: {bed: 0.0, table: 0.0}
+  max_targets: 0
+  class_min_projected_support_area_ratio: ""
+  class_min_depth_consistent_surface_ratio: bed=0.06,table=0.05
+
+evaluation:
+  pose_seed: 7
+  ground_truth_aggregate_fixture_classes: []
+  ground_truth_fixture_assembly_xy_gap_m: 0.15
+  ground_truth_fixture_assembly_max_yaw_difference_deg: 20.0
+  ground_truth_max_fixture_horizontal_span_m: 3.5
+  observable_gt_depth_tolerance_m: 0.18
+  observable_gt_samples_per_axis: 4
+  observable_gt_min_visible_samples: 2
+  observable_gt_min_visible_ratio: 0.05
+  observable_gt_frame_stride: 2
+  observable_gt_prefix_frame_stride: 4
+  dynamic_object_schedule: configs/simulation/merom_0_int_fine_objects.json

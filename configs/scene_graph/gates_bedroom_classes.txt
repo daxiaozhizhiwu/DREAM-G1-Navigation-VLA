@@ -1,0 +1,8 @@
+floor
+bed
+desk
+nightstand
+table
+shelf
+sofa
+armchair

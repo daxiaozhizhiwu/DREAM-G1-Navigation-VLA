@@ -1,0 +1,46 @@
+schema_version: dream_demo_runtime/v1
+
+paths:
+  baseline_package: /DATA/DREAM/baselines/demo_room_v001
+  runs_root: /DATA/DREAM/incremental_runs/demo_room_v001
+  current_env: /tmp/g1_dream_last_run.env
+  runtime_state: /tmp/g1_dream_demo_services.json
+  class_file: /opt/DREAM/configs/scene_graph/household_classes.txt
+
+robot:
+  capture_host: 10.11.32.162
+
+lidar_mapping:
+  manage_live_mapper: true
+  network_interface: eno1
+  host_cidr: 192.168.127.100/24
+  controller_ip: 192.168.127.10
+  cloud_frame_mode: base
+
+navigation:
+  ros_domain_id: 0
+  frame_id: map
+  action_name: /navigate_to_pose
+  nav2_workspace: /opt/dream-workspace/nav2_ws
+  launch_nav2_stack: true
+  nav2_use_rviz: true
+  enable_motion: true
+  adapter_host: 127.0.0.1
+  adapter_port: 5102
+  adapter_advertised_url: http://127.0.0.1:5102
+  orchestrator_host: 0.0.0.0
+  orchestrator_port: 8001
+  orchestrator_advertised_url: http://127.0.0.1:8001
+
+world_state:
+  host: 0.0.0.0
+  port: 8000
+  advertised_base_url: http://127.0.0.1:8000
+  pose_stale_sec: 2.0
+
+mapping:
+  command_file: /opt/DREAM/tools/run_g1_mapping_demo.sh
+
+inspection:
+  enabled: true
+  command_file: /opt/DREAM/tools/run_g1_fine_inspection_demo.sh

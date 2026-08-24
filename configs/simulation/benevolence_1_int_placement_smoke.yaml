@@ -1,0 +1,15 @@
+extends: benevolence_1_int_full_pipeline.yaml
+
+experiment:
+  name: benevolence_1_int_placement_smoke
+
+simulation:
+  # The three-confirmation memory gate first promoted the deterministic table
+  # at frame 99.  The 115-frame version stopped with 0.17 m left on its valid
+  # inspection route, one step before the 0.10 m arrival/capture contract.
+  # Keep a small post-arrival margin without turning this into a formal run.
+  num_frames: 130
+  explore_num_goals: 8
+
+exploration:
+  auto_stop: false

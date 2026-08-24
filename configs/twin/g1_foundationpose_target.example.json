@@ -1,0 +1,11 @@
+{
+  "object_id": "replace_with_persistent_object_id",
+  "asset_id": "replace_with_metric_asset_id",
+  "mesh_path": "/absolute/path/to/metric_registration_mesh.obj",
+  "initial_mask_path": "/absolute/path/to/640x360_binary_mask.png",
+  "notes": [
+    "mesh units must be metres and its object frame must match the digital-twin asset frame",
+    "initial mask must describe this physical instance in the first operation RGB-D frame",
+    "for a diagnostic only, initial_mask_path may be replaced with initial_roi_xywh: [x, y, width, height]"
+  ]
+}

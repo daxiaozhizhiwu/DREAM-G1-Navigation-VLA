@@ -1,0 +1,15 @@
+diff --git a/tools/s2_frontier_explorer.py b/tools/s2_frontier_explorer.py
+--- a/tools/s2_frontier_explorer.py
++++ b/tools/s2_frontier_explorer.py
+@@ -221,7 +221,11 @@ def main() -> None:
+         def tick(self) -> None:
+             now = time.monotonic()
+-            if self.goals_sent >= max(1, int(args.max_goals)):
++            if (
++                self.goals_sent >= max(1, int(args.max_goals))
++                and self.goal_handle is None
++                and not self.goal_pending
++            ):
+                 self.get_logger().info(
+                     f"Reached the bounded goal budget ({self.goals_sent}); stopping"
+                 )

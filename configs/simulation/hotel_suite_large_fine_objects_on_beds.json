@@ -1,0 +1,191 @@
+{
+  "schema_version": "pbd-ag/dynamic-object-schedule/v2",
+  "description": "Twelve frozen fine objects distributed across two beds and one desk in hotel_suite_large. Positions are resolved from support AABBs before capture; together with two native table lamps the expected frozen fine GT count is fourteen. The transparent ackxiy water_bottle mesh is visibly an empty plastic bottle, so its frozen observable evaluation label is plastic bottle while its simulator asset category remains water_bottle.",
+  "fixed_base": true,
+  "objects": {
+    "hotel_bed0_notebook_gt": {
+      "name": "inspection_notebook_hotel_bed0",
+      "category": "notebook",
+      "model": "aanuhi",
+      "initial": {
+        "present": true,
+        "parent_id": "bed_kddswt_0",
+        "parent_class_name": "bed",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "bed_kddswt_0",
+          "surface_uv": [0.18, 0.20]
+        }
+      }
+    },
+    "hotel_bed0_cup_gt": {
+      "name": "inspection_coffee_cup_hotel_bed0",
+      "category": "teacup",
+      "model": "cpozxi",
+      "initial": {
+        "present": true,
+        "parent_id": "bed_kddswt_0",
+        "parent_class_name": "bed",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "bed_kddswt_0",
+          "surface_uv": [0.82, 0.20]
+        }
+      }
+    },
+    "hotel_bed0_water_gt": {
+      "name": "inspection_water_bottle_hotel_bed0",
+      "category": "water_bottle",
+      "model": "ackxiy",
+      "evaluation_class_name": "plastic bottle",
+      "initial": {
+        "present": true,
+        "parent_id": "bed_kddswt_0",
+        "parent_class_name": "bed",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "bed_kddswt_0",
+          "surface_uv": [0.18, 0.80]
+        }
+      }
+    },
+    "hotel_bed0_pen_gt": {
+      "name": "inspection_pen_hotel_bed0",
+      "category": "pen",
+      "model": "enfumt",
+      "initial": {
+        "present": true,
+        "parent_id": "bed_kddswt_0",
+        "parent_class_name": "bed",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "bed_kddswt_0",
+          "surface_uv": [0.82, 0.80]
+        }
+      }
+    },
+    "hotel_bed1_notebook_gt": {
+      "name": "inspection_notebook_hotel_bed1",
+      "category": "notebook",
+      "model": "aanuhi",
+      "initial": {
+        "present": true,
+        "parent_id": "bed_kddswt_1",
+        "parent_class_name": "bed",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "bed_kddswt_1",
+          "surface_uv": [0.18, 0.20]
+        }
+      }
+    },
+    "hotel_bed1_cup_gt": {
+      "name": "inspection_coffee_cup_hotel_bed1",
+      "category": "teacup",
+      "model": "cpozxi",
+      "initial": {
+        "present": true,
+        "parent_id": "bed_kddswt_1",
+        "parent_class_name": "bed",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "bed_kddswt_1",
+          "surface_uv": [0.82, 0.20]
+        }
+      }
+    },
+    "hotel_bed1_water_gt": {
+      "name": "inspection_water_bottle_hotel_bed1",
+      "category": "water_bottle",
+      "model": "ackxiy",
+      "evaluation_class_name": "plastic bottle",
+      "initial": {
+        "present": true,
+        "parent_id": "bed_kddswt_1",
+        "parent_class_name": "bed",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "bed_kddswt_1",
+          "surface_uv": [0.18, 0.80]
+        }
+      }
+    },
+    "hotel_bed1_pen_gt": {
+      "name": "inspection_pen_hotel_bed1",
+      "category": "pen",
+      "model": "enfumt",
+      "initial": {
+        "present": true,
+        "parent_id": "bed_kddswt_1",
+        "parent_class_name": "bed",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "bed_kddswt_1",
+          "surface_uv": [0.82, 0.80]
+        }
+      }
+    },
+    "hotel_desk_notebook_gt": {
+      "name": "inspection_notebook_hotel_desk",
+      "category": "notebook",
+      "model": "aanuhi",
+      "initial": {
+        "present": true,
+        "parent_id": "desk_ohjotf_0",
+        "parent_class_name": "desk",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "desk_ohjotf_0",
+          "surface_uv": [0.05, 0.50]
+        }
+      }
+    },
+    "hotel_desk_cup_gt": {
+      "name": "inspection_coffee_cup_hotel_desk",
+      "category": "teacup",
+      "model": "cpozxi",
+      "initial": {
+        "present": true,
+        "parent_id": "desk_ohjotf_0",
+        "parent_class_name": "desk",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "desk_ohjotf_0",
+          "surface_uv": [0.36, 0.50]
+        }
+      }
+    },
+    "hotel_desk_water_gt": {
+      "name": "inspection_water_bottle_hotel_desk",
+      "category": "water_bottle",
+      "model": "ackxiy",
+      "evaluation_class_name": "plastic bottle",
+      "initial": {
+        "present": true,
+        "parent_id": "desk_ohjotf_0",
+        "parent_class_name": "desk",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "desk_ohjotf_0",
+          "surface_uv": [0.66, 0.50]
+        }
+      }
+    },
+    "hotel_desk_pen_gt": {
+      "name": "inspection_pen_hotel_desk",
+      "category": "pen",
+      "model": "enfumt",
+      "initial": {
+        "present": true,
+        "parent_id": "desk_ohjotf_0",
+        "parent_class_name": "desk",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "desk_ohjotf_0",
+          "surface_uv": [0.95, 0.50]
+        }
+      }
+    }
+  },
+  "events": []
+}

@@ -1,0 +1,12 @@
+extends: pomaria_2_int_full_pipeline.yaml
+
+experiment:
+  name: pomaria_2_int_placement_smoke
+
+simulation:
+  num_frames: 8
+  explore_num_goals: 1
+
+exploration:
+  auto_stop: false
+  online_fixture_vlm_verify: false

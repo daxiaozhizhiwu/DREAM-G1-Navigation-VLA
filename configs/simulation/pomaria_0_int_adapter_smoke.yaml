@@ -1,0 +1,17 @@
+extends: pomaria_0_int_full_pipeline.yaml
+
+experiment:
+  name: pomaria_0_int_adapter_smoke
+  output_root: /opt/DREAM/debug/simulated_experiment_smoke
+
+simulation:
+  num_frames: 12
+  explore_num_goals: 2
+
+exploration:
+  fixture_priority_enabled: false
+  online_fixture_vlm_verify: false
+  auto_stop: false
+
+evaluation:
+  prefix_benchmark: false

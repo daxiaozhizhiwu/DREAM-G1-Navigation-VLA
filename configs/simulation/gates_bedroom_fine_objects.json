@@ -1,0 +1,48 @@
+{
+  "schema_version": "pbd-ag/dynamic-object-schedule/v2",
+  "description": "Ten frozen, visually unambiguous fine objects placed on generic horizontal support surfaces in gates_bedroom. Placements are resolved from parent AABBs at load time.",
+  "fixed_base": true,
+  "objects": {
+    "gates_desk_tissue_left_gt": {
+      "name": "inspection_tissue_box_gates_desk_left", "category": "box_of_tissues", "model": "zutrxn",
+      "initial": {"present": true, "parent_id": "desk_zlyqcq_0", "parent_class_name": "desk", "parent_relation": "on", "surface_placement": {"parent_id": "desk_zlyqcq_0", "surface_uv": [0.10, 0.10]}}
+    },
+    "gates_desk_notebook_left_gt": {
+      "name": "inspection_notebook_gates_desk_left", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "desk_zlyqcq_0", "parent_class_name": "desk", "parent_relation": "on", "surface_placement": {"parent_id": "desk_zlyqcq_0", "surface_uv": [0.90, 0.35]}}
+    },
+    "gates_desk_cup_right_gt": {
+      "name": "inspection_coffee_cup_gates_desk_right", "category": "teacup", "model": "cpozxi",
+      "initial": {"present": true, "parent_id": "desk_zlyqcq_0", "parent_class_name": "desk", "parent_relation": "on", "surface_placement": {"parent_id": "desk_zlyqcq_0", "surface_uv": [0.10, 0.90]}}
+    },
+    "gates_desk_pen_rear_gt": {
+      "name": "inspection_pen_gates_desk_rear", "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "desk_zlyqcq_0", "parent_class_name": "desk", "parent_relation": "on", "surface_placement": {"parent_id": "desk_zlyqcq_0", "surface_uv": [0.90, 0.65]}}
+    },
+    "gates_breakfast_tissue_gt": {
+      "name": "inspection_tissue_box_gates_breakfast", "category": "box_of_tissues", "model": "zutrxn",
+      "initial": {"present": true, "parent_id": "breakfast_table_nvoqyl_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_nvoqyl_0", "surface_uv": [0.20, 0.20]}}
+    },
+    "gates_breakfast_notebook_gt": {
+      "name": "inspection_notebook_gates_breakfast", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "breakfast_table_nvoqyl_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_nvoqyl_0", "surface_uv": [0.80, 0.80]}}
+    },
+    "gates_coffee_cup_gt": {
+      "name": "inspection_coffee_cup_gates_coffee", "category": "teacup", "model": "cpozxi",
+      "initial": {"present": true, "parent_id": "coffee_table_fhqimf_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_fhqimf_0", "surface_uv": [0.20, 0.80]}}
+    },
+    "gates_coffee_notebook_gt": {
+      "name": "inspection_notebook_gates_coffee", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "coffee_table_fhqimf_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_fhqimf_0", "surface_uv": [0.80, 0.20]}}
+    },
+    "gates_nightstand_tissue_gt": {
+      "name": "inspection_tissue_box_gates_nightstand", "category": "box_of_tissues", "model": "zutrxn",
+      "initial": {"present": true, "parent_id": "nightstand_uudzva_0", "parent_class_name": "nightstand", "parent_relation": "on", "surface_placement": {"parent_id": "nightstand_uudzva_0", "surface_uv": [0.18, 0.18]}}
+    },
+    "gates_breakfast_pen_gt": {
+      "name": "inspection_pen_gates_breakfast", "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "breakfast_table_nvoqyl_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_nvoqyl_0", "surface_uv": [0.08, 0.88]}}
+    }
+  },
+  "events": []
+}

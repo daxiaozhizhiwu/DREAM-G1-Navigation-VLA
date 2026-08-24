@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Diagnostic-only CycloneDDS profile for the S2 bridge laptop Wi-Fi NIC.
+  This verifies the laptop-to-DREAM ROS 2 path independently of the
+  controller-facing Ethernet participant.
+-->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain>
+    <General>
+      <Interfaces>
+        <NetworkInterface name="wlp2s0"/>
+      </Interfaces>
+      <AllowMulticast>true</AllowMulticast>
+    </General>
+    <Discovery>
+      <Peers>
+        <Peer Address="10.11.32.63"/>
+      </Peers>
+    </Discovery>
+  </Domain>
+</CycloneDDS>

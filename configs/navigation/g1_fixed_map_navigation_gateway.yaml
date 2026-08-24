@@ -1,0 +1,50 @@
+g1_map_localization_gateway:
+  ros__parameters:
+    map_frame: map
+    base_frame: base_footprint
+
+    input_mode_topic: /g1pilot/map_localization_mode
+    input_map_id_topic: /g1pilot/operator_map_id
+    input_map_topic: /g1pilot/operator_navigation_map
+    input_local_pose_topic: /g1pilot/local/pose_fixed
+    input_global_pose_topic: /localization/global_pose
+    input_confidence_topic: /localization/confidence
+    input_operator_enable_topic: /g1pilot/auto_enable
+    input_emergency_stop_topic: /g1pilot/emergency_stop
+    input_goal_topic: /g1pilot/operator_goal
+    input_goal_reached_topic: /g1pilot/goal_reached
+    input_path_topic: /g1pilot/path
+
+    output_map_topic: /g1pilot/navigation_map
+    output_pose_topic: /lidar_odometry/pose_fixed
+    output_goal_topic: /g1pilot/goal
+    output_cancel_topic: /g1pilot/cancel
+    localization_valid_topic: /g1pilot/localization_valid
+    ready_topic: /g1pilot/localization_navigation_ready
+    status_topic: /g1pilot/map_localization_status
+
+    pose_timeout: 0.60
+    confidence_timeout: 0.50
+    operator_enable_timeout: 0.75
+    # Field override approved by the operator on 2026-08-19 after visual
+    # verification of map/cloud alignment. All non-confidence gates and the
+    # explicit Approve + per-leg Arm/Execute interlocks remain unchanged.
+    confidence_threshold: 0.50
+    # Small hysteresis avoids chatter near the new entry gate. Confidence-only
+    # loss is still debounced for 0.75 s; stale pose/cloud and jumps fail now.
+    confidence_exit_threshold: 0.30
+    localization_hold_time: 2.00
+    # Debounce confidence loss only. Stale pose/cloud, map/frame errors and
+    # pose jumps remain immediate fail-closed conditions.
+    localization_loss_hold_time: 0.75
+
+    maximum_xy_variance: 0.04
+    maximum_yaw_variance: 0.03046174198
+    maximum_pose_jump: 0.50
+    maximum_yaw_jump: 0.5235987756
+
+    occupancy_threshold: 50
+    allow_unknown_robot_pose: false
+    allow_unknown_goal: false
+    maximum_map_cells: 25000000
+    status_rate: 10.0

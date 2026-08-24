@@ -1,0 +1,111 @@
+extends: hotel_suite_large_full_pipeline.yaml
+
+experiment:
+  name: grocery_store_cafe_full_pipeline
+
+simulation:
+  scene: grocery_store_cafe
+  # The algorithm already plans around shelves/counters using live LiDAR.
+  # Reusing OmniGibson's object-filled executor map would erode the same dense
+  # aisles a second time and split one store floor into disconnected islands.
+  # Structural walls remain enforced by the executor.
+  trav_map_with_objects: false
+  # Match the accessible-scene benchmark protocol used by the restaurant run.
+  # This changes only physical articulation state; no door pose, label, map or
+  # simulator segmentation is exposed to DREAM.
+  open_doors_on_start: true
+  seed: 7
+  # This medium scene is normally complete around 300--500 keyframes. Keep a
+  # 600-frame safety cap so semantic/inspection settling can finish without
+  # repeating a fully explored trajectory out to the inherited 1800 frames.
+  num_frames: 600
+  explore_num_goals: 32
+  explore_goal_candidates: 64
+  explore_min_goal_distance_m: 1.8
+
+exploration:
+  # Online exploration uses the stable broad taxonomy from the earlier
+  # high-recall run. Functional counter subtypes may be relabelled in a
+  # non-blocking finalized graph, but they do not compete during exploration.
+  fixture_class_prompt_aliases: "floor=floor|tile floor|store floor|ground;table=table|cafe table|pedestal table|round pedestal table|bistro table|breakfast table;service counter=service counter|checkout counter|store checkout counter|reception desk|display case;grocery shelf=grocery shelf|store display shelf|supermarket shelf"
+  fixture_class_min_similarity: table=0.105,service counter=0.11,grocery shelf=0.105
+  fixture_min_score_margin: 0.012
+  fixture_class_dbscan_eps_m: table=0.30,service counter=0.38,grocery shelf=0.36
+  fixture_class_min_cluster_points: table=60,service counter=110,grocery shelf=50
+  fixture_class_min_height_m: table=0.45,service counter=0.55,grocery shelf=0.50
+  fixture_class_min_horizontal_span_m: service counter=0.80,grocery shelf=0.45
+  fixture_class_min_horizontal_minor_span_m: table=0.45
+  fixture_class_max_horizontal_span_m: ""
+  fixture_class_max_horizontal_minor_span_m: ""
+  fixture_class_max_bbox_min_z_m: table=0.25
+  fixture_class_split_max_horizontal_span_m: table=1.40
+  fixture_class_split_min_gap_m: table=0.35
+  fixture_horizontal_slab_classes: ""
+  # The inherited verifier is selective and asynchronous: only ambiguous
+  # candidates consume an API call, and a result is cached per stable track.
+  online_fixture_vlm_verify: true
+  auto_stop_min_frames: 260
+  stalled_navigation_stop_frames: 140
+  frontier_goal_min_hold_frames: 16
+  fixture_revisit_merge_classes: ""
+
+taxonomy:
+  # All coarse classes are tracked online and shown in the relation graph.
+  # Inspection remains a separate policy below, so a shelf is not scheduled
+  # merely because it is part of the coarse world model.
+  fixture_classes: [table, service counter, grocery shelf]
+  evaluated_classes: [table, service counter, grocery shelf]
+  class_aliases:
+    pedestal table: table
+    breakfast table: table
+    checkout counter: service counter
+    reception desk: service counter
+    display case: service counter
+  class_file: configs/scene_graph/grocery_store_cafe_classes.txt
+
+mapping:
+  queries: floor,table,service counter,grocery shelf
+  class_prompt_aliases: "floor=floor|tile floor|store floor|ground;table=table|cafe table|pedestal table|round pedestal table|bistro table;service counter=service counter|checkout counter|store checkout counter|reception desk|display case;grocery shelf=grocery shelf|store display shelf|supermarket shelf"
+  class_min_similarity: floor=0.08,table=0.105,service counter=0.11,grocery shelf=0.105
+  min_score_margin: 0.012
+  class_dbscan_eps: table=0.30,service counter=0.38,grocery shelf=0.36
+  class_dbscan_min_samples: table=10,service counter=14,grocery shelf=10
+  class_min_points_per_object: table=60,service counter=110,grocery shelf=50
+  class_min_height_m: table=0.45,service counter=0.55,grocery shelf=0.50
+  class_min_horizontal_span_m: service counter=0.80,grocery shelf=0.45
+  class_min_horizontal_minor_span_m: table=0.45
+  class_max_horizontal_span_m: ""
+  class_max_horizontal_minor_span_m: ""
+  class_max_bbox_min_z_m: table=0.25
+  class_split_max_horizontal_span_m: table=1.40
+  class_split_min_gap_m: table=0.35
+  horizontal_slab_classes: ""
+  vertical_panel_classes: ""
+  association_fragment_merge: true
+  association_fragment_classes: service counter
+  mllm_include_classes: table,service counter
+
+inspection:
+  target_fixture_classes: [table, service counter]
+  support_focus_classes: [table, service counter]
+  support_focus_height_offsets_m: {table: 0.0, service counter: 0.0}
+  # Zero means every confirmed target fixture is checked. This also keeps transient
+  # false candidates or a network retry from consuming a fixed task budget.
+  max_targets: 0
+  class_min_projected_support_area_ratio: ""
+  # The table support plane occupies only part of a conservative online 3D
+  # box; 5% still rejects empty/off-target frames while allowing the VLM
+  # parent-fixture verifier to make the final semantic decision.
+  class_min_depth_consistent_surface_ratio: table=0.05,service counter=0.05
+
+evaluation:
+  pose_seed: 7
+  # No class-specific GT assembly/aggregation is used.
+  ground_truth_aggregate_fixture_classes: []
+  observable_gt_depth_tolerance_m: 0.18
+  observable_gt_samples_per_axis: 4
+  observable_gt_min_visible_samples: 2
+  observable_gt_min_visible_ratio: 0.05
+  observable_gt_frame_stride: 2
+  observable_gt_prefix_frame_stride: 4
+  dynamic_object_schedule: configs/simulation/grocery_store_cafe_fine_objects.json

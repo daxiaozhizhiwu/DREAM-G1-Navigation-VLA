@@ -1,0 +1,20 @@
+{
+  "schema_version": "dream/map-reference-pose-pair/v1",
+  "reference_frame_id": "odom",
+  "map_T_base": [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0, 0.0],
+    [0.0, 0.0, 0.0, 1.0]
+  ],
+  "reference_T_base": [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0, 0.0],
+    [0.0, 0.0, 0.0, 1.0]
+  ],
+  "map_pose_stamp_ns": 0,
+  "reference_pose_stamp_ns": 0,
+  "source": "replace_with_same_timestamp_relocalization_and_dog_odom_capture",
+  "warning": "This file contains placeholders and must not be passed to --surveyed."
+}

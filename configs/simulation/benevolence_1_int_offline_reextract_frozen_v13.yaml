@@ -1,0 +1,90 @@
+# Frozen on seed007 before applying unchanged to seed017 and seed027.
+# Ground truth is not read by either historical finalization or extraction.
+protocol:
+  version: benevolence_offline_reextract_v13
+  development_seed: 7
+  application_seeds: [17, 27]
+  strict_evaluation_center_distance_m: 1.0
+  evaluated_classes: [table, shelf, cabinet, fridge, sofa, television]
+
+historical_fixture_finalization:
+  min_positive_updates: 3
+  recover_persistent_min_updates: 3
+  recover_confirm_count: 2
+  recover_confirmed_min_updates: 4
+  representative_geometry: max_num_points_then_observation_count_then_frame
+
+extraction:
+  min_similarity: 0.085
+  min_score_margin: 0.006
+  class_min_similarity:
+    floor: 0.08
+    table: 0.105
+    shelf: 0.08
+    cabinet: 0.095
+    fridge: 0.115
+    sofa: 0.105
+    television: 0.09
+  dbscan_eps: 0.24
+  dbscan_min_samples: 8
+  min_points_per_object: 20
+  class_dbscan_eps:
+    table: 0.32
+    shelf: 0.30
+    cabinet: 0.24
+    fridge: 0.40
+    sofa: 0.40
+    television: 0.25
+  class_dbscan_min_samples:
+    table: 10
+    shelf: 4
+    cabinet: 6
+    fridge: 10
+    sofa: 12
+    television: 6
+  class_min_points_per_object:
+    table: 65
+    shelf: 18
+    cabinet: 28
+    fridge: 70
+    sofa: 80
+    television: 20
+  class_min_height_m:
+    table: 0.35
+    shelf: 0.30
+    cabinet: 0.30
+    fridge: 0.80
+    sofa: 0.45
+    television: 0.20
+  class_min_horizontal_span_m:
+    table: 0.45
+    shelf: 0.28
+    cabinet: 0.30
+    fridge: 0.45
+    sofa: 0.70
+    television: 0.25
+  class_min_horizontal_minor_span_m:
+    table: 0.35
+    shelf: 0.10
+    cabinet: 0.14
+    sofa: 0.50
+
+association:
+  enabled: true
+  min_overall_similarity: 0.35
+  min_visual_similarity: 0.55
+  max_center_distance_m: 0.8
+  min_iou: 0.05
+  large_object_classes: [table, shelf, cabinet, fridge]
+  large_object_max_center_distance_m: 1.6
+  large_object_min_visual_similarity: 0.82
+  large_object_min_vertical_overlap: 0.55
+  large_object_min_extent_similarity: 0.45
+
+online_fixture_reconciliation:
+  enabled: true
+  fixture_classes: [table, shelf, cabinet, fridge]
+  max_center_distance_m: 1.6
+  min_footprint_overlap: 0.05
+  merge_duplicate_online_fixtures: true
+  retain_unmatched_batch_fixtures: false

@@ -1,0 +1,127 @@
+{
+  "schema_version": "pbd-ag/dynamic-object-schedule/v2",
+  "description": "Twenty-four fine-grained objects (6 per class) distributed across five tables and four service-counter fixtures in grocery_store_cafe.",
+  "objects": {
+    "grocery_water_bottle_gt": {
+      "name": "inspection_water_bottle_grocery",
+      "category": "water_bottle", "model": "ackxiy",
+      "initial": {"present": true, "parent_id": "pedestal_table_xrrhik_0", "parent_class_name": "pedestal table", "parent_relation": "on", "surface_placement": {"parent_id": "pedestal_table_xrrhik_0", "surface_uv": [0.25, 0.30]}}
+    },
+    "grocery_table_0_notebook_gt": {
+      "name": "inspection_notebook_grocery_table_0",
+      "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "pedestal_table_xrrhik_0", "parent_class_name": "pedestal table", "parent_relation": "on", "surface_placement": {"parent_id": "pedestal_table_xrrhik_0", "surface_uv": [0.72, 0.30]}}
+    },
+    "grocery_table_0_cup_gt": {
+      "name": "inspection_coffee_cup_grocery_table_0",
+      "category": "coffee_cup", "model": "ckkwmj",
+      "initial": {"present": true, "parent_id": "pedestal_table_xrrhik_0", "parent_class_name": "pedestal table", "parent_relation": "on", "surface_placement": {"parent_id": "pedestal_table_xrrhik_0", "surface_uv": [0.50, 0.72]}}
+    },
+    "grocery_notebook_gt": {
+      "name": "inspection_notebook_grocery",
+      "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "pedestal_table_xrrhik_1", "parent_class_name": "pedestal table", "parent_relation": "on", "surface_placement": {"parent_id": "pedestal_table_xrrhik_1", "surface_uv": [0.25, 0.30]}}
+    },
+    "grocery_table_1_pen_gt": {
+      "name": "inspection_pen_grocery_table_1",
+      "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "pedestal_table_xrrhik_1", "parent_class_name": "pedestal table", "parent_relation": "on", "surface_placement": {"parent_id": "pedestal_table_xrrhik_1", "surface_uv": [0.72, 0.30]}}
+    },
+    "grocery_table_1_water_gt": {
+      "name": "inspection_water_bottle_grocery_table_1",
+      "category": "water_bottle", "model": "ackxiy",
+      "initial": {"present": true, "parent_id": "pedestal_table_xrrhik_1", "parent_class_name": "pedestal table", "parent_relation": "on", "surface_placement": {"parent_id": "pedestal_table_xrrhik_1", "surface_uv": [0.50, 0.72]}}
+    },
+    "grocery_coffee_cup_gt": {
+      "name": "inspection_coffee_cup_grocery",
+      "category": "coffee_cup", "model": "ckkwmj",
+      "initial": {"present": true, "parent_id": "pedestal_table_xrrhik_2", "parent_class_name": "pedestal table", "parent_relation": "on", "surface_placement": {"parent_id": "pedestal_table_xrrhik_2", "surface_uv": [0.25, 0.30]}}
+    },
+    "grocery_table_2_pen_gt": {
+      "name": "inspection_pen_grocery_table_2",
+      "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "pedestal_table_xrrhik_2", "parent_class_name": "pedestal table", "parent_relation": "on", "surface_placement": {"parent_id": "pedestal_table_xrrhik_2", "surface_uv": [0.72, 0.30]}}
+    },
+    "grocery_table_2_water_gt": {
+      "name": "inspection_water_bottle_grocery_table_2",
+      "category": "water_bottle", "model": "ackxiy",
+      "initial": {"present": true, "parent_id": "pedestal_table_xrrhik_2", "parent_class_name": "pedestal table", "parent_relation": "on", "surface_placement": {"parent_id": "pedestal_table_xrrhik_2", "surface_uv": [0.50, 0.72]}}
+    },
+    "grocery_pen_gt": {
+      "name": "inspection_pen_grocery",
+      "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "pedestal_table_xrrhik_3", "parent_class_name": "pedestal table", "parent_relation": "on", "surface_placement": {"parent_id": "pedestal_table_xrrhik_3", "surface_uv": [0.25, 0.30]}}
+    },
+    "grocery_table_3_notebook_gt": {
+      "name": "inspection_notebook_grocery_table_3",
+      "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "pedestal_table_xrrhik_3", "parent_class_name": "pedestal table", "parent_relation": "on", "surface_placement": {"parent_id": "pedestal_table_xrrhik_3", "surface_uv": [0.72, 0.30]}}
+    },
+    "grocery_table_3_cup_gt": {
+      "name": "inspection_coffee_cup_grocery_table_3",
+      "category": "coffee_cup", "model": "ckkwmj",
+      "initial": {"present": true, "parent_id": "pedestal_table_xrrhik_3", "parent_class_name": "pedestal table", "parent_relation": "on", "surface_placement": {"parent_id": "pedestal_table_xrrhik_3", "surface_uv": [0.50, 0.72]}}
+    },
+    "grocery_breakfast_water_gt": {
+      "name": "inspection_water_bottle_grocery_breakfast",
+      "category": "water_bottle", "model": "ackxiy",
+      "initial": {"present": true, "parent_id": "breakfast_table_ylykeh_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_ylykeh_0", "surface_uv": [0.28, 0.28]}}
+    },
+    "grocery_breakfast_notebook_gt": {
+      "name": "inspection_notebook_grocery_breakfast",
+      "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "breakfast_table_ylykeh_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_ylykeh_0", "surface_uv": [0.72, 0.28]}}
+    },
+    "grocery_breakfast_cup_gt": {
+      "name": "inspection_coffee_cup_grocery_breakfast",
+      "category": "coffee_cup", "model": "ckkwmj",
+      "initial": {"present": true, "parent_id": "breakfast_table_ylykeh_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_ylykeh_0", "surface_uv": [0.28, 0.72]}}
+    },
+    "grocery_breakfast_pen_gt": {
+      "name": "inspection_pen_grocery_breakfast",
+      "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "breakfast_table_ylykeh_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_ylykeh_0", "surface_uv": [0.72, 0.72]}}
+    },
+    "grocery_checkout_hhvxxr_water_gt": {
+      "name": "inspection_water_bottle_grocery_checkout_hhvxxr",
+      "category": "water_bottle", "model": "ackxiy",
+      "initial": {"present": true, "parent_id": "checkout_counter_hhvxxr_0", "parent_class_name": "checkout counter", "parent_relation": "on", "surface_placement": {"parent_id": "checkout_counter_hhvxxr_0", "surface_uv": [0.32, 0.35]}}
+    },
+    "grocery_checkout_hhvxxr_notebook_gt": {
+      "name": "inspection_notebook_grocery_checkout_hhvxxr",
+      "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "checkout_counter_hhvxxr_0", "parent_class_name": "checkout counter", "parent_relation": "on", "surface_placement": {"parent_id": "checkout_counter_hhvxxr_0", "surface_uv": [0.68, 0.65]}}
+    },
+    "grocery_checkout_sckdal_cup_gt": {
+      "name": "inspection_coffee_cup_grocery_checkout_sckdal",
+      "category": "coffee_cup", "model": "ckkwmj",
+      "initial": {"present": true, "parent_id": "checkout_counter_sckdal_0", "parent_class_name": "checkout counter", "parent_relation": "on", "surface_placement": {"parent_id": "checkout_counter_sckdal_0", "surface_uv": [0.32, 0.35]}}
+    },
+    "grocery_checkout_sckdal_pen_gt": {
+      "name": "inspection_pen_grocery_checkout_sckdal",
+      "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "checkout_counter_sckdal_0", "parent_class_name": "checkout counter", "parent_relation": "on", "surface_placement": {"parent_id": "checkout_counter_sckdal_0", "surface_uv": [0.68, 0.65]}}
+    },
+    "grocery_reception_water_gt": {
+      "name": "inspection_water_bottle_grocery_reception",
+      "category": "water_bottle", "model": "ackxiy",
+      "initial": {"present": true, "parent_id": "reception_desk_vxombm_0", "parent_class_name": "reception desk", "parent_relation": "on", "surface_placement": {"parent_id": "reception_desk_vxombm_0", "surface_uv": [0.32, 0.35]}}
+    },
+    "grocery_reception_cup_gt": {
+      "name": "inspection_coffee_cup_grocery_reception",
+      "category": "coffee_cup", "model": "ckkwmj",
+      "initial": {"present": true, "parent_id": "reception_desk_vxombm_0", "parent_class_name": "reception desk", "parent_relation": "on", "surface_placement": {"parent_id": "reception_desk_vxombm_0", "surface_uv": [0.68, 0.65]}}
+    },
+    "grocery_display_notebook_gt": {
+      "name": "inspection_notebook_grocery_display",
+      "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "display_case_dyiufq_0", "parent_class_name": "display case", "parent_relation": "on", "surface_placement": {"parent_id": "display_case_dyiufq_0", "surface_uv": [0.32, 0.35]}}
+    },
+    "grocery_display_pen_gt": {
+      "name": "inspection_pen_grocery_display",
+      "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "display_case_dyiufq_0", "parent_class_name": "display case", "parent_relation": "on", "surface_placement": {"parent_id": "display_case_dyiufq_0", "surface_uv": [0.68, 0.65]}}
+    }
+  },
+  "events": []
+}

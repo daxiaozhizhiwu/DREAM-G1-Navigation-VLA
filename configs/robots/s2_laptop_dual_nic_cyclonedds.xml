@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CycloneDDS profile for ROS 2 processes that run on the S2 bridge laptop.
+  The process must receive controller traffic on Ethernet and expose only its
+  adapted publications/actions to the DREAM GPU over Wi-Fi.
+-->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain>
+    <General>
+      <Interfaces>
+        <NetworkInterface name="enp0s31f6"/>
+        <NetworkInterface name="wlp2s0"/>
+      </Interfaces>
+      <AllowMulticast>true</AllowMulticast>
+    </General>
+    <Discovery>
+      <Peers>
+        <Peer Address="192.168.127.10"/>
+        <Peer Address="10.11.32.63"/>
+      </Peers>
+    </Discovery>
+  </Domain>
+</CycloneDDS>

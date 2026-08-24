@@ -1,0 +1,52 @@
+extends: pomaria_2_int_paper_frozen_v14.yaml
+
+experiment:
+  name: pomaria_1_int_paper_frozen_v16
+
+simulation:
+  scene: Pomaria_1_int
+  seed: 7
+  num_frames: 600
+
+exploration:
+  fixture_class_prompt_aliases: "floor=floor|wood floor|tile floor|ground;table=table|breakfast table|coffee table|dining table;shelf=shelf|bookcase|bookshelf;armchair=armchair|lounge chair;fridge=fridge|refrigerator"
+  fixture_class_min_similarity: table=0.10,shelf=0.105,armchair=0.105,fridge=0.105
+  fixture_class_dbscan_eps_m: table=0.32,shelf=0.32,armchair=0.32,fridge=0.34
+  fixture_class_min_cluster_points: table=55,shelf=40,armchair=60,fridge=65
+  fixture_class_min_height_m: table=0.35,shelf=0.50,armchair=0.45,fridge=0.70
+  fixture_class_min_horizontal_span_m: table=0.40,shelf=0.45,armchair=0.40,fridge=0.45
+  fixture_class_min_horizontal_minor_span_m: table=0.30,shelf=0.18,armchair=0.35,fridge=0.40
+
+taxonomy:
+  fixture_classes: [table, shelf, armchair, fridge]
+  evaluated_classes: [table, shelf, armchair, fridge]
+  class_aliases:
+    breakfast table: table
+    coffee table: table
+    bookcase: shelf
+    refrigerator: fridge
+  class_file: configs/scene_graph/pomaria_1_int_classes.txt
+
+mapping:
+  queries: floor,table,shelf,armchair,fridge,wall,chair,cabinet,toilet,sink
+  class_prompt_aliases: "floor=floor|wood floor|tile floor|ground;table=table|breakfast table|coffee table|dining table;shelf=shelf|bookcase|bookshelf;armchair=armchair|lounge chair;fridge=fridge|refrigerator"
+  class_min_similarity: floor=0.08,table=0.10,shelf=0.105,armchair=0.105,fridge=0.105
+  class_dbscan_eps: table=0.32,shelf=0.32,armchair=0.32,fridge=0.34
+  class_dbscan_min_samples: table=9,shelf=8,armchair=10,fridge=10
+  class_min_points_per_object: table=55,shelf=40,armchair=60,fridge=65
+  class_min_height_m: table=0.35,shelf=0.50,armchair=0.45,fridge=0.70
+  class_min_horizontal_span_m: table=0.40,shelf=0.45,armchair=0.40,fridge=0.45
+  class_min_horizontal_minor_span_m: table=0.30,shelf=0.18,armchair=0.35,fridge=0.40
+  vertical_panel_classes: ""
+  mllm_include_classes: table,shelf,armchair,fridge
+
+inspection:
+  target_fixture_classes: [table]
+  support_focus_classes: [table]
+  support_focus_height_offsets_m: {table: 0.35}
+  class_min_depth_consistent_surface_ratio: table=0.08
+
+evaluation:
+  pose_seed: 7
+  ground_truth_aggregate_fixture_classes: [shelf]
+  dynamic_object_schedule: configs/simulation/pomaria_1_int_fine_objects_frozen_v1.json

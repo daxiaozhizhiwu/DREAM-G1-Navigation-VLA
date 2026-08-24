@@ -1,0 +1,8 @@
+floor
+bed
+table
+shelf
+crib
+washer
+dryer
+television

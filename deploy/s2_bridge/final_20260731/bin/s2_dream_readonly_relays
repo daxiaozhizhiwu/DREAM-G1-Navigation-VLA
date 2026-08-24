@@ -1,0 +1,220 @@
+#!/usr/bin/env bash
+# Foreground laptop supervisor for read-only S2 nav/camera relays.
+set -euo pipefail
+
+NAV_ROOT="${S2_NAV_ROOT:-/home/dream/nav2}"
+BRIDGE_ROOT="${S2_DREAM_BRIDGE_ROOT:-/home/dream/dream_s2_bridge}"
+GPU_HOST="${S2_GPU_HOST:-10.11.32.63}"
+NETWORK_INTERFACE="${S2_NETWORK_INTERFACE:-enp0s31f6}"
+RUN_DIR="${S2_RELAY_RUN_DIR:-${NAV_ROOT}/output/dream_relay_$(date +%Y%m%d_%H%M%S)}"
+NAV_STATE_FILE="${S2_NAV_STATE_FILE:-/tmp/dream_s2_nav_source_session_state.json}"
+WAIT_MAP_SEC="${S2_RELAY_WAIT_MAP_SEC:-180}"
+
+if [[ ! "${WAIT_MAP_SEC}" =~ ^[1-9][0-9]*$ ]]; then
+  echo "[s2-relays] S2_RELAY_WAIT_MAP_SEC 必须是正整数秒" >&2
+  exit 2
+fi
+
+if [[ ! -t 0 ]]; then
+  echo "[s2-relays] 必须在交互式终端运行；禁止 nohup/后台脱离" >&2
+  exit 1
+fi
+for path in \
+  "${NAV_ROOT}/setup/s2_bundle_env.sh" \
+  "${NAV_ROOT}/tools/s2_nav2_source_env.sh" \
+  "${BRIDGE_ROOT}/tools/s2_nav_state_relay_sender.py" \
+  "${BRIDGE_ROOT}/tools/s2_camera_tcp_sender.py" \
+  "${BRIDGE_ROOT}/configs/robots/s2_real_stage1.yaml"; do
+  if [[ ! -f "${path}" ]]; then
+    echo "[s2-relays] 缺少文件: ${path}" >&2
+    exit 1
+  fi
+done
+if pgrep -f '[s]2_nav_state_relay_sender.py|[s]2_camera_tcp_sender.py' >/dev/null; then
+  echo "[s2-relays] 检测到旧只读 sender，请先在原终端 Ctrl+C" >&2
+  exit 1
+fi
+if ! ping -c 2 -W 1 "${GPU_HOST}" >/dev/null; then
+  echo "[s2-relays] 无法到达 GPU ${GPU_HOST}，拒绝启动" >&2
+  exit 1
+fi
+
+mkdir -p "${RUN_DIR}"
+exec 9>/tmp/s2_dream_readonly_relays.lock
+if ! flock -n 9; then
+  echo "[s2-relays] 已有笔记本只读 relay 会话持有进程锁" >&2
+  exit 1
+fi
+normalized_nav_state="$(realpath -m "${NAV_STATE_FILE}")"
+case "${normalized_nav_state}" in
+  /tmp/*) ;;
+  *)
+    echo "[s2-relays] NAV_STATE_FILE 必须位于 /tmp 下，拒绝清理: ${normalized_nav_state}" >&2
+    exit 2
+    ;;
+esac
+if [[ -d "${normalized_nav_state}" ]]; then
+  echo "[s2-relays] NAV_STATE_FILE 不能是目录: ${normalized_nav_state}" >&2
+  exit 2
+fi
+rm -f "${normalized_nav_state}"
+NAV_STATE_FILE="${normalized_nav_state}"
+
+export S2_BUNDLE_ROOT="${NAV_ROOT}"
+export S2_DREAM_ROOT="${NAV_ROOT}"
+export S2_NAV2_WS="${NAV_ROOT}/nav2_ws"
+export S2_NAV2_DEPS="${NAV_ROOT}/nav2_ws/local_deps"
+export S2_ROS_DOMAIN_ID=0
+unset S2_CYCLONEDDS_CONFIG
+source "${NAV_ROOT}/setup/s2_bundle_env.sh" "${NETWORK_INTERFACE}"
+set +u
+source "${NAV_ROOT}/tools/s2_nav2_source_env.sh"
+set -u
+if [[ "${ROS_DOMAIN_ID:-}" != "0" ]]; then
+  echo "[s2-relays] ROS_DOMAIN_ID 必须为 0，实际为 ${ROS_DOMAIN_ID:-unset}" >&2
+  exit 1
+fi
+if [[ "${RMW_IMPLEMENTATION:-}" != "rmw_cyclonedds_cpp" ]]; then
+  echo "[s2-relays] RMW_IMPLEMENTATION 不符合冻结配置" >&2
+  exit 1
+fi
+if ! ip link show "${NETWORK_INTERFACE}" >/dev/null 2>&1; then
+  echo "[s2-relays] 不存在控制器网卡 ${NETWORK_INTERFACE}" >&2
+  exit 1
+fi
+if [[ "$(cat "/sys/class/net/${NETWORK_INTERFACE}/carrier" 2>/dev/null || true)" != "1" ]]; then
+  echo "[s2-relays] 控制器网卡 ${NETWORK_INTERFACE} 没有物理链路" >&2
+  exit 1
+fi
+cyclone_path="${CYCLONEDDS_URI#file://}"
+if [[ "${cyclone_path}" == "${CYCLONEDDS_URI}" ]] \
+  || [[ ! -r "${cyclone_path}" ]] \
+  || ! grep -Fq "${NETWORK_INTERFACE}" "${cyclone_path}"; then
+  echo "[s2-relays] CycloneDDS 未明确绑定控制器网卡 ${NETWORK_INTERFACE}" >&2
+  exit 1
+fi
+echo "[s2-relays] ROS domain=0，DDS=${cyclone_path}，控制器网卡=${NETWORK_INTERFACE}"
+
+PIDS=()
+NAMES=()
+start_logged() {
+  local name="$1"
+  shift
+  setsid "$@" >"${RUN_DIR}/${name}.log" 2>&1 &
+  PIDS+=("$!")
+  NAMES+=("${name}")
+}
+stop_group() {
+  local pid="$1"
+  kill -INT -- "-${pid}" 2>/dev/null || true
+  for _ in $(seq 1 20); do
+    if ! kill -0 "${pid}" 2>/dev/null; then
+      wait "${pid}" 2>/dev/null || true
+      return
+    fi
+    sleep 0.1
+  done
+  kill -TERM -- "-${pid}" 2>/dev/null || true
+  for _ in $(seq 1 20); do
+    if ! kill -0 "${pid}" 2>/dev/null; then
+      wait "${pid}" 2>/dev/null || true
+      return
+    fi
+    sleep 0.1
+  done
+  kill -KILL -- "-${pid}" 2>/dev/null || true
+  wait "${pid}" 2>/dev/null || true
+}
+cleanup() {
+  trap - EXIT INT TERM HUP
+  for (( index=${#PIDS[@]}-1; index>=0; index-- )); do
+    stop_group "${PIDS[index]}"
+  done
+  echo "[s2-relays] 只读发送链路已停止；日志目录: ${RUN_DIR}"
+}
+trap cleanup EXIT INT TERM HUP
+
+echo "[s2-relays] 启动地图/全局位姿只读 sender -> ${GPU_HOST}"
+start_logged nav_sender \
+  /usr/bin/python3 "${BRIDGE_ROOT}/tools/s2_nav_state_relay_sender.py" \
+    --gpu-host "${GPU_HOST}" \
+    --map-port 56012 \
+    --pose-port 56010 \
+    --map-topic /s2_lidar_slam/map \
+    --global-odom-topic /s2_lidar_slam/odom \
+    --pose-source tf \
+    --expected-global-frame map \
+    --expected-base-frame base_link \
+    --map-qos reliable \
+    --map-durability transient_local \
+    --pose-qos best_effort \
+    --source-session-state-file "${NAV_STATE_FILE}"
+
+sleep 2
+if ! kill -0 "${PIDS[0]}" 2>/dev/null; then
+  echo "[s2-relays] nav_sender 启动失败：" >&2
+  tail -n 80 "${RUN_DIR}/nav_sender.log" >&2 || true
+  exit 1
+fi
+
+echo "[s2-relays] 等待 GPU 确认首版地图；现在可在另一笔记本终端启动 preview"
+deadline=$((SECONDS + WAIT_MAP_SEC))
+while [[ ! -s "${NAV_STATE_FILE}" ]]; do
+  if ! kill -0 "${PIDS[0]}" 2>/dev/null; then
+    echo "[s2-relays] nav_sender 在等待地图期间退出：" >&2
+    tail -n 80 "${RUN_DIR}/nav_sender.log" >&2 || true
+    exit 1
+  fi
+  if (( SECONDS >= deadline )); then
+    echo "[s2-relays] ${WAIT_MAP_SEC}s 内没有 GPU-ACK 地图，停止且不拉取原始相机流" >&2
+    tail -n 80 "${RUN_DIR}/nav_sender.log" >&2 || true
+    exit 1
+  fi
+  sleep 1
+done
+
+echo "[s2-relays] 启动运动/时间门控的 RGB-D 关键帧 sender -> ${GPU_HOST}"
+start_logged camera_sender \
+  /usr/bin/python3 "${BRIDGE_ROOT}/tools/s2_camera_tcp_sender.py" \
+    --config "${BRIDGE_ROOT}/configs/robots/s2_real_stage1.yaml" \
+    --audit-jsonl "${RUN_DIR}/camera_sender.jsonl"
+
+sleep 3
+for index in "${!PIDS[@]}"; do
+  if ! kill -0 "${PIDS[index]}" 2>/dev/null; then
+    echo "[s2-relays] ${NAMES[index]} 启动失败：" >&2
+    tail -n 80 "${RUN_DIR}/${NAMES[index]}.log" >&2 || true
+    exit 1
+  fi
+done
+
+camera_deadline=$((SECONDS + 30))
+while ! grep -Eq 'sent=[1-9][0-9]*' "${RUN_DIR}/camera_sender.log" 2>/dev/null; do
+  if ! kill -0 "${PIDS[1]}" 2>/dev/null; then
+    echo "[s2-relays] camera_sender 在首帧发送前退出：" >&2
+    tail -n 80 "${RUN_DIR}/camera_sender.log" >&2 || true
+    exit 1
+  fi
+  if (( SECONDS >= camera_deadline )); then
+    echo "[s2-relays] 30s 内没有发出通过时间/位姿门控的相机关键帧" >&2
+    tail -n 80 "${RUN_DIR}/camera_sender.log" >&2 || true
+    exit 1
+  fi
+  sleep 1
+done
+
+echo "[s2-relays] 首版地图已获 GPU ACK，且首个 RGB-D 关键帧已发送"
+echo "[s2-relays] 日志目录: ${RUN_DIR}"
+echo "[s2-relays] 本终端没有 cmd_vel、导航 action 或厂商运动命令权限"
+echo "[s2-relays] Ctrl+C 将先停相机，再停导航状态 sender"
+
+while true; do
+  sleep 2
+  for index in "${!PIDS[@]}"; do
+    if ! kill -0 "${PIDS[index]}" 2>/dev/null; then
+      echo "[s2-relays] ${NAMES[index]} 意外退出：" >&2
+      tail -n 80 "${RUN_DIR}/${NAMES[index]}.log" >&2 || true
+      exit 1
+    fi
+  done
+done

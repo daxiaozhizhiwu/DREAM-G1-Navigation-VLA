@@ -1,0 +1,29 @@
+{
+  "queue_sequence": 0,
+  "goals": [
+    {
+      "goal_id": "frontier_003",
+      "kind": "frontier",
+      "priority": 10,
+      "target": {
+        "x": 1.2,
+        "y": -0.4,
+        "yaw": 0.25
+      },
+      "fixture_id": null,
+      "reason": "highest reachable frontier"
+    },
+    {
+      "goal_id": "inspect_fixture_bed_1",
+      "kind": "fixture_inspection",
+      "priority": 100,
+      "target": {
+        "x": 0.5,
+        "y": 2.0,
+        "yaw": -1.57
+      },
+      "fixture_id": "bed_1",
+      "reason": "cross-frame candidate requires close confirmation"
+    }
+  ]
+}

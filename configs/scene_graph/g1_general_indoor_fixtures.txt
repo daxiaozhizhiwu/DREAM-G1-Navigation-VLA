@@ -1,0 +1,14 @@
+# Frozen, scene-independent coarse taxonomy for the G1 indoor mapping demo.
+# Keep small movable items out of this file; they are discovered only during
+# fixture-centred fine inspection.
+floor
+table
+desk
+shelf
+cabinet
+counter
+fridge
+bed
+sofa
+chair
+television

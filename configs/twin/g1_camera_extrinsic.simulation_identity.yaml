@@ -1,0 +1,15 @@
+schema_version: dream/g1-camera-extrinsic/v1
+calibration:
+  status: simulation_identity_fixture_not_for_real_robot
+  physically_validated_complete_6dof: false
+extrinsics:
+  base_to_camera:
+    matrix:
+      - [1.0, 0.0, 0.0, 0.0]
+      - [0.0, 1.0, 0.0, 0.0]
+      - [0.0, 0.0, 1.0, 0.0]
+      - [0.0, 0.0, 0.0, 1.0]
+provenance:
+  source: deterministic_offline_simulation
+  usage: diagnostic_only
+  note: The simulator publishes map_T_camera in the base_pose_matrix field.

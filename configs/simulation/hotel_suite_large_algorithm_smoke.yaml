@@ -1,0 +1,57 @@
+experiment:
+  name: hotel_suite_large_algorithm_smoke
+  output_root: /opt/DREAM/debug/simulated_experiment_smoke
+
+simulation:
+  scene: hotel_suite_large
+  robot_model: fetch
+  embodiment_claim: proxy_robot_with_demo_matched_sensor_extrinsics
+  hide_proxy_robot: true
+  trajectory_mode: robot_explore
+  quick_load: false
+  seed: 7
+  num_frames: 12
+  explore_num_goals: 4
+  explore_goal_candidates: 16
+  explore_min_goal_distance_m: 1.5
+
+sensor:
+  width: 320
+  height: 240
+  camera_height_m: 1.25
+  camera_forward_offset_m: 0.65
+  camera_look_ahead_m: 2.0
+  pitch_deg: -12.0
+  max_depth_m: 5.0
+  profile: simulated_d435i_algorithm_smoke
+  lidar:
+    enabled: true
+    height_m: 0.42
+    min_range_m: 0.10
+    max_range_m: 12.0
+    horizontal_resolution_deg: 0.5
+
+taxonomy:
+  fixture_classes: [desk, nightstand, shelf, bed, stand]
+  evaluated_classes: [desk, nightstand, shelf, bed, stand, television, door]
+  class_file: configs/scene_graph/simulation_service_fixtures.txt
+
+mapping:
+  queries: floor,desk,nightstand,shelf,bed,stand,television,door
+  min_similarity: 0.09
+  class_min_similarity: floor=0.08,desk=0.10,nightstand=0.10,shelf=0.10,bed=0.10,stand=0.10,television=0.10,door=0.10
+  min_points_per_object: 15
+  dbscan_eps: 0.24
+
+evaluation:
+  pose_protocol: oracle
+  pose_seed: 7
+  translation_noise_std_m: 0.0
+  yaw_noise_std_deg: 0.0
+  translation_drift_m_per_m: 0.0
+  yaw_drift_deg_per_m: 0.0
+  max_center_distance_m: 1.0
+  # IsaacSim 5.1 Replicator currently crashes when segmentation render vars
+  # are attached while the complete hotel asset set is loaded. Object/AABB,
+  # relation and traversability GT remain enabled for graph evaluation.
+  ground_truth_modalities: ""

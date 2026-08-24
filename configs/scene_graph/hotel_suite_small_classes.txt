@@ -1,0 +1,7 @@
+floor
+desk
+shelf
+bed
+stand
+toilet
+sink

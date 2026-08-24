@@ -1,0 +1,188 @@
+{
+  "schema_version": "pbd-ag/dynamic-object-schedule/v2",
+  "description": "Twelve frozen fine objects distributed across four coarse-GT support parents in Benevolence_1_int. Only parents represented by the frozen coarse graph are used, preventing configured objects from disappearing during parent-aware GT construction.",
+  "fixed_base": true,
+  "objects": {
+    "benevolence_table_tissue_gt": {
+      "name": "inspection_tissue_box_benevolence_table",
+      "category": "box_of_tissues",
+      "model": "zutrxn",
+      "initial": {
+        "present": true,
+        "parent_id": "breakfast_table_idnnmz_0",
+        "parent_class_name": "breakfast table",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "breakfast_table_idnnmz_0",
+          "surface_uv": [0.18, 0.20]
+        }
+      }
+    },
+    "benevolence_table_notebook_gt": {
+      "name": "inspection_notebook_benevolence_table",
+      "category": "notebook",
+      "model": "aanuhi",
+      "initial": {
+        "present": true,
+        "parent_id": "breakfast_table_idnnmz_0",
+        "parent_class_name": "breakfast table",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "breakfast_table_idnnmz_0",
+          "surface_uv": [0.82, 0.20]
+        }
+      }
+    },
+    "benevolence_table_cup_gt": {
+      "name": "inspection_coffee_cup_benevolence_table",
+      "category": "teacup",
+      "model": "cpozxi",
+      "initial": {
+        "present": true,
+        "parent_id": "breakfast_table_idnnmz_0",
+        "parent_class_name": "breakfast table",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "breakfast_table_idnnmz_0",
+          "surface_uv": [0.18, 0.80]
+        }
+      }
+    },
+    "benevolence_console_pen_gt": {
+      "name": "inspection_pen_benevolence_console",
+      "category": "pen",
+      "model": "enfumt",
+      "initial": {
+        "present": true,
+        "parent_id": "console_table_emeeke_0",
+        "parent_class_name": "console table",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "console_table_emeeke_0",
+          "surface_uv": [0.50, 0.50]
+        }
+      }
+    },
+    "benevolence_counter0_tissue_gt": {
+      "name": "inspection_tissue_box_benevolence_counter0",
+      "category": "box_of_tissues",
+      "model": "zutrxn",
+      "initial": {
+        "present": true,
+        "parent_id": "countertop_tpuwys_0",
+        "parent_class_name": "countertop",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "countertop_tpuwys_0",
+          "surface_uv": [0.05, 0.50]
+        }
+      }
+    },
+    "benevolence_counter0_notebook_gt": {
+      "name": "inspection_notebook_benevolence_counter0",
+      "category": "notebook",
+      "model": "aanuhi",
+      "initial": {
+        "present": true,
+        "parent_id": "countertop_tpuwys_0",
+        "parent_class_name": "countertop",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "countertop_tpuwys_0",
+          "surface_uv": [0.35, 0.50]
+        }
+      }
+    },
+    "benevolence_counter0_cup_gt": {
+      "name": "inspection_coffee_cup_benevolence_counter0",
+      "category": "teacup",
+      "model": "cpozxi",
+      "initial": {
+        "present": true,
+        "parent_id": "countertop_tpuwys_0",
+        "parent_class_name": "countertop",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "countertop_tpuwys_0",
+          "surface_uv": [0.65, 0.50]
+        }
+      }
+    },
+    "benevolence_counter0_pen_gt": {
+      "name": "inspection_pen_benevolence_counter0",
+      "category": "pen",
+      "model": "enfumt",
+      "initial": {
+        "present": true,
+        "parent_id": "countertop_tpuwys_0",
+        "parent_class_name": "countertop",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "countertop_tpuwys_0",
+          "surface_uv": [0.95, 0.50]
+        }
+      }
+    },
+    "benevolence_counter2_tissue_gt": {
+      "name": "inspection_tissue_box_benevolence_counter2",
+      "category": "box_of_tissues",
+      "model": "zutrxn",
+      "initial": {
+        "present": true,
+        "parent_id": "countertop_tpuwys_2",
+        "parent_class_name": "countertop",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "countertop_tpuwys_2",
+          "surface_uv": [0.05, 0.50]
+        }
+      }
+    },
+    "benevolence_counter2_notebook_gt": {
+      "name": "inspection_notebook_benevolence_counter2",
+      "category": "notebook",
+      "model": "aanuhi",
+      "initial": {
+        "present": true,
+        "parent_id": "countertop_tpuwys_2",
+        "parent_class_name": "countertop",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "countertop_tpuwys_2",
+          "surface_uv": [0.35, 0.50]
+        }
+      }
+    },
+    "benevolence_counter2_cup_gt": {
+      "name": "inspection_coffee_cup_benevolence_counter2",
+      "category": "teacup",
+      "model": "cpozxi",
+      "initial": {
+        "present": true,
+        "parent_id": "countertop_tpuwys_2",
+        "parent_class_name": "countertop",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "countertop_tpuwys_2",
+          "surface_uv": [0.65, 0.50]
+        }
+      }
+    },
+    "benevolence_counter2_pen_gt": {
+      "name": "inspection_pen_benevolence_counter2",
+      "category": "pen",
+      "model": "enfumt",
+      "initial": {
+        "present": true,
+        "parent_id": "countertop_tpuwys_2",
+        "parent_class_name": "countertop",
+        "parent_relation": "on",
+        "surface_placement": {
+          "parent_id": "countertop_tpuwys_2",
+          "surface_uv": [0.95, 0.50]
+        }
+      }
+    }
+  },
+  "events": []
+}

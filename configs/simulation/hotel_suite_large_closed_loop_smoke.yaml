@@ -1,0 +1,113 @@
+experiment:
+  name: hotel_suite_large_closed_loop_smoke
+  output_root: /opt/DREAM/debug/simulated_experiment_smoke
+
+simulation:
+  scene: hotel_suite_large
+  robot_model: fetch
+  visual_robot_enabled: true
+  s2_urdf: /opt/dream-workspace/S2_3DURDF/urdf/S2_3DURDF.urdf
+  lansi_urdf: /opt/dream-workspace/LANSI_urdf/蓝思/URDF/urdf/lens_dual_arm_description.urdf
+  visual_robot_mount_xyz: 0,0,0.42
+  visual_robot_mount_rpy: 0,0,0
+  embodiment_claim: visible_s2_lansi_with_hidden_omnigibson_navigation_proxy
+  hide_proxy_robot: true
+  trajectory_mode: dream_frontier
+  quick_load: false
+  seed: 7
+  # Deliberately bounded smoke test. Do not use this config for formal runs.
+  num_frames: 40
+
+exploration:
+  policy: dream_lidar_occupancy_frontier
+  fixture_priority_enabled: true
+  navigation_executor: omnigibson_oracle_shortest_path_proxy
+  navigation_step_m: 0.35
+  navigation_arrival_distance_m: 0.20
+  inspection_navigation_arrival_distance_m: 0.10
+  command_timeout_sec: 30.0
+  frontier_every_frames: 1
+  fixture_check_every_frames: 20
+  fixture_min_frames: 20
+  fixture_min_similarity: 0.12
+  fixture_class_min_similarity: desk=0.10,nightstand=0.10,shelf=0.10,bed=0.10,stand=0.10
+  fixture_min_score_margin: 0.005
+  fixture_dbscan_eps_m: 0.32
+  fixture_min_cluster_points: 15
+  fixture_class_dbscan_eps_m: desk=0.32,nightstand=0.28,shelf=0.32,bed=0.36,stand=0.28
+  fixture_class_min_cluster_points: desk=20,nightstand=15,shelf=20,bed=30,stand=15
+  fixture_association_distance_m: 0.80
+  fixture_min_confirmations: 2
+  fixture_max_missed_checks: 3
+  fixture_standoff_m: 0.85
+  fixture_min_standoff_m: 0.55
+  fixture_max_standoff_m: 1.30
+  fixture_arrival_distance_m: 0.50
+  auto_stop: false
+
+sensor:
+  width: 320
+  height: 240
+  camera_height_m: 1.55
+  camera_forward_offset_m: 0.38
+  camera_look_ahead_m: 2.0
+  pitch_deg: -18.0
+  max_depth_m: 5.0
+  profile: simulated_d435i_closed_loop_smoke
+  lidar:
+    enabled: true
+    height_m: 0.42
+    min_range_m: 0.10
+    max_range_m: 12.0
+    horizontal_resolution_deg: 1.0
+    occupancy_resolution_m: 0.05
+    occupancy_padding_m: 1.0
+    occupancy_ray_stride: 1
+    occupancy_min_hits: 2
+    live_ray_stride: 2
+    planning_obstacle_inflation_m: 0.18
+
+taxonomy:
+  fixture_classes: [desk, nightstand, shelf, bed, stand]
+  evaluated_classes: [desk, nightstand, shelf, bed, stand, television, door]
+  class_file: configs/scene_graph/hotel_suite_large_classes.txt
+
+mapping:
+  queries: floor,desk,nightstand,shelf,bed,stand,television,door
+  min_similarity: 0.09
+  class_min_similarity: floor=0.08,desk=0.10,nightstand=0.10,shelf=0.10,bed=0.10,stand=0.10,television=0.10,door=0.10
+  min_points_per_object: 15
+  dbscan_eps: 0.24
+  competitive_class_assignment: true
+  min_score_margin: 0.005
+  class_dbscan_eps: desk=0.32,nightstand=0.28,shelf=0.32,bed=0.36,stand=0.28,television=0.28,door=0.32
+  class_dbscan_min_samples: desk=8,nightstand=8,shelf=8,bed=8,stand=8,television=8,door=8
+  class_min_points_per_object: desk=20,nightstand=15,shelf=20,bed=30,stand=15,television=18,door=22
+  association_max_center_distance_m: 0.80
+  association_large_object_max_center_distance_m: 1.60
+
+pipeline:
+  max_unprocessed_frames: 3
+  backpressure_poll_sec: 0.10
+  backpressure_timeout_sec: 120.0
+  safe_finalize_on_interrupt: true
+
+inspection:
+  dovsg_root: /opt/dream-workspace/dovsg/DovSG
+  class_file: configs/scene_graph/july_demo_fine_grained_classes.txt
+  taxonomy: configs/scene_graph/july_demo_keyword_taxonomy.yaml
+  inventory_model: qwen3-vl-flash
+  crop_model: qwen3-vl-flash
+  base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  inventory_review_passes: 1
+  box_threshold: 0.18
+  text_threshold: 0.18
+  local_min_confidence: 0.12
+  max_targets: 1
+
+evaluation:
+  prefix_benchmark: false
+  pose_protocol: oracle
+  pose_seed: 7
+  max_center_distance_m: 1.0
+  ground_truth_modalities: ""

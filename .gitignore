@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+.secrets/
+*.pem
+*.key
+*.lic
+*.signature
+*.public_key
+*credentials*
+
+# Models and generated binaries
+checkpoints/
+**/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.plan
+
+# Robot and experiment data
+data/
+debug/
+logs/
+audits/
+relation_result/
+experiment_matrices/
+simulated data/
+simulated experiments/
+demo_assets/
+version_snapshots/
+memory/
+*.bag
+*.db3
+*.mcap
+*.rrd
+*.npz
+*.npy
+*.pcd
+*.ply
+*.pgm
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.avi
+*.zip
+*.tar
+*.tar.gz
+*.pdf
+
+# Hardware-specific large assets
+src/checkpoints/
+src/dream_ros2_bridge/meshes/
+src/dream_ros2_bridge/config/ORBvoc.txt*
+
+# Personal documents
+*简历*
+*求职*
+*实习*
+*offer*
+*resume*

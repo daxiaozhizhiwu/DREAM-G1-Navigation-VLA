@@ -1,0 +1,71 @@
+{
+  "schema_version": "pbd-ag/dynamic-object-schedule/v2",
+  "description": "Sixteen fine objects placed on preselected support surfaces in Pomaria_0_int. Placements are resolved from parent AABBs at load time.",
+  "objects": {
+    "pomaria_table0_water_gt": {
+      "name": "inspection_water_bottle_pomaria_table0", "category": "water_bottle", "model": "ackxiy",
+      "initial": {"present": true, "parent_id": "breakfast_table_idnnmz_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_idnnmz_0", "surface_uv": [0.25, 0.30]}}
+    },
+    "pomaria_table0_notebook_gt": {
+      "name": "inspection_notebook_pomaria_table0", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "breakfast_table_idnnmz_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_idnnmz_0", "surface_uv": [0.75, 0.30]}}
+    },
+    "pomaria_table0_cup_gt": {
+      "name": "inspection_coffee_cup_pomaria_table0", "category": "coffee_cup", "model": "ckkwmj",
+      "initial": {"present": true, "parent_id": "breakfast_table_idnnmz_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_idnnmz_0", "surface_uv": [0.50, 0.75]}}
+    },
+    "pomaria_table1_notebook_gt": {
+      "name": "inspection_notebook_pomaria_table1", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "breakfast_table_skczfi_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_skczfi_0", "surface_uv": [0.75, 0.30]}}
+    },
+    "pomaria_table1_cup_gt": {
+      "name": "inspection_coffee_cup_pomaria_table1", "category": "coffee_cup", "model": "ckkwmj",
+      "initial": {"present": true, "parent_id": "breakfast_table_skczfi_0", "parent_class_name": "breakfast table", "parent_relation": "on", "surface_placement": {"parent_id": "breakfast_table_skczfi_0", "surface_uv": [0.50, 0.75]}}
+    },
+    "pomaria_coffee_cup_gt": {
+      "name": "inspection_coffee_cup_pomaria_coffee", "category": "coffee_cup", "model": "ckkwmj",
+      "initial": {"present": true, "parent_id": "coffee_table_fqluyq_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_fqluyq_0", "surface_uv": [0.25, 0.30]}}
+    },
+    "pomaria_coffee_pen_gt": {
+      "name": "inspection_pen_pomaria_coffee", "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "coffee_table_fqluyq_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_fqluyq_0", "surface_uv": [0.75, 0.30]}}
+    },
+    "pomaria_coffee_notebook_gt": {
+      "name": "inspection_notebook_pomaria_coffee", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "coffee_table_fqluyq_0", "parent_class_name": "coffee table", "parent_relation": "on", "surface_placement": {"parent_id": "coffee_table_fqluyq_0", "surface_uv": [0.50, 0.75]}}
+    },
+    "pomaria_bed0_water_gt": {
+      "name": "inspection_water_bottle_pomaria_bed0", "category": "water_bottle", "model": "ackxiy",
+      "initial": {"present": true, "parent_id": "bed_mpgavt_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_mpgavt_0", "surface_uv": [0.25, 0.30]}}
+    },
+    "pomaria_bed0_notebook_gt": {
+      "name": "inspection_notebook_pomaria_bed0", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "bed_mpgavt_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_mpgavt_0", "surface_uv": [0.75, 0.30]}}
+    },
+    "pomaria_bed0_cup_gt": {
+      "name": "inspection_coffee_cup_pomaria_bed0", "category": "coffee_cup", "model": "ckkwmj",
+      "initial": {"present": true, "parent_id": "bed_mpgavt_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_mpgavt_0", "surface_uv": [0.50, 0.75]}}
+    },
+    "pomaria_bed1_water_gt": {
+      "name": "inspection_water_bottle_pomaria_bed1", "category": "water_bottle", "model": "ackxiy",
+      "initial": {"present": true, "parent_id": "bed_zrumze_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_zrumze_0", "surface_uv": [0.25, 0.30]}}
+    },
+    "pomaria_bed1_notebook_gt": {
+      "name": "inspection_notebook_pomaria_bed1", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "bed_zrumze_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_zrumze_0", "surface_uv": [0.75, 0.30]}}
+    },
+    "pomaria_bed1_cup_gt": {
+      "name": "inspection_coffee_cup_pomaria_bed1", "category": "coffee_cup", "model": "ckkwmj",
+      "initial": {"present": true, "parent_id": "bed_zrumze_0", "parent_class_name": "bed", "parent_relation": "on", "surface_placement": {"parent_id": "bed_zrumze_0", "surface_uv": [0.50, 0.75]}}
+    },
+    "pomaria_counter_pen_gt": {
+      "name": "inspection_pen_pomaria_counter", "category": "pen", "model": "enfumt",
+      "initial": {"present": true, "parent_id": "countertop_tpuwys_0", "parent_class_name": "countertop", "parent_relation": "on", "surface_placement": {"parent_id": "countertop_tpuwys_0", "surface_uv": [0.32, 0.50]}}
+    },
+    "pomaria_counter_notebook_gt": {
+      "name": "inspection_notebook_pomaria_counter", "category": "notebook", "model": "aanuhi",
+      "initial": {"present": true, "parent_id": "countertop_tpuwys_0", "parent_class_name": "countertop", "parent_relation": "on", "surface_placement": {"parent_id": "countertop_tpuwys_0", "surface_uv": [0.68, 0.50]}}
+    }
+  },
+  "events": []
+}

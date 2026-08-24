@@ -1,0 +1,58 @@
+{
+  "schema_version": "dream/benevolence_fine_reconciliation/dev-v1",
+  "coarse_graph_relative_path": "03_scene_graph/scene_graph.json",
+  "captures_relative_dir": "07_incremental_runs/fine_inspection/local_captures",
+  "fine_classes": [
+    "coffee cup",
+    "notebook",
+    "pen",
+    "tissue box"
+  ],
+  "support_classes": [
+    "bed",
+    "cabinet",
+    "counter",
+    "countertop",
+    "desk",
+    "nightstand",
+    "shelf",
+    "table"
+  ],
+  "min_confidence": 0.12,
+  "class_min_confidence": {
+    "pen": 0.08
+  },
+  "same_class_instance_merge_distance_m": 0.18,
+  "support_group_max_xy_distance_m": 0.9,
+  "support_group_max_z_delta_m": 0.12,
+  "min_center_above_support_m": -0.04,
+  "max_center_above_support_m": 0.17,
+  "max_horizontal_support_distance_m": 0.2,
+  "default_fine_object_extent_m": [
+    0.12,
+    0.12,
+    0.08
+  ],
+  "fine_object_extents_m": {
+    "coffee cup": [
+      0.1,
+      0.1,
+      0.12
+    ],
+    "notebook": [
+      0.24,
+      0.18,
+      0.03
+    ],
+    "pen": [
+      0.15,
+      0.03,
+      0.03
+    ],
+    "tissue box": [
+      0.22,
+      0.13,
+      0.1
+    ]
+  }
+}

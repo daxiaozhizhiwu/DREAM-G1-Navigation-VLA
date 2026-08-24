@@ -1,0 +1,20 @@
+extends: pomaria_2_int_full_pipeline.yaml
+
+experiment:
+  name: pomaria_2_int_paper_frozen_v14
+
+simulation:
+  # The complete coarse exploration budget is always consumed. This avoids
+  # the premature 464-frame stop seen in the development episode.
+  num_frames: 600
+
+exploration:
+  auto_stop: false
+
+inspection:
+  # The online table support estimate in this scene describes the lower slab.
+  # A fixed scene-level focus offset points every seed at the tabletop.
+  support_focus_height_offsets_m: {bed: 0.0, table: 0.45}
+
+evaluation:
+  dynamic_object_schedule: configs/simulation/pomaria_2_int_fine_objects_surface_fixed_v2.json

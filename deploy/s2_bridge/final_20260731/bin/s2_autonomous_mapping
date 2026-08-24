@@ -1,0 +1,264 @@
+#!/usr/bin/env bash
+# Frozen low-speed S2 autonomous-mapping entry point (2026-07-31).
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+require_sha256() {
+  local expected="$1"
+  local path="$2"
+  if [[ ! -f "${path}" ]]; then
+    echo "[s2-auto-map] 冻结运行时文件不存在: ${path}" >&2
+    exit 1
+  fi
+  local actual
+  actual="$(sha256sum "${path}" | cut -d' ' -f1)"
+  if [[ "${actual}" != "${expected}" ]]; then
+    echo "[s2-auto-map] 冻结运行时文件发生变化: ${path}" >&2
+    echo "[s2-auto-map] expected=${expected} actual=${actual}" >&2
+    exit 1
+  fi
+}
+
+# These are the navigation colleague's audited S2 runtime files on commit
+# fbe0e4a7491de35552fab13fea1279d2db43822e.  Fail closed instead of silently
+# accepting a stale shell environment or a different collision configuration.
+require_sha256 84f2c13c33d224e261381eb8d187ab00aada19d100b281264cf9c6603f48a1da \
+  "${ROOT}/setup/s2_bundle_env.sh"
+require_sha256 48467135e569c787778ca0e9bca3318de0493c9bab145286d820ed2bca06afc6 \
+  "${ROOT}/tools/s2_nav2_source_env.sh"
+require_sha256 04f942967667786700392e6df9be254d3592069c70b009fe69450cc361643e4e \
+  "${ROOT}/tools/s2_registered_cloud_mapper.py"
+require_sha256 f6db74afed454087e0ac583e050ef7d6081f233c2c8c0cb56fb827a44c86c01a \
+  "${ROOT}/tools/s2_nav2_navigation.sh"
+require_sha256 6f9c8bb8bb6d9fdf3fc0dc2f5256f88eabf9fa57006c2f05a93697f87ae65bda \
+  "${ROOT}/tools/s2_emergency_stop.py"
+require_sha256 574085531c5f13a54c57b180630d293e5ae29a5d41de2b285490225ac4abb485 \
+  "${ROOT}/tools/s2_nav2_cmd_vel_bridge.py"
+require_sha256 7a74b1c84e6d0c20d9f9037415f1f67e3e6f3c65bb78efc5402a92c9855dd7c6 \
+  "${ROOT}/tools/s2_lidar_rviz_bridge.py"
+require_sha256 3d4a202b1c8e35b480f374c809fd0828867dc354f595d2070b175ac1c1cb7a25 \
+  "${ROOT}/tools/s2_safety_cloud_relay.py"
+require_sha256 d3aa85b22ede7829c42a9d9f9e96d76cd0b91b94385e145b9285ded2c27aaf18 \
+  "${ROOT}/tools/s2_goal_pose_bridge.py"
+require_sha256 9fd073cf5a9860e382a0aaeebbbc0a379273cea040c9f2767b8fcc91fe92188f \
+  "${ROOT}/tools/s2_ultrasonic_relay.py"
+require_sha256 16de24a1cd0970cb22fedc16a1c8009abe1ba14689705748fd702c458c5e15cd \
+  "${ROOT}/tools/s2_robot_model.py"
+require_sha256 7522df363f968147c6ee507e0a00be6631d70cf342ecb77876a5689e241c73ba \
+  "${ROOT}/configs/navigation/s2_nav2_params.yaml"
+require_sha256 1e4f9628e131e680cf3287a10918072d319ef0e3a481023dbac2795f0203a5ad \
+  "${ROOT}/robot_description/S2_3DURDF_gazebo_clean.urdf"
+require_sha256 2ee4dd4476d986a18711877bdee8c77dc87b58d882943c00a94c84f566c29781 \
+  "${ROOT}/nav2_ws/install/setup.bash"
+
+export S2_BUNDLE_ROOT="${ROOT}"
+export S2_DREAM_ROOT="${ROOT}"
+export S2_NAV2_WS="${ROOT}/nav2_ws"
+export S2_NAV2_DEPS="${ROOT}/nav2_ws/local_deps"
+export S2_NAV2_PARAMS="${ROOT}/configs/navigation/s2_nav2_params.yaml"
+export S2_URDF_FILE="${ROOT}/robot_description/S2_3DURDF_gazebo_clean.urdf"
+export S2_CONTROLLER_IP=192.168.127.10
+export S2_ROBOT_ID=1
+export S2_ROS_DOMAIN_ID=0
+unset S2_CYCLONEDDS_CONFIG
+source "${ROOT}/setup/s2_bundle_env.sh" "${S2_NETWORK_INTERFACE:-}"
+set +u
+source "${ROOT}/tools/s2_nav2_source_env.sh"
+set -u
+
+if [[ ! -t 0 ]]; then
+  echo "[s2-auto-map] 必须在交互式终端中运行；禁止 nohup/后台脱离" >&2
+  exit 1
+fi
+
+MODE="${1:-preview}"
+case "${MODE}" in
+  preview)
+    MOTION=false
+    ;;
+  real)
+    MOTION=true
+    if [[ "${S2_AUTONOMOUS_ARM:-}" != "I_UNDERSTAND_S2_WILL_MOVE" ]]; then
+      echo "[s2-auto-map] real 模式拒绝启动：缺少显式 S2_AUTONOMOUS_ARM" >&2
+      exit 2
+    fi
+    ;;
+  *)
+    echo "用法: $0 {preview|real} [frontier explorer 的非安全参数]" >&2
+    exit 2
+    ;;
+esac
+if (( $# > 0 )); then
+  shift
+fi
+
+MAX_RUNTIME="${S2_AUTO_MAPPING_MAX_RUNTIME_SEC:-600}"
+if [[ ! "${MAX_RUNTIME}" =~ ^[1-9][0-9]*$ ]]; then
+  echo "[s2-auto-map] S2_AUTO_MAPPING_MAX_RUNTIME_SEC 必须是正整数秒" >&2
+  exit 2
+fi
+
+MAX_GOALS="${S2_AUTO_MAPPING_MAX_GOALS:-1}"
+if [[ ! "${MAX_GOALS}" =~ ^[1-9][0-9]*$ ]]; then
+  echo "[s2-auto-map] S2_AUTO_MAPPING_MAX_GOALS 必须是正整数" >&2
+  exit 2
+fi
+
+exec 9>/tmp/s2_autonomous_mapping.lock
+if ! flock -n 9; then
+  echo "[s2-auto-map] 已有自主建图会话持有进程锁" >&2
+  exit 1
+fi
+
+if pgrep -f \
+  's2_keyboard_mapping_control.py|s2_nav2_navigation.launch.py|teleop_twist_keyboard|s2_nav2_cmd_vel_bridge.py|s2_frontier_explorer.py' \
+  >/dev/null; then
+  echo "[s2-auto-map] 检测到旧控制源、Nav2、速度桥或 explorer，请先安全退出" >&2
+  exit 1
+fi
+
+SESSION="${S2_AUTO_MAPPING_SESSION:-${ROOT}/output/autonomous_map_$(date +%Y%m%d_%H%M%S)}"
+mkdir -p "${SESSION}"
+PIDS=()
+start_bg() { "$@" & PIDS+=("$!"); }
+cleanup() {
+  trap - EXIT INT TERM HUP
+  if [[ "${MOTION}" == "true" ]]; then
+    /usr/bin/python3 "${ROOT}/tools/s2_emergency_stop.py" \
+      --controller-host "${S2_CONTROLLER_IP:-192.168.127.10}" \
+      --robot-id "${S2_ROBOT_ID:-1}" || true
+  fi
+  for pid in "${PIDS[@]}"; do kill -INT "${pid}" 2>/dev/null || true; done
+  sleep 2
+  for pid in "${PIDS[@]}"; do kill -TERM "${pid}" 2>/dev/null || true; done
+}
+trap cleanup EXIT INT TERM HUP
+
+if [[ "${MOTION}" == "true" ]]; then
+  echo "[s2-auto-map] REAL：低速自主探索将启用，请由现场人员持续握持物理急停"
+  /usr/bin/python3 "${ROOT}/tools/s2_emergency_stop.py" \
+    --controller-host "${S2_CONTROLLER_IP:-192.168.127.10}" \
+    --robot-id "${S2_ROBOT_ID:-1}"
+else
+  echo "[s2-auto-map] PREVIEW：运行完整建图/规划/碰撞门控，但不连接底盘输出"
+fi
+echo "[s2-auto-map] 运行上限 ${MAX_RUNTIME}s；目标数 ${MAX_GOALS}；单目标最远 1.50m"
+
+start_bg /usr/bin/python3 "${ROOT}/tools/s2_registered_cloud_mapper.py" \
+  --cloud-topic /s2_lidar_slam/point_cloud \
+  --output-cloud-topic /s2_lidar_slam/mapping_point_cloud \
+  --odom-topic /s2_lidar_slam/odom --odom-yaw-mode quaternion \
+  --output-dir "${SESSION}" --output-prefix map --cloud-frame-mode base \
+  --cloud-publish-hz 2.0 --integration-hz 2.0 --export-hz 1.0 \
+  --map-frame map --min-z 0.25 --max-z 1.20 --max-range 8.0 \
+  --overhang-min-z 0.35 --overhang-max-z 1.60 \
+  --overhang-inflation-m 0.10 --overhang-miss-log-odds 0.20 \
+  --max-cloud-odom-delta-sec 0.05
+
+export S2_NAV2_ENABLE_MOTION="${MOTION}"
+export S2_NAV2_USE_RVIZ="${S2_NAV2_USE_RVIZ:-false}"
+export S2_NAV2_ALLOW_SHARED_OUTPUT=false
+export S2_NAV2_MAX_LINEAR_X=0.08
+export S2_NAV2_MAX_LINEAR_Y=0.04
+export S2_NAV2_MAX_ANGULAR_Z=0.20
+export S2_NAV2_COMMAND_TRANSPORT=vendor_websocket
+export S2_NAV2_COMMAND_OUTPUT_TOPIC=/move/ManualMoveCmd_NOT_USED
+unset S2_MAP_YAML
+start_bg "${ROOT}/tools/s2_nav2_navigation.sh"
+
+sleep 12
+for pid in "${PIDS[@]}"; do
+  if ! kill -0 "${pid}" 2>/dev/null; then
+    echo "[s2-auto-map] 启动失败，子进程 pid=${pid}" >&2
+    exit 1
+  fi
+done
+
+if ! timeout 8 ros2 lifecycle get /collision_monitor 2>/dev/null \
+  | grep -q 'active'; then
+  echo "[s2-auto-map] Collision Monitor 未进入 active，拒绝启动 explorer" >&2
+  exit 1
+fi
+collision_dump="${SESSION}/collision_monitor_runtime.yaml"
+collision_validation="${SESSION}/collision_monitor_validation.json"
+if ! timeout 8 ros2 param dump /collision_monitor >"${collision_dump}"; then
+  echo "[s2-auto-map] 无法读取 Collision Monitor 实际运行参数" >&2
+  exit 1
+fi
+if ! /usr/bin/python3 "${ROOT}/tools/s2_validate_collision_monitor.py" \
+  --yaml "${collision_dump}" >"${collision_validation}"; then
+  cat "${collision_validation}" >&2 2>/dev/null || true
+  echo "[s2-auto-map] Collision Monitor 运行参数偏离冻结安全配置" >&2
+  exit 1
+fi
+echo "[s2-auto-map] Collision Monitor 参数验收: $(cat "${collision_validation}")"
+
+bridge_info="$(timeout 8 ros2 node info /s2_nav2_cmd_vel_bridge 2>/dev/null || true)"
+if [[ "${bridge_info}" != *"/s2_nav2/cmd_vel: geometry_msgs/msg/Twist"* ]]; then
+  echo "[s2-auto-map] 底盘桥没有订阅 Collision Monitor 安全输出，拒绝运行" >&2
+  exit 1
+fi
+if [[ "${bridge_info}" == *"/s2_nav2/cmd_vel_smoothed: geometry_msgs/msg/Twist"* ]]; then
+  echo "[s2-auto-map] 检测到 Collision Monitor 旁路，拒绝运行" >&2
+  exit 1
+fi
+safe_topic_info="$(timeout 8 ros2 topic info -v /s2_nav2/cmd_vel 2>/dev/null || true)"
+if [[ "${safe_topic_info}" != *"Publisher count: 1"* ]] \
+  || [[ "${safe_topic_info}" != *"collision_monitor"* ]]; then
+  echo "[s2-auto-map] 安全速度话题并非由唯一 Collision Monitor 发布，拒绝运行" >&2
+  exit 1
+fi
+
+for required_topic in \
+  /s2_lidar_slam/point_cloud \
+  /s2_lidar_slam/odom \
+  /s2_lidar_slam/map; do
+  topic_ready=false
+  topic_deadline=$((SECONDS + 45))
+  while (( SECONDS < topic_deadline )); do
+    if timeout 5 ros2 topic echo "${required_topic}" --once \
+      >/dev/null 2>&1; then
+      topic_ready=true
+      break
+    fi
+    echo "[s2-auto-map] 等待必需数据 ${required_topic} ..."
+    sleep 1
+  done
+  if [[ "${topic_ready}" != "true" ]]; then
+    echo "[s2-auto-map] 45s 内未收到 ${required_topic}，拒绝启动 explorer" >&2
+    exit 1
+  fi
+done
+
+echo "[s2-auto-map] 地图目录: ${SESSION}"
+echo "[s2-auto-map] 安全链验收通过；Ctrl+C 将取消运行并进入安全收尾"
+set +e
+timeout --foreground --signal=INT --kill-after=5s "${MAX_RUNTIME}" \
+  /usr/bin/python3 "${ROOT}/tools/s2_frontier_explorer.py" "$@" \
+  --max-goals "${MAX_GOALS}" \
+  --min-goal-distance-m 0.60 \
+  --max-goal-distance-m 1.50 \
+  --goal-clearance-m 0.30 \
+  --goal-timeout-sec 75 \
+  --retry-radius-m 0.75 \
+  --blacklist-timeout-sec 300 \
+  --input-timeout-sec 8 \
+  --startup-delay-sec 20 \
+  --inspection-pause-sec 3 \
+  --frontier-standoff-m 0.60 \
+  --execution-mode "${MODE}" \
+  --status-json "${SESSION}/frontier_status.json" \
+  2>&1 | tee "${SESSION}/frontier_explorer.log"
+pipeline_status=("${PIPESTATUS[@]}")
+explorer_status=${pipeline_status[0]}
+tee_status=${pipeline_status[1]}
+set -e
+if [[ ${tee_status} -ne 0 ]]; then
+  echo "[s2-auto-map] 无法可靠写入 explorer 日志，status=${tee_status}" >&2
+  exit "${tee_status}"
+fi
+if [[ ${explorer_status} -ne 0 && ${explorer_status} -ne 124 && ${explorer_status} -ne 130 ]]; then
+  echo "[s2-auto-map] explorer 异常退出 status=${explorer_status}" >&2
+  exit "${explorer_status}"
+fi
+echo "[s2-auto-map] 探索会话结束，执行零速度/驻车和子进程清理"

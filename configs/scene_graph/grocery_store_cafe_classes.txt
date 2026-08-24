@@ -1,0 +1,4 @@
+floor
+table
+service counter
+grocery shelf

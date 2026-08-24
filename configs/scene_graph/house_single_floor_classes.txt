@@ -1,0 +1,9 @@
+floor
+bed
+desk
+nightstand
+table
+fridge
+shelf
+television
+door

@@ -1,0 +1,16 @@
+schema_version: pbd-ag/class-aliases/v1
+# Frozen before full metric reporting and applied identically to every method.
+aliases:
+  bookshelf: shelf
+  bookcase: shelf
+  shelving unit: shelf
+  side table: nightstand
+  bedside table: nightstand
+  screen door: door
+  glass door: door
+  tv: television
+  television set: television
+  wall mounted tv: television
+  coffee mug: coffee cup
+  mug: coffee cup
+  bottled water: water bottle

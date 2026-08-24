@@ -1,0 +1,26 @@
+extends: restaurant_brunch_full_pipeline.yaml
+
+experiment:
+  name: restaurant_brunch_fine_inspection_smoke
+  output_root: /opt/DREAM/debug/simulated_fine_inspection_validation
+
+simulation:
+  # Bounded integration test only; never use this profile for paper metrics.
+  num_frames: 160
+  visual_robot_enabled: false
+
+exploration:
+  fixture_check_every_frames: 10
+  fixture_min_frames: 10
+  fixture_min_confirmations: 1
+  auto_stop: false
+
+mapping:
+  use_mllm_verify_when_available: false
+
+inspection:
+  max_targets: 1
+  inventory_review_passes: 0
+
+evaluation:
+  prefix_benchmark: false

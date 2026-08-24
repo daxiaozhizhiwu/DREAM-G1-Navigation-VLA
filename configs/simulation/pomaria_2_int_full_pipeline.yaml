@@ -1,0 +1,82 @@
+extends: unseen_household_generalization.yaml
+
+experiment:
+  name: pomaria_2_int_full_pipeline
+
+simulation:
+  scene: Pomaria_2_int
+  trav_map_with_objects: false
+  open_doors_on_start: true
+  seed: 7
+  num_frames: 600
+  explore_num_goals: 24
+  explore_goal_candidates: 64
+  explore_min_goal_distance_m: 1.45
+  initial_pose_policy: largest_component
+  initial_pose_min_clearance_m: 0.40
+
+exploration:
+  fixture_class_prompt_aliases: "floor=floor|wood floor|tile floor|ground;bed=bed|double bed|single bed;table=table|breakfast table|dining table;shelf=shelf|bookcase|bookshelf;television=television|standing TV|TV|flat screen;armchair=armchair|lounge chair"
+  fixture_class_min_similarity: bed=0.10,table=0.105,shelf=0.105,television=0.105,armchair=0.105
+  fixture_min_score_margin: 0.012
+  fixture_class_dbscan_eps_m: bed=0.36,table=0.32,shelf=0.32,television=0.28,armchair=0.32
+  fixture_class_min_cluster_points: bed=100,table=65,shelf=40,television=40,armchair=60
+  fixture_class_min_height_m: bed=0.55,table=0.35,shelf=0.50,television=0.30,armchair=0.45
+  fixture_class_min_horizontal_span_m: bed=0.60,table=0.40,shelf=0.45,television=0.30,armchair=0.40
+  fixture_class_min_horizontal_minor_span_m: bed=0.60,table=0.35,shelf=0.18,armchair=0.35
+  fixture_class_max_bbox_min_z_m: bed=0.55
+  fixture_horizontal_slab_classes: ""
+  fixture_revisit_merge_classes: ""
+  online_fixture_vlm_verify: true
+  auto_stop_min_frames: 200
+  stalled_navigation_stop_frames: 120
+  frontier_goal_min_hold_frames: 14
+
+taxonomy:
+  fixture_classes: [bed, table, shelf, television, armchair]
+  evaluated_classes: [bed, table, shelf, television, armchair]
+  class_aliases:
+    breakfast table: table
+    bookcase: shelf
+    standing tv: television
+  class_file: configs/scene_graph/pomaria_2_int_classes.txt
+
+mapping:
+  queries: floor,bed,table,shelf,television,armchair,wall,chair,cabinet,toilet,sink
+  class_prompt_aliases: "floor=floor|wood floor|tile floor|ground;bed=bed|double bed|single bed;table=table|breakfast table|dining table;shelf=shelf|bookcase|bookshelf;television=television|standing TV|TV|flat screen;armchair=armchair|lounge chair"
+  class_min_similarity: floor=0.08,bed=0.10,table=0.105,shelf=0.105,television=0.105,armchair=0.105
+  min_score_margin: 0.012
+  class_dbscan_eps: bed=0.36,table=0.32,shelf=0.32,television=0.28,armchair=0.32
+  class_dbscan_min_samples: bed=12,table=10,shelf=8,television=10,armchair=10
+  class_min_points_per_object: bed=100,table=65,shelf=40,television=40,armchair=60
+  class_min_height_m: bed=0.55,table=0.35,shelf=0.50,television=0.30,armchair=0.45
+  class_min_horizontal_span_m: bed=0.60,table=0.40,shelf=0.45,television=0.30,armchair=0.40
+  class_min_horizontal_minor_span_m: bed=0.60,table=0.35,shelf=0.18,armchair=0.35
+  class_max_bbox_min_z_m: bed=0.55
+  horizontal_slab_classes: ""
+  vertical_panel_classes: television
+  association_fragment_merge: false
+  association_fragment_classes: ""
+  mllm_include_classes: bed,table,shelf,television,armchair
+
+inspection:
+  target_fixture_classes: [bed, table]
+  support_focus_classes: [bed, table]
+  support_focus_height_offsets_m: {bed: 0.0, table: 0.0}
+  max_targets: 0
+  class_min_projected_support_area_ratio: ""
+  class_min_depth_consistent_surface_ratio: bed=0.20,table=0.08
+
+evaluation:
+  pose_seed: 7
+  ground_truth_aggregate_fixture_classes: [shelf]
+  ground_truth_fixture_assembly_xy_gap_m: 0.15
+  ground_truth_fixture_assembly_max_yaw_difference_deg: 20.0
+  ground_truth_max_fixture_horizontal_span_m: 3.5
+  observable_gt_depth_tolerance_m: 0.18
+  observable_gt_samples_per_axis: 4
+  observable_gt_min_visible_samples: 2
+  observable_gt_min_visible_ratio: 0.05
+  observable_gt_frame_stride: 2
+  observable_gt_prefix_frame_stride: 4
+  dynamic_object_schedule: configs/simulation/pomaria_2_int_fine_objects.json

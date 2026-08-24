@@ -1,0 +1,39 @@
+seeds: [7, 17, 27]
+
+scenes:
+  hotel_suite_large:
+    config: configs/simulation/hotel_suite_large_full_pipeline.yaml
+  house_single_floor:
+    config: configs/simulation/house_single_floor_full_pipeline.yaml
+  restaurant_brunch:
+    config: configs/simulation/restaurant_brunch_full_pipeline.yaml
+  grocery_store_cafe:
+    config: configs/simulation/grocery_store_cafe_full_pipeline.yaml
+
+variants:
+  ours:
+    run_fine_inspection: true
+    override:
+      exploration:
+        fixture_priority_enabled: true
+      evaluation:
+        pose_protocol: oracle
+
+  frontier_only:
+    run_fine_inspection: false
+    override:
+      exploration:
+        fixture_priority_enabled: false
+      evaluation:
+        pose_protocol: oracle
+
+  ours_noisy_odom:
+    run_fine_inspection: false
+    override:
+      exploration:
+        fixture_priority_enabled: true
+      evaluation:
+        pose_protocol: noisy_odom
+        translation_noise_std_m: 0.03
+        yaw_noise_std_deg: 1.5
+

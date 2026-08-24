@@ -1,0 +1,6 @@
+# Temporary supplementary-video taxonomy.  ``floor`` is the structural graph
+# root, not a fixture-inspection target.
+floor
+shelf
+fridge
+chair

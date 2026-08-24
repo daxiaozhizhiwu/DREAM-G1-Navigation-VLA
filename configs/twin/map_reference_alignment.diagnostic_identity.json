@@ -1,0 +1,17 @@
+{
+  "schema_version": "dream/map-reference-alignment/v1",
+  "alignment_id": "diagnostic_identity_map_T_odom",
+  "reference_frame_id": "odom",
+  "map_T_reference": [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0, 0.0],
+    [0.0, 0.0, 0.0, 1.0]
+  ],
+  "created_at_ns": 0,
+  "method": "identity_fixture_not_surveyed",
+  "source": "simulation_diagnostic_only",
+  "readiness": "diagnostic_fixture",
+  "scale": 1.0,
+  "units": "metres"
+}

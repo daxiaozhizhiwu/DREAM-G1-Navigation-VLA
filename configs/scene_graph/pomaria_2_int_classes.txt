@@ -1,0 +1,6 @@
+floor
+bed
+table
+shelf
+television
+armchair

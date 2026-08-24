@@ -1,0 +1,244 @@
+schema_version: g1_dream_sop_object_taxonomy/v1
+purpose: July tabletop-cleanup world-model detection vocabulary with brain-owned SOP examples
+
+design_rules:
+  primary_detection: Detect geometry-level classes first and deduplicate instances.
+  attribute_stage: Determine brand, fullness, power, and task role from each cropped instance.
+  brain_policy_stage: The embodied-brain group owns SOP roles, target counts, shortage rules, and task decisions.
+  unknown_policy: The world model reports unknown/uncertain; the embodied brain owns the safe-action policy.
+  policy_field_note: required_count, target_location, destination, and brain_policy_example are SOP examples, not world-model predictions.
+
+# Evaluation uses geometry-level categories. Material and task state remain
+# second-stage attributes, so an empty plastic drink bottle and a generic drink
+# bottle are not counted as different node classes.
+class_aliases:
+  plastic bottle: drink bottle
+
+scene_anchors:
+  - id: conference_table
+    detector_prompts: [table]
+    # OmniGibson's restaurant taxonomy names commercial preparation counters
+    # "commercial kitchen table".  Qwen commonly describes the same support
+    # surface as a countertop, so normalize that wording before enforcing the
+    # independent parent-fixture completion gate.
+    aliases: [conference table, round table, countertop, counter top]
+    aliases_zh: [会议桌, 桌子]
+  - id: service_counter
+    detector_prompts: [service counter]
+    # Functional names for the same counter-like parent category. Coarse and
+    # fine verification must share this normalization so a valid arrival is
+    # not rejected merely because the VLM chooses a more specific name.
+    aliases: [checkout counter, reception desk, display case]
+    aliases_zh: [服务台, 收银台, 接待台, 展示柜]
+  - id: refrigerator
+    detector_prompts: [refrigerator, fridge]
+    aliases_zh: [冰箱]
+  - id: pantry_storage
+    detector_prompts: [pantry shelf, storage shelf, cabinet]
+    aliases_zh: [茶水间货架, 储物柜]
+  - id: television
+    detector_prompts: [television]
+    aliases_zh: [电视]
+  - id: trash_bin
+    detector_prompts: [trash bin]
+    aliases_zh: [垃圾桶]
+  - id: recycling_bin
+    detector_prompts: [recycling bin]
+    aliases_zh: [回收桶, 回收区]
+
+fine_grained_objects:
+  - id: lamp
+    detector_prompts: [lamp, table lamp]
+    aliases: [bedside lamp, desk lamp]
+    aliases_zh: [台灯, 床头灯]
+    brain_policy_example: observe_only
+  - id: pen_holder
+    detector_prompts: [pen holder]
+    aliases: [pencil holder, pen cup]
+    aliases_zh: [笔筒]
+    brain_policy_example: arrange
+    required_count: 1
+    target_location: reference_image_region
+  - id: pen
+    detector_prompts: [pen]
+    aliases: [pencil, marker]
+    aliases_zh: [笔, 铅笔, 记号笔]
+    # The simulated pale pen is only about 14 px tall in a 1920x1080 active
+    # observation. A class-scoped threshold retains it without weakening the
+    # detector for bottles, cups, notebooks, or any other category.
+    grounding_threshold_override:
+      box_threshold: 0.08
+      text_threshold: 0.08
+    local_min_confidence_override: 0.08
+    # Thin, low-contrast pens are frequently omitted by whole-image inventory.
+    # Run only this fixed SOP class as a single-prompt fallback; candidates are
+    # still support-filtered and crop-VLM verified before entering the graph.
+    inventory_miss_fallback:
+      enabled: true
+      detector_prompts: [pen]
+      box_threshold: 0.08
+      text_threshold: 0.08
+    brain_policy_example: arrange_with_pen_holder
+  - id: tissue_box
+    detector_prompts: [tissue box]
+    aliases: [facial tissue box, box of tissues]
+    aliases_zh: [纸巾盒]
+    brain_policy_example: arrange
+    required_count: 1
+    target_location: reference_image_region
+  - id: bottled_water
+    detector_prompts: [bottled water]
+    aliases: [water bottle, bottle of water, plastic water bottle]
+    aliases_zh: [瓶装水, 百岁山]
+    brain_policy_example: count_and_restock
+    required_brand: baisuishan
+    required_count: 4
+    target_location: reference_image_region
+    second_stage_prompts:
+      brand: [baisuishan, ganten, other, unreadable]
+      fullness: [sealed_full, opened_full, half_full, empty, uncertain]
+  - id: coffee_cup
+    detector_prompts: [coffee cup]
+    # BEHAVIOR-1K uses soda_cup for an ordinary open drinking cup.  Keep the
+    # asset name in the ontology so a real native cup is not counted as a
+    # detector false positive merely because it was not injected by us.
+    aliases: [cup, mug, coffee mug, teacup, tea cup, soda cup]
+    aliases_zh: [咖啡杯, 杯子, 马克杯]
+    brain_policy_example: inventory
+  - id: cola_drink
+    detector_prompts: [cola bottle, cola can]
+    aliases: [coke bottle, coca cola bottle, coke can, coca cola can]
+    aliases_zh: [可乐, 可口可乐]
+    brain_policy_example: count_and_restock
+    required_brand: coca_cola
+    required_count: 4
+    target_location: reference_image_region
+    # Whole-image VLMs often describe a small red can only as "red object".
+    # Always localize the SOP can vocabulary as a fallback, then require the
+    # independent crop VLM before the proposal may enter the fine graph.
+    inventory_miss_fallback:
+      enabled: true
+      detector_prompts: [cola can, coke can, coca cola can]
+      expected_count: 2
+      box_threshold: 0.08
+      text_threshold: 0.08
+    second_stage_prompts:
+      package: [bottle, can, uncertain]
+      brand: [coca_cola, pepsi, other, unreadable]
+      fullness: [sealed_full, opened_full, half_full, empty, uncertain]
+  - id: potted_plant
+    detector_prompts: [potted plant]
+    aliases: [plant pot, flower pot]
+    aliases_zh: [盆栽]
+    brain_policy_example: arrange
+    required_count: 1
+    target_location: reference_image_region
+  - id: used_tissue
+    detector_prompts: [used tissue, crumpled tissue]
+    aliases: [tissue paper, crumpled paper]
+    aliases_zh: [垃圾纸巾, 用过的纸巾]
+    brain_policy_example: discard
+    destination: trash_bin
+  - id: snack_wrapper
+    detector_prompts: [snack wrapper, empty snack bag]
+    aliases: [food wrapper, candy wrapper, snack package]
+    aliases_zh: [零食垃圾, 零食包装袋]
+    brain_policy_example: discard
+    destination: trash_bin
+  - id: disposable_drink_bottle
+    detector_prompts: [plastic bottle]
+    aliases: [empty beverage bottle, used drink bottle]
+    aliases_zh: [多余饮料瓶, 废弃饮料瓶]
+    brain_policy_example: conditional_discard
+    destination: recycling_bin
+    second_stage_prompts:
+      fullness: [sealed_full, opened_full, half_full, empty, uncertain]
+      instruction: Do not discard a half-full or uncertain bottle without confirmation.
+  - id: milk_carton
+    detector_prompts: [milk carton]
+    aliases: [milk box, beverage carton]
+    aliases_zh: [牛奶盒]
+    brain_policy_example: conditional_discard
+    destination: recycling_bin
+    second_stage_prompts:
+      state: [unopened, opened_nonempty, empty, uncertain]
+  - id: laptop
+    detector_prompts: [laptop]
+    aliases: [laptop computer, notebook computer]
+    aliases_zh: [笔记本电脑, 会议笔记本电脑]
+    brain_policy_example: protect_in_place
+  - id: notebook
+    detector_prompts: [notebook]
+    aliases: [paper notebook, meeting notebook]
+    aliases_zh: [纸质笔记本, 会议笔记本]
+    brain_policy_example: protect_in_place
+  - id: mobile_phone
+    detector_prompts: [mobile phone]
+    aliases: [cell phone, smartphone]
+    aliases_zh: [手机]
+    brain_policy_example: protect_in_place
+  - id: eyeglasses
+    detector_prompts: [eyeglasses]
+    aliases: [glasses, spectacles]
+    aliases_zh: [眼镜]
+    brain_policy_example: protect_in_place
+  - id: personal_belonging
+    detector_prompts: [keys, wallet, earphones]
+    aliases: [key, purse, earbuds, headphones, badge, watch]
+    aliases_zh: [钥匙, 钱包, 耳机, 工牌, 手表]
+    brain_policy_example: protect_in_place
+  - id: remote_control
+    detector_prompts: [remote control]
+    aliases: [TV remote]
+    aliases_zh: [电视遥控器]
+    brain_policy_example: operation_tool
+    operation: turn_off_television
+  - id: drink_container
+    detector_prompts: [drink bottle, drink can]
+    # Native household scenes contain bottle_of_tea assets.  They are generic
+    # drink containers for evaluation; no scene- or instance-specific answer
+    # is exposed to the recognizer.
+    aliases: [bottle, can, beverage bottle, beverage can, beer bottle, beer can, soda can, bottle of tea, tea bottle]
+    aliases_zh: [饮料瓶, 饮料罐, 易拉罐]
+    brain_policy_example: observe_only
+    inventory_miss_fallback:
+      enabled: true
+      detector_prompts: [drink can, beverage can, soda can, can]
+      expected_count: 2
+      box_threshold: 0.08
+      text_threshold: 0.08
+    second_stage_prompts:
+      package: [bottle, can, uncertain]
+      brand: [coca_cola, pepsi, heineken, other, unreadable]
+      drink_type: [water, cola, beer, other, uncertain]
+      fullness: [sealed_full, opened_nonempty, half_full, empty, uncertain]
+  - id: thermos
+    detector_prompts: [thermos]
+    aliases: [vacuum flask, insulated bottle, thermal bottle]
+    aliases_zh: [保温杯, 保温壶]
+    brain_policy_example: observe_only
+  - id: tabletop_container
+    detector_prompts: [tray, basket]
+    aliases: [plastic tray, plastic basket, storage basket, container]
+    aliases_zh: [托盘, 篮子, 收纳篮]
+    brain_policy_example: observe_only
+
+required_attributes:
+  identity: [canonical_class, aliases, brand]
+  geometry: [bbox_2d, mask, center_3d, bbox_3d, support_parent]
+  state: [fullness, opened, drink_type, power_state, occluded]
+  lifecycle: [instance_id, confidence, last_seen_at, observation_count, verification_state]
+
+brain_owned_policy_fields:
+  - desired_state_from_sop
+  - target_count
+  - shortage_count
+  - discard_or_protect_role
+  - target_region
+  - action_sequence
+  - task_success
+
+television_state:
+  target_state: off
+  observations: [screen_on, screen_off, standby, uncertain]
+  verification: Compare screen crop before and after the close action; use device feedback when available.

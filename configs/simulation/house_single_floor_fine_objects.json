@@ -1,0 +1,43 @@
+{
+  "schema_version": "pbd-ag/dynamic-object-schedule/v2",
+  "description": "Fine objects placed relative to the unique breakfast table support surface.",
+  "objects": {
+    "house_water_bottle_gt": {
+      "name": "inspection_water_bottle_house",
+      "category": "water_bottle",
+      "model": "ackxiy",
+      "initial": {
+        "present": true,
+        "parent_id": "breakfast_table_rhjoby_0",
+        "parent_class_name": "breakfast table",
+        "parent_relation": "on",
+        "surface_placement": {"parent_id": "breakfast_table_rhjoby_0", "surface_uv": [0.25, 0.30]}
+      }
+    },
+    "house_notebook_gt": {
+      "name": "inspection_notebook_house",
+      "category": "notebook",
+      "model": "aanuhi",
+      "initial": {
+        "present": true,
+        "parent_id": "breakfast_table_rhjoby_0",
+        "parent_class_name": "breakfast table",
+        "parent_relation": "on",
+        "surface_placement": {"parent_id": "breakfast_table_rhjoby_0", "surface_uv": [0.70, 0.30]}
+      }
+    },
+    "house_coffee_cup_gt": {
+      "name": "inspection_coffee_cup_house",
+      "category": "coffee_cup",
+      "model": "ckkwmj",
+      "initial": {
+        "present": true,
+        "parent_id": "breakfast_table_rhjoby_0",
+        "parent_class_name": "breakfast table",
+        "parent_relation": "on",
+        "surface_placement": {"parent_id": "breakfast_table_rhjoby_0", "surface_uv": [0.50, 0.72]}
+      }
+    }
+  },
+  "events": []
+}

@@ -1,0 +1,43 @@
+extends: hotel_suite_large_full_pipeline.yaml
+
+# Shared, scene-independent profile for held-out household environments.
+# Target-scene GT, object names, coordinates, and instance counts are never
+# exposed to the algorithm. These bounds encode only broad physical fixture
+# scale and are identical for Pomaria and Benevolence.
+exploration:
+  # Use rolling local frontiers in held-out layouts. Long-range open LiDAR
+  # corridors can point through windows / exterior voids before RGB-D semantic
+  # evidence exists there.
+  frontier_max_distance_m: 5.0
+  # Ordinary frontiers must agree with executable floor at the terminal pose.
+  # Inspection goals remain able to exceed this only through their stricter
+  # image-margin, line-of-sight, standoff, and surface-coverage contract.
+  navigation_max_deferred_final_snap_m: 0.45
+
+  # Stable high-confidence, well-separated tracks are promoted from repeated
+  # sensor evidence.  The VLM is reserved for genuinely ambiguous / conflicting
+  # candidates so that a poorly framed crop cannot overwrite a consistent
+  # multi-frame label.  Every VLM result remains cached and bounded below.
+  online_fixture_vlm_selective: true
+  online_fixture_vlm_min_positive_views: 1
+  online_fixture_vlm_max_negative_views: 2
+  online_fixture_vlm_max_total_attempts: 2
+  online_fixture_vlm_max_calls_per_check: 1
+  online_fixture_vlm_max_inflight_calls: 1
+  online_fixture_vlm_direct_min_confirmations: 3
+  # Preserve enough surrounding geometry for ambiguous wall-attached and
+  # support fixtures; the independent verifier still sees the exact red ROI.
+  online_fixture_vlm_crop_padding_px: 96
+
+  # Split semantic bridges before temporal association. An oversized cluster
+  # that cannot be separated by a physical gap or support-surface components
+  # is rejected by the matching max-span bound instead of becoming one giant
+  # high-confidence fixture.
+  fixture_class_split_max_horizontal_span_m: "bed=2.8,table=3.0,shelf=3.5,cabinet=3.5,fridge=2.0,sofa=3.0,armchair=1.8,television=2.5"
+  fixture_class_split_min_gap_m: "bed=0.25,table=0.25,shelf=0.25,cabinet=0.25,fridge=0.25,sofa=0.25,armchair=0.25,television=0.25"
+  fixture_class_max_horizontal_span_m: "bed=2.8,table=3.0,shelf=3.5,cabinet=3.5,fridge=2.0,sofa=3.0,armchair=1.8,television=2.5"
+
+mapping:
+  class_split_max_horizontal_span_m: "bed=2.8,table=3.0,shelf=3.5,cabinet=3.5,fridge=2.0,sofa=3.0,armchair=1.8,television=2.5"
+  class_split_min_gap_m: "bed=0.25,table=0.25,shelf=0.25,cabinet=0.25,fridge=0.25,sofa=0.25,armchair=0.25,television=0.25"
+  class_max_horizontal_span_m: "bed=2.8,table=3.0,shelf=3.5,cabinet=3.5,fridge=2.0,sofa=3.0,armchair=1.8,television=2.5"

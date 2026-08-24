@@ -1,0 +1,7 @@
+floor
+bed
+table
+laundry appliance
+shower stall
+sofa
+toilet

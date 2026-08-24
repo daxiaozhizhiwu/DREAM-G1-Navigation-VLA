@@ -1,0 +1,21 @@
+extends: hotel_suite_large_full_pipeline.yaml
+
+experiment:
+  name: hotel_suite_large_memory_vlm_smoke
+  output_root: /opt/DREAM/debug/simulated_experiment_smoke
+
+simulation:
+  # This bounded run validates the exact full-pipeline sensor, memory, VLM,
+  # navigation and fine-inspection wiring before the formal episode.
+  num_frames: 180
+  explore_num_goals: 12
+
+exploration:
+  auto_stop: false
+  stalled_navigation_stop_frames: 100
+
+inspection:
+  max_targets: 1
+
+evaluation:
+  prefix_benchmark: false

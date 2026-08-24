@@ -1,0 +1,90 @@
+extends: unseen_household_generalization.yaml
+
+experiment:
+  name: benevolence_1_int_full_pipeline
+
+simulation:
+  scene: Benevolence_1_int
+  trav_map_with_objects: false
+  open_doors_on_start: true
+  seed: 7
+  # Benevolence is slightly smaller than the hotel scene. Auto-stop may end
+  # the run early; 650 frames is a conservative watchdog ceiling.
+  # Formal protocol: stop coarse exploration / new fixture candidates at 600,
+  # then drain already-submitted fine inspection work before finalization.
+  num_frames: 600
+  explore_num_goals: 24
+  explore_goal_candidates: 64
+  explore_min_goal_distance_m: 1.5
+  initial_pose_policy: largest_component
+  initial_pose_min_clearance_m: 0.40
+
+exploration:
+  fixture_class_prompt_aliases: "floor=floor|wood floor|tile floor|ground;table=table|dining table|breakfast table|console table;shelf=shelf|bookcase|bookshelf;cabinet=cabinet|kitchen cabinet|base cabinet|countertop|kitchen counter;fridge=fridge|refrigerator"
+  fixture_class_min_similarity: table=0.105,shelf=0.105,cabinet=0.105,fridge=0.115
+  fixture_min_score_margin: 0.012
+  fixture_class_dbscan_eps_m: table=0.32,shelf=0.32,cabinet=0.36,fridge=0.40
+  fixture_class_min_cluster_points: table=65,shelf=40,cabinet=55,fridge=70
+  fixture_class_min_height_m: table=0.35,shelf=0.50,cabinet=0.50,fridge=0.80
+  fixture_class_min_horizontal_span_m: table=0.45,shelf=0.45,cabinet=0.45,fridge=0.45
+  fixture_class_min_horizontal_minor_span_m: table=0.35,shelf=0.18,cabinet=0.25
+  fixture_class_max_bbox_min_z_m: ""
+  fixture_horizontal_slab_classes: ""
+  fixture_revisit_merge_classes: ""
+  online_fixture_vlm_verify: true
+  auto_stop_min_frames: 200
+  stalled_navigation_stop_frames: 120
+  frontier_goal_min_hold_frames: 14
+
+taxonomy:
+  fixture_classes: [table, shelf, cabinet, fridge]
+  evaluated_classes: [table, shelf, cabinet, fridge, sofa, television]
+  class_aliases:
+    breakfast table: table
+    console table: table
+    bookcase: shelf
+    bottom cabinet no top: cabinet
+    top cabinet: cabinet
+    countertop: cabinet
+    wall mounted tv: television
+  class_file: configs/scene_graph/benevolence_1_int_classes.txt
+
+mapping:
+  queries: floor,table,shelf,cabinet,fridge,sofa,television,wall,chair,ottoman,oven,microwave
+  class_prompt_aliases: "floor=floor|wood floor|tile floor|ground;table=table|dining table|breakfast table|console table;shelf=shelf|bookcase|bookshelf;cabinet=cabinet|kitchen cabinet|base cabinet|wall cabinet|countertop|kitchen counter;fridge=fridge|refrigerator;sofa=sofa|couch;television=television|TV|flat screen"
+  class_min_similarity: floor=0.08,table=0.105,shelf=0.105,cabinet=0.105,fridge=0.115,sofa=0.105,television=0.105
+  min_score_margin: 0.012
+  class_dbscan_eps: table=0.32,shelf=0.32,cabinet=0.36,fridge=0.40,sofa=0.40,television=0.28
+  class_dbscan_min_samples: table=10,shelf=8,cabinet=10,fridge=10,sofa=12,television=10
+  class_min_points_per_object: table=65,shelf=40,cabinet=55,fridge=70,sofa=80,television=40
+  class_min_height_m: table=0.35,shelf=0.50,cabinet=0.50,fridge=0.80,sofa=0.45,television=0.35
+  class_min_horizontal_span_m: table=0.45,shelf=0.45,cabinet=0.45,fridge=0.45,sofa=0.70,television=0.35
+  class_min_horizontal_minor_span_m: table=0.35,shelf=0.18,cabinet=0.25,sofa=0.50
+  class_max_bbox_min_z_m: ""
+  horizontal_slab_classes: ""
+  vertical_panel_classes: television
+  association_fragment_merge: false
+  association_fragment_classes: ""
+  mllm_include_classes: table,shelf,cabinet,fridge
+
+inspection:
+  target_fixture_classes: [table, cabinet]
+  support_focus_classes: [table, cabinet]
+  support_focus_height_offsets_m: {table: 0.0, cabinet: 0.0}
+  max_targets: 0
+  class_min_projected_support_area_ratio: ""
+  class_min_depth_consistent_surface_ratio: table=0.05,cabinet=0.05
+
+evaluation:
+  pose_seed: 7
+  ground_truth_aggregate_fixture_classes: [shelf, cabinet]
+  ground_truth_fixture_assembly_xy_gap_m: 0.15
+  ground_truth_fixture_assembly_max_yaw_difference_deg: 20.0
+  ground_truth_max_fixture_horizontal_span_m: 3.5
+  observable_gt_depth_tolerance_m: 0.18
+  observable_gt_samples_per_axis: 4
+  observable_gt_min_visible_samples: 2
+  observable_gt_min_visible_ratio: 0.05
+  observable_gt_frame_stride: 2
+  observable_gt_prefix_frame_stride: 4
+  dynamic_object_schedule: configs/simulation/benevolence_1_int_fine_objects.json

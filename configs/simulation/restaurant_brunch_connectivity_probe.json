@@ -1,0 +1,14 @@
+{
+  "schema_version": "pbd-ag/controlled-navigation/v1",
+  "ground_truth_used": false,
+  "initialize_at_first_goal": false,
+  "goals": [
+    {
+      "start_frame": 1,
+      "end_frame": 69,
+      "goal_xyt": [0.0, -12.0, -1.5707963267948966],
+      "goal_id": "restaurant_dining_to_kitchen_probe",
+      "label": "executor connectivity probe without semantic input"
+    }
+  ]
+}

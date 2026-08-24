@@ -1,0 +1,88 @@
+# S2 low-mounted RGB-D camera discovery/calibration template.
+#
+# This file is intentionally NOT runnable.  Keep calibrated=false until every
+# REPLACE_* field has been measured from the physical S2 installation and the
+# RGB/depth alignment checks in docs/S2_DREAM实机接入第一阶段_20260730.md pass.
+# DREAM's viewpoint loader rejects this file while calibrated=false.
+
+schema_version: dream_camera_mount/v1
+calibrated: false
+
+device:
+  manufacturer: REPLACE_AFTER_LSUSB
+  model: REPLACE_AFTER_DRIVER_QUERY
+  serial: REPLACE_IF_AVAILABLE
+  driver_package: REPLACE_AFTER_ROS_NODE_QUERY
+  usb_bus: REPLACE_AFTER_LSUSB_TREE
+
+topics:
+  # The depth image must be registered/aligned to the RGB image used below.
+  rgb: REPLACE_WITH_RGB_IMAGE_TOPIC
+  depth_aligned_to_rgb: REPLACE_WITH_ALIGNED_DEPTH_TOPIC
+  camera_info: REPLACE_WITH_RGB_CAMERA_INFO_TOPIC
+  odom: REPLACE_WITH_NAVIGATION_ODOMETRY_TOPIC
+
+qos:
+  # Replace from `ros2 topic info -v <topic>`.
+  rgb_reliability: REPLACE_WITH_BEST_EFFORT_OR_RELIABLE
+  depth_reliability: REPLACE_WITH_BEST_EFFORT_OR_RELIABLE
+  camera_info_reliability: REPLACE_WITH_BEST_EFFORT_OR_RELIABLE
+
+frame_id: REPLACE_WITH_RGB_OPTICAL_FRAME
+base_frame: base_link
+global_frame: REPLACE_WITH_NAVIGATION_GLOBAL_FRAME
+
+# Fill these values from the RGB CameraInfo message without guessing.
+image_width: null
+image_height: null
+K: null
+
+# Rigid transform from base_frame to frame_id, measured on the mounted robot.
+# Do not copy the old D435i example: the current camera model and mounting
+# height/pitch are unknown.  The matrix is deliberately null so that changing
+# calibrated=true alone cannot silently enable unsafe viewpoint planning.
+T_base_camera: null
+
+depth:
+  encoding: REPLACE_WITH_16UC1_OR_32FC1
+  # Metres per raw depth unit.  Verify from the driver documentation and a
+  # measured target; common values are 0.001 for millimetre uint16 depth and
+  # 1.0 for float depth in metres, but these are not universal guarantees.
+  unit_m: null
+  registered_to_rgb: false
+
+min_depth_m: null
+max_depth_m: null
+image_margin_ratio: 0.10
+
+mount:
+  measured_height_m: null
+  measured_forward_offset_m: null
+  measured_lateral_offset_m: null
+  measured_roll_deg: null
+  measured_pitch_deg: null
+  measured_yaw_deg: null
+
+capabilities:
+  # Safe first-stage policy for the currently reported low camera viewpoint.
+  coarse_rgbd_mapping: true
+  coarse_fixture_confirmation: true
+  fine_grained_inspection: false
+  autonomous_fixture_centered_viewpoint: false
+  reason: >-
+    The camera model, intrinsics, depth scale, base-to-camera transform, and
+    fine-object coverage have not yet been verified on the physical S2.
+
+transport:
+  # Reference contract only; existing G1-named relay tools must be parameterized
+  # with the actual S2 topics before use.
+  mode: application_level_compressed_rgbd
+  receiver_publish_prefix: /s2_relay
+  regular_target_width: 640
+  regular_target_height: 360
+  regular_target_fps: 2.0
+  preserve_camera_info_after_resize: true
+
+note: >-
+  Discovery-only template.  It documents the information needed for S2
+  integration but is not consumed by any current S2 launch entry.

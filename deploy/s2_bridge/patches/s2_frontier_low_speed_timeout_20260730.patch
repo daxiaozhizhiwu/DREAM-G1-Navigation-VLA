@@ -1,0 +1,12 @@
+diff --git a/bin/s2_autonomous_mapping b/bin/s2_autonomous_mapping
+--- a/bin/s2_autonomous_mapping
++++ b/bin/s2_autonomous_mapping
+@@ -151,7 +151,7 @@ timeout --foreground --signal=INT --kill-after=5s "${MAX_RUNTIME}" \
+   --min-goal-distance-m 0.60 \
+   --max-goal-distance-m 1.50 \
+   --goal-clearance-m 0.30 \
+-  --goal-timeout-sec 30 \
++  --goal-timeout-sec 75 \
+   --startup-delay-sec 20 \
+   --inspection-pause-sec 3 \
+   --frontier-standoff-m 0.60

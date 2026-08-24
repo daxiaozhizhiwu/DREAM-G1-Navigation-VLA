@@ -1,0 +1,8 @@
+floor
+table
+clothes dryer
+washing machine
+toilet
+shower stall
+mirror
+sink

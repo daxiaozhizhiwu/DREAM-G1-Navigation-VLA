@@ -1,0 +1,119 @@
+{
+  "schema_version": "dream/omnigibson-dataset-assets/v1",
+  "scene_model": "gates_bedroom",
+  "description": "Exact B1K DatasetObject bindings for the frozen Gates seed007 PBD scene graph. object_T_asset maps the perceived OBB frame to the original DatasetObject root. These are simulator visualization bindings, not FoundationPose registration assets.",
+  "bindings": [
+    {
+      "binding_id": "gates_bed_1_jpuihb",
+      "match": {"object_ids": ["bed_1"]},
+      "category": "bed",
+      "model": "jpuihb",
+      "scale": [1.0000001192092896, 1.000043511390686, 1.0],
+      "object_T_asset": [
+        [0.999278531, 0.037979161, 0.0, -0.066712387],
+        [-0.037979161, 0.999278531, 0.0, -0.052941329],
+        [0.0, 0.0, 1.0, -0.043950499],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "provenance": {"source_episode": "gates_bedroom_ours_seed007_aaai27_frozen_v11_600cap_full_vlm", "source_object": "bed_jpuihb_0", "measurement_kind": "simulator_ground_truth_asset_binding"}
+    },
+    {
+      "binding_id": "gates_desk_1_zlyqcq",
+      "match": {"object_ids": ["desk_1"]},
+      "category": "desk",
+      "model": "zlyqcq",
+      "scale": [0.9999995231628418, 0.9999997615814209, 0.9999396204948425],
+      "object_T_asset": [
+        [-0.25866602, 0.965962247, -0.00297106, -0.189780235],
+        [-0.965130944, -0.258313042, 0.042386709, 0.011003437],
+        [0.040176497, 0.013831463, 0.999096862, 0.033062542],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "provenance": {"source_episode": "gates_bedroom_ours_seed007_aaai27_frozen_v11_600cap_full_vlm", "source_object": "desk_zlyqcq_0", "measurement_kind": "simulator_ground_truth_asset_binding"}
+    },
+    {
+      "binding_id": "gates_nightstand_1_uudzva",
+      "match": {"object_ids": ["nightstand_1"]},
+      "category": "nightstand",
+      "model": "uudzva",
+      "scale": [1.0, 1.0, 1.0],
+      "object_T_asset": [
+        [-0.586862329, 0.809139201, -0.029771791, -0.035412166],
+        [-0.808393471, -0.587606124, -0.034914739, -0.113183472],
+        [-0.045744971, 0.003577177, 0.998946746, 0.232245198],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "provenance": {"source_episode": "gates_bedroom_ours_seed007_aaai27_frozen_v11_600cap_full_vlm", "source_object": "nightstand_uudzva_0", "measurement_kind": "simulator_ground_truth_asset_binding"}
+    },
+    {
+      "binding_id": "gates_shelf_1_qpylqf",
+      "match": {"object_ids": ["shelf_1"]},
+      "category": "bookcase",
+      "model": "qpylqf",
+      "scale": [1.0, 1.0, 1.0],
+      "object_T_asset": [
+        [0.059401338, 0.998234181, 0.0, 0.184372172],
+        [-0.998234181, 0.059401338, 0.0, 0.025340756],
+        [0.0, 0.0, 1.0, -0.000807614],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "provenance": {"source_episode": "gates_bedroom_ours_seed007_aaai27_frozen_v11_600cap_full_vlm", "source_object": "bookcase_qpylqf_0", "measurement_kind": "simulator_ground_truth_asset_binding"}
+    },
+    {
+      "binding_id": "gates_shelf_2_qpylqf",
+      "match": {"object_ids": ["shelf_2"]},
+      "category": "bookcase",
+      "model": "qpylqf",
+      "scale": [1.0, 1.0, 1.0],
+      "object_T_asset": [
+        [-0.441913326, 0.897057753, 0.0, -0.141661213],
+        [-0.897057753, -0.441913326, 0.0, 0.011370989],
+        [0.0, 0.0, 1.0, 0.012727886],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "provenance": {"source_episode": "gates_bedroom_ours_seed007_aaai27_frozen_v11_600cap_full_vlm", "source_object": "bookcase_qpylqf_2", "measurement_kind": "simulator_ground_truth_asset_binding"}
+    },
+    {
+      "binding_id": "gates_sofa_1_rdmsoc",
+      "match": {"object_ids": ["sofa_1"]},
+      "category": "sofa",
+      "model": "rdmsoc",
+      "scale": [1.0000096559524536, 0.9999868273735046, 0.9999603033065796],
+      "object_T_asset": [
+        [-0.035166435, -0.999381469, 0.000030617, 0.103114224],
+        [0.999381243, -0.035166447, -0.000671679, -0.040859078],
+        [0.00067234, 0.000006978, 0.999999774, 0.000059886],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "provenance": {"source_episode": "gates_bedroom_ours_seed007_aaai27_frozen_v11_600cap_full_vlm", "source_object": "sofa_rdmsoc_0", "measurement_kind": "simulator_ground_truth_asset_binding"}
+    },
+    {
+      "binding_id": "gates_table_1_fhqimf",
+      "match": {"object_ids": ["table_1"]},
+      "category": "coffee_table",
+      "model": "fhqimf",
+      "scale": [1.0000200271606445, 0.9999722242355347, 1.0],
+      "object_T_asset": [
+        [0.23345164, -0.972191809, 0.018531549, 0.268502748],
+        [0.971562972, 0.233991446, 0.036240795, 0.138717172],
+        [-0.039569228, 0.009544094, 0.99917125, 0.073670572],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "provenance": {"source_episode": "gates_bedroom_ours_seed007_aaai27_frozen_v11_600cap_full_vlm", "source_object": "coffee_table_fhqimf_0", "measurement_kind": "simulator_ground_truth_asset_binding"}
+    },
+    {
+      "binding_id": "gates_table_2_nvoqyl",
+      "match": {"object_ids": ["table_2"]},
+      "category": "breakfast_table",
+      "model": "nvoqyl",
+      "scale": [0.9999999403953552, 0.9999998807907104, 0.9999656677246094],
+      "object_T_asset": [
+        [0.039072756, 0.999236367, -0.000056977, -0.495728444],
+        [-0.999236368, 0.039072756, -0.000002231, -0.067033043],
+        [-0.000000003, 0.00005702, 0.999999998, 0.284541618],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "provenance": {"source_episode": "gates_bedroom_ours_seed007_aaai27_frozen_v11_600cap_full_vlm", "source_object": "breakfast_table_nvoqyl_0", "measurement_kind": "simulator_ground_truth_asset_binding"}
+    }
+  ]
+}

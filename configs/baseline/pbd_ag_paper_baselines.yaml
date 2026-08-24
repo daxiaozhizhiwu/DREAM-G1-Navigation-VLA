@@ -1,0 +1,31 @@
+schema_version: pbd-ag/paper-baselines/v1
+
+protocol:
+  posed_rgbd_shared: true
+  ground_truth_visible_to_algorithms: false
+  association_distance_m: 0.80
+  evaluation_max_center_distance_m: 1.00
+
+memory_methods:
+  - dynamem
+  - conceptgraphs
+  - static_only
+  - online_remap
+  - append_only
+  - last_observation
+  - no_calibration
+  - no_persistent_id
+  - pbd_ag
+
+active_methods:
+  - nearest
+  - random
+  - frontier
+  - geometry_only
+  - vlfm
+  - pbd_ag
+
+reporting:
+  reject_proxy_from_paper_tables: true
+  require_fresh_rollout_for_active_methods: true
+  seeds: [0, 1, 2, 3, 4]
