@@ -66,12 +66,14 @@ flowchart LR
 
 ### 演示视频
 
-点击封面播放仓库内MP4视频：
+GitHub仓库文件页无法稳定内嵌播放普通Git中的MP4。点击封面将打开项目网站提供的`video/mp4`播放器：
 
 | 仿真演示 | G1实机演示 |
 |---|---|
-| [![播放仿真演示](docs/media/overview-horizontal.png)](docs/media/simulation-demo.mp4) | [![播放G1实机演示](docs/media/physical-deployment-transparent.png)](docs/media/real-robot-demo.mp4) |
-| [打开仿真视频](docs/media/simulation-demo.mp4) | [打开实机视频](docs/media/real-robot-demo.mp4) |
+| [![播放仿真演示](docs/media/overview-horizontal.png)](https://shuobao214.github.io/PBD-AG/static/videos/simulation-demo.mp4) | [![播放G1实机演示](docs/media/physical-deployment-transparent.png)](https://shuobao214.github.io/PBD-AG/static/videos/real-robot-demo.mp4) |
+| [▶ 在项目网站播放仿真视频](https://shuobao214.github.io/PBD-AG/static/videos/simulation-demo.mp4) | [▶ 在项目网站播放实机视频](https://shuobao214.github.io/PBD-AG/static/videos/real-robot-demo.mp4) |
+
+仓库内仍保留最终MP4文件，供克隆或下载后本地播放：[仿真视频](docs/media/simulation-demo.mp4) · [实机视频](docs/media/real-robot-demo.mp4)。
 
 更多说明与交互展示见[项目网站](https://shuobao214.github.io/PBD-AG/)。
 
