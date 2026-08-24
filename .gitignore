@@ -73,6 +73,7 @@ memory/
 !docs/**/*.jpg
 !docs/**/*.jpeg
 !docs/**/*.zip
+!docs/media/*.mp4
 !*.pdf
 !assets/twin/coke_can_v1/visual/textures/*.png
 !src/anygrasp_manipulation/example_data/*.png

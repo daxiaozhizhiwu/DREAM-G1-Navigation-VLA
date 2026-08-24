@@ -42,6 +42,39 @@ flowchart LR
     API --> F
 ```
 
+## 可视化概览
+
+[![PBD-AG系统概览](docs/media/overview-horizontal.png)](https://shuobao214.github.io/PBD-AG/)
+
+### 方法架构
+
+![PBD-AG方法架构](docs/media/architecture-white.png)
+
+### 可见性门控与主动检查
+
+![几何可见性门控和可达主动视点选择](docs/media/visibility-inspection-white.png)
+
+### 实验结果
+
+| 粗粒度结构重建 | 动态身份与事件召回 |
+|---|---|
+| ![三种环境下的粗粒度设施F1](docs/media/coarse-results-white.png) | ![动态身份连续性和事件召回](docs/media/dynamic-results-white.png) |
+
+### 实机部署
+
+![G1实机探索、检查、建图与层级关系图](docs/media/physical-deployment-transparent.png)
+
+### 演示视频
+
+点击封面播放仓库内MP4视频：
+
+| 仿真演示 | G1实机演示 |
+|---|---|
+| [![播放仿真演示](docs/media/overview-horizontal.png)](docs/media/simulation-demo.mp4) | [![播放G1实机演示](docs/media/physical-deployment-transparent.png)](docs/media/real-robot-demo.mp4) |
+| [打开仿真视频](docs/media/simulation-demo.mp4) | [打开实机视频](docs/media/real-robot-demo.mp4) |
+
+更多说明与交互展示见[项目网站](https://shuobao214.github.io/PBD-AG/)。
+
 详细说明见：
 
 - [功能说明](docs/FEATURES.md)
