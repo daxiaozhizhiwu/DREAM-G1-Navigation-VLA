@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DREAM_ROOT="${DREAM_ROOT:-/opt/DREAM}"
+DREAM_ROOT="${DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
 SIM_ROOT="${SIM_ROOT:-$DREAM_ROOT/simulated data}"
 
 TEST_ID=""

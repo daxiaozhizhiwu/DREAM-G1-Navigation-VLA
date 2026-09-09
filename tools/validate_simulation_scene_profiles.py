@@ -240,7 +240,7 @@ def main() -> None:
     parser.add_argument("profiles", nargs="*", default=[str(path) for path in DEFAULT_PROFILES])
     parser.add_argument(
         "--scene-root",
-        default="/home/dream/omnigibson_data/behavior-1k-assets/scenes",
+        default="/home/fq/omnigibson_data/behavior-1k-assets/scenes",
     )
     parser.add_argument("--output")
     args = parser.parse_args()

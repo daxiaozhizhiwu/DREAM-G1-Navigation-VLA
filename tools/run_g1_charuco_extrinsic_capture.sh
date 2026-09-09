@@ -7,8 +7,8 @@ set -eo pipefail
 source /opt/ros/humble/setup.bash
 set -u
 
-ROOT="${DREAM_ROOT:-/opt/DREAM}"
-DREAM_PYTHON="${DREAM_PYTHON:-/home/dream/miniforge3/envs/dream/bin/python}"
+ROOT="${DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
+DREAM_PYTHON="${DREAM_PYTHON:-/home/fq/miniforge3/envs/dream/bin/python}"
 G1_SSH="${G1_SSH:-g1-dream}"
 G1_IP="${G1_IP:-192.168.0.240}"
 : "${DREAM_HOST_IP:?Set DREAM_HOST_IP to the address reachable from G1}"

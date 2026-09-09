@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DREAM_ROOT="${DREAM_ROOT:-/opt/DREAM}"
+DREAM_ROOT="${DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
 CONFIG="$DREAM_ROOT/configs/simulation/hotel_suite_large_world_model.yaml"
 EPISODE_ID=""
 SHOW_SIM=0

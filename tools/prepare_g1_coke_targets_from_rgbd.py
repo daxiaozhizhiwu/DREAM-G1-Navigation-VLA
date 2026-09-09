@@ -55,12 +55,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--detector-python",
         type=Path,
-        default=Path("/home/dream/miniforge3/envs/dream_det/bin/python"),
+        default=Path("/home/fq/miniforge3/envs/dream_det/bin/python"),
     )
     parser.add_argument(
         "--dovsg-root",
         type=Path,
-        default=Path("/opt/dream-workspace/dovsg/DovSG"),
+        default=Path("/home/fq/BJHYZJ_FQ/dovsg/DovSG"),
     )
     parser.add_argument(
         "--local-scene-graph",

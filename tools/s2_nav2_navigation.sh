@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="${S2_DREAM_ROOT:-/opt/DREAM}"
+ROOT="${S2_DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
 MOTION="${S2_NAV2_ENABLE_MOTION:-true}"
 SHARED="${S2_NAV2_ALLOW_SHARED_OUTPUT:-false}"
-WS="${S2_NAV2_WS:-/opt/dream-workspace/nav2_ws}"
+WS="${S2_NAV2_WS:-/home/fq/BJHYZJ_FQ/nav2_ws}"
 
 if [[ ! -f "${WS}/install/setup.bash" ]]; then
   echo "[s2-nav2] Nav2 is not built: ${WS}/install/setup.bash" >&2
@@ -25,5 +25,5 @@ exec ros2 launch "${ROOT}/tools/s2_nav2_navigation.launch.py" \
   max_linear_x:="${S2_NAV2_MAX_LINEAR_X:-0.12}" \
   max_linear_y:="${S2_NAV2_MAX_LINEAR_Y:-0.10}" \
   max_angular_z:="${S2_NAV2_MAX_ANGULAR_Z:-0.30}" \
-  urdf_file:="${S2_URDF_FILE:-/opt/dream-workspace/S2_3DURDF/S2_3DURDF_gazebo_clean.urdf}" \
+  urdf_file:="${S2_URDF_FILE:-/home/fq/BJHYZJ_FQ/S2_3DURDF/S2_3DURDF_gazebo_clean.urdf}" \
   params_file:="${S2_NAV2_PARAMS:-${ROOT}/configs/navigation/s2_nav2_params.yaml}"

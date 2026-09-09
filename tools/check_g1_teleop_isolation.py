@@ -149,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--nav-host", default="192.168.0.194")
     parser.add_argument("--nav-user", default="lgj_4090")
-    parser.add_argument("--nav-ssh-key", type=Path, default=Path("/home/dream/.ssh/id_ed25519"))
+    parser.add_argument("--nav-ssh-key", type=Path, default=Path("/home/fq/.ssh/id_ed25519"))
     parser.add_argument("--g1-ssh", default="g1-dream")
     parser.add_argument("--connect-timeout-sec", type=int, default=5)
     parser.add_argument("--report", type=Path)

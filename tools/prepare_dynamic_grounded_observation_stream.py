@@ -311,7 +311,7 @@ def main() -> None:
     parser.add_argument("--frames", default="")
     parser.add_argument("--dynamic-classes", default="water bottle,coffee cup,notebook,pen")
     parser.add_argument("--support-classes", default="desk,nightstand")
-    parser.add_argument("--dovsg-root", type=Path, default=Path("/opt/dream-workspace/dovsg/DovSG"))
+    parser.add_argument("--dovsg-root", type=Path, default=Path("/home/fq/BJHYZJ_FQ/dovsg/DovSG"))
     parser.add_argument("--box-threshold", type=float, default=0.18)
     parser.add_argument("--text-threshold", type=float, default=0.15)
     parser.add_argument("--nms-iou", type=float, default=0.50)

@@ -1,0 +1,24 @@
+{
+  "schema": "pbd-ag/workspace-backup/v1",
+  "repository": "daxiaozhizhiwu/PBD-AG",
+  "captured_at": "2026-09-09T15:06:04+0800",
+  "source_root": "/home/fq/BJHYZJ_FQ",
+  "project_head": "af9143eeb793246fdcffe6517336cbeac5ac4c30",
+  "source_branch": "local-backup/20260902-pre-relay2-analysis",
+  "included_roots": [
+    "DREAM",
+    "navigation_handoff_packages",
+    "agent_alignment_20260831"
+  ],
+  "exclusions": [
+    "Git internal metadata (.git)",
+    "Python/test caches",
+    "credential directories (.secrets)",
+    "machine .env files (example retained)"
+  ],
+  "remote_nx_status": "powered_off; backup is local prepared code, not a fresh NX filesystem export",
+  "secret_scan": "6434 text files in the assembled snapshot scanned for common API/GitHub token and private-key signatures; no matches",
+  "symlink_restore": "Restore under /home/fq/BJHYZJ_FQ to preserve existing absolute runtime paths.",
+  "snapshot_entries": 16833,
+  "snapshot_bytes": 15882851758
+}

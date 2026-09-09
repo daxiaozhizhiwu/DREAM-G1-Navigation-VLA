@@ -181,7 +181,7 @@ fi
 
 echo "[s2-gpu-live] 启动 Rerun（订阅显示，不含运动权限）"
 start_logged rerun \
-  /home/dream/miniforge3/envs/dream/bin/python "${rerun_args[@]}"
+  /home/fq/miniforge3/envs/dream/bin/python "${rerun_args[@]}"
 
 if ! wait_for_listener tcp "${GRPC_PORT}" "${PIDS[-1]}" \
   || ! wait_for_listener tcp "${WEB_PORT}" "${PIDS[-1]}"; then

@@ -79,7 +79,7 @@ def corrected_geometry(
     result["operator_geometry_correction"] = {
         "schema_version": "dream/operator-table-geometry-correction/v1",
         "source_annotation": (
-            "/home/dream/.codex/attachments/705c3667-939f-4432-a770-fa0efa379f42/"
+            "/home/fq/.codex/attachments/705c3667-939f-4432-a770-fa0efa379f42/"
             "codex-clipboard-59d54048-28b7-484a-a78e-55c9ced1f75e.png"
         ),
         "center_xy_m": [float(center_xy[0]), float(center_xy[1])],

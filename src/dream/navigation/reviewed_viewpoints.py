@@ -114,7 +114,7 @@ def new_navigation_map_document(
     }
     content_sha256 = str(navigation_map.get("content_sha256") or "").strip()
     if len(content_sha256) != 64 or any(
-        character not in "0CHANGE_ME789abcdefABCDEF"
+        character not in "0123456789abcdefABCDEF"
         for character in content_sha256
     ):
         raise ValueError("navigation map requires a 64-character hexadecimal content_sha256")
@@ -175,7 +175,7 @@ def validate_document(
         else:
             digest = str(map_contract.get("content_sha256") or "")
             if len(digest) != 64 or any(
-                character not in "0CHANGE_ME789abcdefABCDEF"
+                character not in "0123456789abcdefABCDEF"
                 for character in digest
             ):
                 errors.append(

@@ -5,8 +5,8 @@ set -eo pipefail
 # G1 state, odometry and camera access are read-only; this launcher contains no
 # Unitree motion command publisher. Grasp/release are confirmation events only.
 
-ROOT="${DREAM_ROOT:-/opt/DREAM}"
-DREAM_PYTHON="${DREAM_PYTHON:-/home/dream/miniforge3/envs/dream/bin/python}"
+ROOT="${DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
+DREAM_PYTHON="${DREAM_PYTHON:-/home/fq/miniforge3/envs/dream/bin/python}"
 CONTAINER="${NVBLOX_CONTAINER:-dream_nvblox_runtime}"
 : "${DREAM_HOST_IP:?Set DREAM_HOST_IP to the host address reachable from G1}"
 : "${ROBOT_CAMERA_CONFIG:?Set ROBOT_CAMERA_CONFIG to the G1 D435i calibration}"

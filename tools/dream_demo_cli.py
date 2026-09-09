@@ -208,7 +208,7 @@ def real_adapter_command(config: Mapping[str, Any], session: Path) -> list[str]:
     ]
     quoted = " ".join(shlex.quote(item) for item in command)
     shell = (
-        f"export S2_NAV2_WS={shlex.quote(str(nav.get('nav2_workspace', '/opt/dream-workspace/nav2_ws')))}; "
+        f"export S2_NAV2_WS={shlex.quote(str(nav.get('nav2_workspace', '/home/fq/BJHYZJ_FQ/nav2_ws')))}; "
         f"export S2_ROS_DOMAIN_ID={shlex.quote(str(nav.get('ros_domain_id', 0)))}; "
         f"source {shlex.quote(str(source_script))}; exec {quoted}"
     )
@@ -253,7 +253,7 @@ def start_services(config: Mapping[str, Any], session: Path, *, simulate_navigat
     if not simulate_navigation and bool(nav.get("launch_nav2_stack", True)):
         nav_env = dict(os.environ)
         nav_env.update(
-            S2_NAV2_WS=str(nav.get("nav2_workspace", "/opt/dream-workspace/nav2_ws")),
+            S2_NAV2_WS=str(nav.get("nav2_workspace", "/home/fq/BJHYZJ_FQ/nav2_ws")),
             S2_ROS_DOMAIN_ID=str(nav.get("ros_domain_id", 0)),
             S2_NAV2_USE_RVIZ="true" if nav.get("nav2_use_rviz", True) else "false",
             S2_NAV2_ENABLE_MOTION="true" if nav.get("enable_motion", True) else "false",

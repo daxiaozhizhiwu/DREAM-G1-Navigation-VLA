@@ -1,12 +1,12 @@
 {
   "schema_version": "dream/operator-navigation-map-edit-report/v1",
   "status": "PASS",
-  "source_yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/lidar_nav_map_latest.yaml",
+  "source_yaml": "/home/fq/BJHYZJ_FQ/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/lidar_nav_map_latest.yaml",
   "source_pgm_sha256": "2c8a576e5396a0a0a2d6ce87963890fbfd89077098f2a7e64fd5c1e6954a83a1",
-  "output_yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v1.yaml",
-  "output_pgm": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v1.pgm",
-  "output_sidecar": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v1.g1map.json",
-  "output_preview": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v1.review_preview.png",
+  "output_yaml": "/home/fq/BJHYZJ_FQ/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v1.yaml",
+  "output_pgm": "/home/fq/BJHYZJ_FQ/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v1.pgm",
+  "output_sidecar": "/home/fq/BJHYZJ_FQ/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v1.g1map.json",
+  "output_preview": "/home/fq/BJHYZJ_FQ/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v1.review_preview.png",
   "output_sha256": {
     "yaml": "c8053558820640ac099c14a2da9a16e205532073c95317449379fe1a84c95ee1",
     "pgm": "37cae7114d04366dce1312a1958f9699e76ee111e3f00eca69bda095192b30bc",

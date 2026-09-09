@@ -41,6 +41,10 @@ status_all() {
 }
 
 start_all() {
+  # Validate the staged perception-only runtime before stopping any container.
+  for file in /home/dev/faster_lio_mid360_g1_nx.yaml /home/dev/g1_lio_latest_input.py; do
+    [[ -r "$file" ]] || { echo "Missing staged latency fix: $file" >&2; return 2; }
+  done
   stop_all
   mkdir -p "$OUTPUT_DIR"
 
@@ -62,6 +66,8 @@ start_all() {
   sudo docker run -d --name "$SLAM_CONTAINER" --network host --privileged \
     --entrypoint /bin/bash \
     -v /home/unitree:/home/unitree \
+    -v /home/dev/faster_lio_mid360_g1_nx.yaml:/tmp/faster_lio_mid360_g1_nx.yaml:ro \
+    -v /home/dev/g1_lio_latest_input.py:/tmp/g1_lio_latest_input.py:ro \
     -v /usr/lib/aarch64-linux-gnu/nvidia:/usr/lib/aarch64-linux-gnu/nvidia:ro \
     "$IMAGE" -lc '
       source /opt/ros/humble/setup.bash
@@ -69,6 +75,10 @@ start_all() {
       source /home/unitree/RobotAlgorithmGen1/install/setup.bash
       export ROS_DOMAIN_ID=50 RMW_IMPLEMENTATION=rmw_cyclonedds_cpp ROS_DISABLE_DAEMON=1
       export CYCLONEDDS_URI="<CycloneDDS><Domain><General><AllowMulticast>spdp</AllowMulticast><Interfaces><NetworkInterface name=\"eth10\" multicast=\"default\"/></Interfaces></General></Domain></CycloneDDS>"
+      faster_lio_config="$(ros2 pkg prefix faster_lio)/share/faster_lio/config/mid360.yaml"
+      cp /tmp/faster_lio_mid360_g1_nx.yaml "$faster_lio_config"
+      sed -i "s|lid_topic: .*|lid_topic: \"/g1_lio/lidar_latest\"|" "$faster_lio_config"
+      python3 -u /tmp/g1_lio_latest_input.py &
       ros2 run tf2_ros static_transform_publisher \
         -0.0039635 0 0.844 0 0 0 \
         dummy torso_link &

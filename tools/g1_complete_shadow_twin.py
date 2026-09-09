@@ -187,7 +187,7 @@ def required_live_configuration(environment: dict[str, str]) -> dict[str, Path]:
             )
         verification = subprocess.run(
             [
-                "/home/dream/miniforge3/envs/dream/bin/python",
+                "/home/fq/miniforge3/envs/dream/bin/python",
                 str(ROOT / "tools" / "verify_g1_frozen_coarse_bundle.py"),
                 "--bundle",
                 str(frozen_path),
@@ -376,7 +376,7 @@ class CompleteShadowTwin:
         self.output_dir.mkdir(parents=True)
         self.output_owned = True
         base_frame_command = [
-            "/home/dream/miniforge3/envs/dream/bin/python",
+            "/home/fq/miniforge3/envs/dream/bin/python",
             "-c",
             (
                 "import sys,yaml; value=yaml.safe_load(open(sys.argv[1],encoding='utf-8')) or {}; "
@@ -399,7 +399,7 @@ class CompleteShadowTwin:
             )
         session_contract = self.output_dir / "live_map_session.json"
         session_command = [
-            "/home/dream/miniforge3/envs/dream/bin/python",
+            "/home/fq/miniforge3/envs/dream/bin/python",
             str(ROOT / "tools" / "create_g1_live_map_session.py"),
             "--output",
             str(session_contract),
@@ -452,7 +452,7 @@ class CompleteShadowTwin:
         self.configuration["LIVE_MAP_SESSION_CONTRACT"] = session_contract
         report = self.output_dir / "live_configuration_preflight.json"
         command = [
-            "/home/dream/miniforge3/envs/dream/bin/python",
+            "/home/fq/miniforge3/envs/dream/bin/python",
             str(ROOT / "tools" / "check_g1_mainline_readiness.py"),
             "--robot-camera-config",
             str(self.configuration["ROBOT_CAMERA_CONFIG"]),
@@ -786,7 +786,7 @@ class CompleteShadowTwin:
                 ):
                     environment.pop(name, None)
             prior_command = [
-                "/home/dream/miniforge3/envs/dream/bin/python",
+                "/home/fq/miniforge3/envs/dream/bin/python",
                 str(ROOT / "tools/select_g1_relocalization_prior.py"),
                 "--current-lidar-pgm",
                 str(self.semantic_dir / "lidar_nav_map_latest.pgm"),
@@ -889,7 +889,7 @@ class CompleteShadowTwin:
             )
         elif frozen_bundle is not None:
             command = [
-                "/home/dream/miniforge3/envs/dream/bin/python",
+                "/home/fq/miniforge3/envs/dream/bin/python",
                 str(ROOT / "tools" / "run_g1_frozen_coarse_provider.py"),
                 "--bundle",
                 str(frozen_bundle),
@@ -936,7 +936,7 @@ class CompleteShadowTwin:
         log_path = self.output_dir / "support_surface_service.log"
         self.support_surface_log = log_path.open("wb")
         command = [
-            "/home/dream/miniforge3/envs/dream/bin/python",
+            "/home/fq/miniforge3/envs/dream/bin/python",
             str(ROOT / "tools" / "run_g1_visual_support_surface_service.py"),
             "--scene-graph-root",
             str(self.semantic_dir / "scene_graph"),

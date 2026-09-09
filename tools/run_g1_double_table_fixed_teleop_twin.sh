@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PYTHON="${DREAM_PYTHON:-/home/dream/miniforge3/envs/dream/bin/python}"
+PYTHON="${DREAM_PYTHON:-/home/fq/miniforge3/envs/dream/bin/python}"
 BUNDLE="${G1_FIXED_COARSE_BUNDLE:-$ROOT/configs/demo/g1_reviewed_coarse_active.json}"
 VIEWPOINTS="${G1_REVIEWED_INSPECTION_VIEWPOINTS:-$ROOT/configs/navigation/g1_reviewed_inspection_viewpoints.yaml}"
 : "${DREAM_HOST_IP:?请设置感知主机地址 DREAM_HOST_IP}"

@@ -7,14 +7,14 @@
 
 set -euo pipefail
 
-readonly PROJECT_ROOT="/opt/dream-workspace"
+readonly PROJECT_ROOT="/home/fq/BJHYZJ_FQ"
 readonly WRAPPER="$PROJECT_ROOT/DREAM/tools/codex_remote_proxy_wrapper.sh"
-readonly LOCAL_BIN="/home/dream/.local/bin"
+readonly LOCAL_BIN="/home/fq/.local/bin"
 readonly REMOTE_CODEX_LINK="$LOCAL_BIN/codex"
-readonly CONTROL_DIR="/home/dream/.codex/app-server-control"
+readonly CONTROL_DIR="/home/fq/.codex/app-server-control"
 readonly CONTROL_SOCKET="$CONTROL_DIR/app-server-control.sock"
 readonly APP_LOG="$CONTROL_DIR/app-server.log"
-readonly REAL_CODEX="/home/dream/.nvm/versions/node/v22.23.0/bin/codex"
+readonly REAL_CODEX="/home/fq/.nvm/versions/node/v22.23.0/bin/codex"
 readonly HTTP_PROXY_URL="http://127.0.0.1:7890/"
 readonly ALL_PROXY_URL="socks://127.0.0.1:7890/"
 readonly LOCAL_NO_PROXY="localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,::1,10.11.32.179,192.168.127.10"

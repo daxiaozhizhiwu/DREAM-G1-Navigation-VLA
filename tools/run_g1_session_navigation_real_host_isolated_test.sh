@@ -2,13 +2,13 @@
 set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PYTHON="${DREAM_PYTHON:-/home/dream/miniforge3/envs/dream/bin/python}"
+PYTHON="${DREAM_PYTHON:-/home/fq/miniforge3/envs/dream/bin/python}"
 NAV_HOST="${NAVIGATION_HOST:-lgj_4090@192.168.0.194}"
 DOMAIN="${ROS_DOMAIN_ID:-219}"
 OUT="${OUTPUT_DIR:-$ROOT/debug/g1_session_navigation_real_host_isolated_$(date +%Y%m%d_%H%M%S)}"
 RUN_ID="dream_nav_isolated_${DOMAIN}_$$_$(date +%s)"
 REMOTE_RUN_DIR="/tmp/$RUN_ID"
-REMOTE_REPO="/opt/sonic_wbc/GR00T-WholeBodyControl"
+REMOTE_REPO="/home/lgj_4090/文档/sonic_wbc/GR00T-WholeBodyControl"
 
 if (( DOMAIN < 100 || DOMAIN > 232 )); then
   echo "[real-host-isolated] ROS_DOMAIN_ID 必须在 100..232。" >&2

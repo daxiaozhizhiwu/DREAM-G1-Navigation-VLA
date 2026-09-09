@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 
-OUTPUT_PATH = Path("/opt/dream-workspace/日志/2026-07-20_PBD-AG_AAAI实验Baseline筛选与复现方案.docx")
+OUTPUT_PATH = Path("/home/fq/BJHYZJ_FQ/日志/2026-07-20_PBD-AG_AAAI实验Baseline筛选与复现方案.docx")
 
 
 HTML = r"""<!doctype html>

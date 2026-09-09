@@ -23,7 +23,13 @@ g1_map_localization_gateway:
     ready_topic: /g1pilot/localization_navigation_ready
     status_topic: /g1pilot/map_localization_status
 
-    pose_timeout: 0.60
+    # Transaction-persistence timeout. The downstream nav2point and Token
+    # adapter still stop motion at 0.50 s, while this 0.85 s bound tolerates
+    # the measured isolated 0.641--0.690 s workstation delivery gaps. A
+    # sustained pose outage still invalidates localization and cancels the
+    # active goal.
+    require_source_freshness: true
+    pose_timeout: 0.85
     confidence_timeout: 0.50
     operator_enable_timeout: 0.75
     # Field override approved by the operator on 2026-08-19 after visual

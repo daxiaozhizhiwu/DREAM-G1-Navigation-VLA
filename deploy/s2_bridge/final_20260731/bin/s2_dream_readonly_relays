@@ -2,8 +2,8 @@
 # Foreground laptop supervisor for read-only S2 nav/camera relays.
 set -euo pipefail
 
-NAV_ROOT="${S2_NAV_ROOT:-/home/dream/nav2}"
-BRIDGE_ROOT="${S2_DREAM_BRIDGE_ROOT:-/home/dream/dream_s2_bridge}"
+NAV_ROOT="${S2_NAV_ROOT:-/home/fq/nav2}"
+BRIDGE_ROOT="${S2_DREAM_BRIDGE_ROOT:-/home/fq/dream_s2_bridge}"
 GPU_HOST="${S2_GPU_HOST:-10.11.32.63}"
 NETWORK_INTERFACE="${S2_NETWORK_INTERFACE:-enp0s31f6}"
 RUN_DIR="${S2_RELAY_RUN_DIR:-${NAV_ROOT}/output/dream_relay_$(date +%Y%m%d_%H%M%S)}"

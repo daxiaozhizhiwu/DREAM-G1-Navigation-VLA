@@ -1,93 +1,152 @@
 {
   "schema_version": "dream/g1-local-navigation-runtime-patches/v1",
-  "upstream_package": "/opt/dream-workspace/navigation_handoff_packages/G1建图导航交接包_20260813",
+  "upstream_package": "/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813",
   "policy": "All files must match the upstream checksum manifest except exact audited overrides listed here.",
   "approved_external_overrides": {
     "supplements/external_navigation_interface_from_194_20260813/g1_external_navigation/gateway.py": {
       "upstream_sha256": "bb4e2f6cec136159a66a1b01e0c5a84c99a9dfca9de2bd3fd0d05384c4a7db83",
-      "local_sha256": "2b2582e9a9b50a5a8b170b976c7b0466397700fe1f0eb1d4773e55c6aca9e4a4",
-      "reason": "Use a 0.65 entry threshold, 0.60 exit threshold and a bounded 0.75-second confidence-only loss debounce so a single walking-overlap dip cannot permanently cancel an otherwise fresh, jump-free localization.",
+      "local_sha256": "cc5b3adafe29e47accc0def8d3260cd004be0542bd74e703a91cd3fc46eb8917",
+      "reason": "Use a 0.65 entry threshold, 0.60 exit threshold and a bounded 0.75-second confidence-only loss debounce so a single walking-overlap dip cannot permanently cancel an otherwise fresh, jump-free localization. 2026-09-09: bounded source-time and nonce/RTT validation; reject old or repeated pose/scan samples through final Token input, preserve manual review after localization jumps; reduce LIO preprocessing load.",
       "behavioral_scope": "fixed-map localization confidence hysteresis only; stale pose/confidence, map/frame errors, covariance and pose-jump gates remain immediate fail-closed"
     }
   },
   "approved_overrides": {
+    "runtime/.env.example": {
+      "upstream_sha256": "87be337c96c9e3836186af6ebe892d777df273b1b69933882d526700002c5f42",
+      "local_sha256": "11b2771cc8a09ac7ce00074f77b7235229b70182bf31baba9e090fb945a7c520",
+      "reason": "Move the documented NX and action-workstation defaults to the FangqiBot 192.168.5.0/24 network.",
+      "behavioral_scope": "network endpoint defaults only; no motion or safety policy changes"
+    },
+    "runtime/scripts/validate_connection.sh": {
+      "upstream_sha256": "7d73d6c64a5e7b6225c32c0485fb88460dd538003c53bce8e8d756f897226097",
+      "local_sha256": "71ce6a46cd65e60675b434270cb551507621f62446039d3213cb70f2f527a9cc",
+      "reason": "Validate the fixed FangqiBot NX address instead of the retired unitree-wifi address.",
+      "behavioral_scope": "network connectivity check only"
+    },
+    "runtime/gear_sonic/scripts/token_clip_remote.py": {
+      "upstream_sha256": "0ac83022d07e8b920c982085a97b32bd96c59c86a7eb7e191418e9e0aad97b96",
+      "local_sha256": "b8ab2d36741632413d1b8aa83ee9b7c8737401073932860fe1b08713dfbd6a00",
+      "reason": "Pin real Token feedback and the allowlisted action publisher to the fixed FangqiBot endpoints.",
+      "behavioral_scope": "network allowlist and endpoint defaults only; real-mode restriction remains fail-closed"
+    },
+    "runtime/g1pilot_ros/scripts/real_navigation_preflight.sh": {
+      "upstream_sha256": "120bc3a72c6d0d0a23551e5ce83d5cc161d787c2fab36dc32271aa862da1f2dd",
+      "local_sha256": "ee98c08cfb4b63b83dc449ef9fc01338b91104e42770a9863fa0d0a54201f1b4",
+      "reason": "Run online route and reachability checks against the fixed FangqiBot hosts.",
+      "behavioral_scope": "preflight network defaults only; all safety gates are unchanged"
+    },
+    "runtime/g1pilot_ros/scripts/run_token_remote_real.sh": {
+      "upstream_sha256": "c28785b21989ed8d06095d29269275cc2585d664a1eb1cca51f2eaaaa8cc31d6",
+      "local_sha256": "20401545bdd00be1a98b49d4e1de3b69f9f97cec63d93c6fc99ba7dacc4825da",
+      "reason": "Use the fixed FangqiBot NX and action-workstation defaults for the real Token publisher.",
+      "behavioral_scope": "network endpoint defaults only; Token clips and stop behavior are unchanged"
+    },
     "runtime/g1pilot_ros/scripts/run_nx_perception.sh": {
       "upstream_sha256": "a533afb1adc598dfced63f2898c7a397a6744e1e7edc5dda0e84f5e2a1bfb0c6",
-            "local_sha256": "aa2cdeb74c820e254e3974d88fe5ab293d02dfdf9970f0399d3e70a61c6ba7aa",
-            "reason": "Broaden the compact body-cloud ROI, add a current-scan world-cloud relay, preserve an explicitly acknowledged Token/POSE controller, and allow a bounded 15-second persistent DDS cold-discovery window before the unchanged continuity measurement.",
-            "behavioral_scope": "perception transport, cold DDS discovery timing and explicit preserve-control startup; continuity rate/gap gates, mapping, planning and motion commands are unchanged"
+      "local_sha256": "a031cadcbd0bdcf2a63295755c379b8896c1a144c56c820eb53f6ba179024bea",
+      "reason": "Preserve compact navigation odometry/cloud/map outputs and the original continuity gate while allowing an explicitly acknowledged stable navigation controller to remain active; keep mapping-only 3-D support refresh out of autonomous navigation to avoid saturating the robot Wi-Fi. 2026-09-09: bounded source-time and nonce/RTT validation; reject old or repeated pose/scan samples through final Token input, preserve manual review after localization jumps; reduce LIO preprocessing load.",
+      "behavioral_scope": "perception mode selection and explicit preserve-control startup; continuity rate/gap gates, fixed-map planning, localization acceptance and motion commands are unchanged"
     },
-        "runtime/g1pilot_ros/scripts/run_token_navigation_adapter.sh": {
-            "upstream_sha256": "65d97cd223aaa9b6061d2d173885ae02c146093b5056bc4a84a391da4b950f3f",
-            "local_sha256": "82b452b233586d1a039f7bf939cb90788e18bef35e58797a46bf8a8fc8593e96",
-            "reason": "Make Token odometry configurable and use the gateway-authoritative /lidar_odometry/pose_fixed stream; pass the measured 1.75-second NX g1_debug heartbeat timeout for the Demo workstation.",
-            "behavioral_scope": "Token input odometry selection and bounded NX heartbeat timing only; command topics, motion limits and fail-closed stand behavior remain unchanged"
-        },
-        "runtime/gear_sonic/navigation/token_remote.py": {
-            "upstream_sha256": "8da3784721701dea58c500116abf910a01d0274d859e949b158cad3382a00bc4",
-            "local_sha256": "f1fb3ed77acb53069bedd976c740ef5ed64a4e4dbcf5a4a76b2ac95c58f495f1",
-            "reason": "Replay each reviewed lateral command as a complete stand-enter-side-step-exit-stand cycle instead of repeating a weight-shift-only middle range.",
-            "behavioral_scope": "A/D lateral token sequencing only; stop requests still enter the bounded stand blend immediately and forward/turn primitives are unchanged"
-        },
-        "runtime/gear_sonic/scripts/sonic_token_navigation_controller.py": {
-            "upstream_sha256": "c3240b067254590d86a867ba4a8e34e749ccd8712ca6b82ed5d77c03ef5fd2d8",
-            "local_sha256": "653bd7ca1b999f060ef167faa999d33f7719869301171b3b4ce0b31db02f6a2c",
-            "reason": "Keep the two-stage POSE safety gates and latched transient-feedback recovery, and make the NX g1_debug freshness timeout explicit so it can match the measured publisher cadence.",
-            "behavioral_scope": "two-stage safety gating, feedback observability and bounded fail-closed timeout configuration; recorded tokens and locomotion limits are unchanged"
-        },
-        "runtime/tests/test_token_remote.py": {
-            "upstream_sha256": "e2a6ed30940b73bb594f8103c34f82019b75453b9a6cd1e20632011232955269",
-            "local_sha256": "2947cfb2eb1f29cf93c6724a564dec31b20e393f70e866109ee5d3e0ccad21aa",
-            "reason": "Regression coverage for complete-cycle lateral replay and bounded stop blending.",
-            "behavioral_scope": "tests only"
-        },
+    "runtime/g1pilot_ros/scripts/run_token_navigation_adapter.sh": {
+      "upstream_sha256": "65d97cd223aaa9b6061d2d173885ae02c146093b5056bc4a84a391da4b950f3f",
+      "local_sha256": "0eb7f5eda35f8d6b5fcd88a00daaa159592de22467338c7f9ab247c4b83d0f12",
+      "reason": "Make Token odometry configurable and use the gateway-authoritative /lidar_odometry/pose_fixed stream; pass the measured 1.75-second NX g1_debug heartbeat timeout and use the fixed FangqiBot endpoints.",
+      "behavioral_scope": "Token input odometry selection and bounded NX heartbeat timing only; command topics, motion limits and fail-closed stand behavior remain unchanged"
+    },
+    "runtime/gear_sonic/navigation/token_remote.py": {
+      "upstream_sha256": "8da3784721701dea58c500116abf910a01d0274d859e949b158cad3382a00bc4",
+      "local_sha256": "f1fb3ed77acb53069bedd976c740ef5ed64a4e4dbcf5a4a76b2ac95c58f495f1",
+      "reason": "Replay each reviewed lateral command as a complete stand-enter-side-step-exit-stand cycle instead of repeating a weight-shift-only middle range.",
+      "behavioral_scope": "A/D lateral token sequencing only; stop requests still enter the bounded stand blend immediately and forward/turn primitives are unchanged"
+    },
+    "runtime/gear_sonic/scripts/sonic_token_navigation_controller.py": {
+      "upstream_sha256": "c3240b067254590d86a867ba4a8e34e749ccd8712ca6b82ed5d77c03ef5fd2d8",
+      "local_sha256": "cd589d82902ab78a1d4a866fc750c5d96438f4c4ed0b0ed4e5af89201e336ea0",
+      "reason": "Keep the two-stage POSE safety gates and latched transient-feedback recovery, and make the NX g1_debug freshness timeout explicit so it can match the measured publisher cadence. 2026-09-09: bounded source-time and nonce/RTT validation; reject old or repeated pose/scan samples through final Token input, preserve manual review after localization jumps; reduce LIO preprocessing load.",
+      "behavioral_scope": "two-stage safety gating, feedback observability and bounded fail-closed timeout configuration; recorded tokens and locomotion limits are unchanged"
+    },
+    "runtime/tests/test_token_remote.py": {
+      "upstream_sha256": "e2a6ed30940b73bb594f8103c34f82019b75453b9a6cd1e20632011232955269",
+      "local_sha256": "2947cfb2eb1f29cf93c6724a564dec31b20e393f70e866109ee5d3e0ccad21aa",
+      "reason": "Regression coverage for complete-cycle lateral replay and bounded stop blending.",
+      "behavioral_scope": "tests only"
+    },
+    "runtime/g1pilot_ros/scripts/run_nx_sonic_navigation.sh": {
+      "upstream_sha256": "77b70d8a91af428e039e534e8b54953a979c652c4e0d177e0b51a72fb301e9ed",
+      "local_sha256": "ec9842dbc4bc7df58ef95a7586406806c5b3a9a0d2cafc38cbd45a2d1c4df1ec",
+      "reason": "Require and enable the validated persistent-controller mode together with the NX-local safe-stand token so Agent/VLA action-port handoffs retain a continuous stand watchdog and g1_debug lifecycle.",
+      "behavioral_scope": "NX SONIC process lifecycle and network-loss stand continuity only; checkpoint, LowCmd ownership, action endpoint and motion policy remain unchanged"
+    },
+    "runtime/g1pilot_ros/test/test_runtime_isolation.py": {
+      "upstream_sha256": "bbb048b9a5cfa24033f7d424984758e23b9c7c1fe3755839fddca44d34ac4294",
+      "local_sha256": "2fe711319bda17c04da58b00938f7ce4a3d6c1e781ff06131e02213b31b2286c",
+      "reason": "Regression coverage requiring persistent-controller capability, navigation-mode preserve-control without cleanup, and verifying that bounded predictive-stop parameters are declared only on the sole nav2point cmd_vel publisher.",
+      "behavioral_scope": "tests only"
+    },
     "runtime/g1pilot_ros/g1pilot/navigation/dijkstra_planner.py": {
       "upstream_sha256": "ed8fbd1a494c18862c31892f4f9cb8417b79bba1901bd8ed3f11c9d70e21712d",
-      "local_sha256": "cb3fd08f10f365bf43063a5ef3a2d1c3c282dc939ca58200ba365625c811a50d",
-      "reason": "Publish an explicit empty completion path and add an audited obstacle-clearance cost field so valid routes prefer corridor centers; prevent shortcut/smoothing from returning to a wall-grazing line.",
-      "behavioral_scope": "global path selection and completion cleanup; the 0.15 m hard inflation, unknown-space rejection and occupancy threshold remain fail-closed"
+      "local_sha256": "3b3e3614b39faf2bffc492f985b88c9d73ed474e9c643987282b74ce3e904f4a",
+      "reason": "Replace the global Dijkstra queue with admissible A* over position plus incoming heading, while retaining turn and clearance costs, explicit empty completion paths, corner-cut prevention, hard inflation and collision-checked smoothing.",
+      "behavioral_scope": "global search efficiency and heading-state correctness; map authority, 0.15 m hard inflation, unknown-space rejection, occupancy threshold, clearance preference and downstream path interfaces remain unchanged"
     },
     "runtime/g1pilot_ros/g1pilot/navigation/nav2point.py": {
       "upstream_sha256": "2a7e64761f78b9ac92f0b99c61968fac6141d9eaaff1420743072c1960b346aa",
-      "local_sha256": "42abcfa90c1cc6318d51f0ed7eef997784007426e010d35186f38815cf390afb",
-      "reason": "Use bounded forward path tracking and position-latched final yaw; add an explicit lateral_path_aligned mode that rotates the body perpendicular to each narrow-door path segment, emits only A/D lateral Token intent while translating, and checks the commanded side lidar sector.",
-      "behavioral_scope": "reviewed relay3 lateral traversal plus prior path/final-yaw behavior; emergency obstacle stop, operator interlock, odometry freshness and localization gates remain unchanged"
+      "local_sha256": "1e51544b7762f8018a7c611bbbba923a36aad06e4dec5e6e40dacb219d1e3444",
+      "reason": "Retain predictive terminal control; support measured stationary arrival and bounded final yaw with a separate bounded budget after position capture, re-enter bounded yaw correction or hold stand for non-hard final-settle jitter, accept a one-way goal-plane crossing only inside the existing final position hysteresis, and retain obstacle, drift, timeout and reversal limits. 2026-09-09: bounded source-time and nonce/RTT validation; reject old or repeated pose/scan samples through final Token input, preserve manual review after localization jumps; reduce LIO preprocessing load.",
+      "behavioral_scope": "terminal forward_path arrival timing and observability only; lateral_path_aligned traversal, global goal/path authority, emergency obstacle stop, operator interlock, odometry/scan/localization freshness and the single cmd_vel publisher remain unchanged"
+    },
+    "runtime/g1pilot_ros/g1pilot/navigation/arrival_gate.py": {
+      "upstream_sha256": "93f97af8a9ea86ff22424b25d15a4147f6b39eb6622d8f41212667a6f5f3c363",
+      "local_sha256": "a017adf607e78026d0344e682e4b612d799f93801571a3de088cbc502643895d",
+      "reason": "Add an optional hard-failure radius outside the existing enter/exit hysteresis so terminal position latch noise holds stand instead of returning directly to ordinary path tracking.",
+      "behavioral_scope": "position/yaw arrival hysteresis only; default hard radius equals the prior exit radius, preserving callers that do not opt into the wider bounded terminal band"
     },
     "runtime/g1pilot_ros/g1pilot/navigation/turn_execution_gate.py": {
       "upstream_sha256": "57e10d41fca2bd6e567e12f5f8f01bdc9c15f1602e329ceb82988e8584af5feb",
-      "local_sha256": "a5c020efe8eeb862056a6c364727b008e07676415a0f3aeb8cd1048b1397525d",
-      "reason": "Stop and settle when a committed discrete turn crosses zero with a large residual, then allow one short reverse correction instead of continuing the old direction for nearly a full circle.",
-      "behavioral_scope": "discrete turn overshoot recovery only; minimum motion time, completion dwell and stand-settle gates remain enforced"
+      "local_sha256": "87d64fe02d3eef99070bd53dff0540983baaddca0bbe0503056958d0fc59aea9",
+      "reason": "Retain zero-crossing stand/settle behavior and add an optional bounded reversal count for terminal-heading and final-yaw correction.",
+      "behavioral_scope": "terminal discrete-turn attempt bounding only; callers omitting maximum_reversals retain prior behavior and all minimum motion, dwell and stand-settle gates remain enforced"
     },
     "runtime/g1pilot_ros/launch/navigation_sonic.launch.py": {
       "upstream_sha256": "d5ea048f3dc815054d14f33a4609e21aa30ee1dc7433b2b6146f301c25be4a94",
-      "local_sha256": "33d216551c3cb78f4aaeb1f130972a93d1bf4ed13da54417b5d92b8efa57d691",
-      "reason": "Keep the 0.15 m global hard radius and terminal pose tuning, and enable a bounded 0.15 m/s lateral A/D profile with 15-degree path-alignment tolerance and a 0.20 m commanded-side live obstacle stop only for the reviewed narrow-door leg.",
-      "behavioral_scope": "fixed-map planning, terminal pose accuracy and explicit relay2-to-relay3 lateral parameters; ordinary legs remain forward-only"
+      "local_sha256": "016c07374a44f2464cb45459c714a3f70bcaef25e6a11011a8afc28a86525ebe",
+      "reason": "Declare bounded terminal-entry, intent/phase stop-tail, latency, localization margin, velocity freshness, settle, retry, straight-tail and yaw-hysteresis parameters with conservative initial estimates.",
+      "behavioral_scope": "terminal configuration and user-approved table2 position trigger/final radii 0.15/0.20 m; Token clips, SONIC model/checkpoint, planner inflation, obstacle limits and yaw gates are unchanged"
     },
     "runtime/g1pilot_ros/test/test_dijkstra_start_recovery.py": {
       "upstream_sha256": "e6c7a1fa6b63ba528203ec87343e4a8adde90d60db6cce1d5db9bb9a93c33b5d",
-      "local_sha256": "30511e6c3edeab59816c94b60fa25a45dddd6b855a6d1736c1734378af702075",
-      "reason": "Regression coverage for clearance-aware corridor-center routing and shortcut clearance.",
+      "local_sha256": "989a578b0306941921d31366687c6b2ed49ffda3221a3bb7c7aa4ff7c6540c7c",
+      "reason": "Regression coverage for clearance-aware A* routing, admissible Manhattan/octile heuristics, compatibility alias behavior and shortcut clearance.",
       "behavioral_scope": "tests only"
     },
     "runtime/g1pilot_ros/test/test_nav2point_safety.py": {
       "upstream_sha256": "9457a7dc6349ea449dce26ee495c510283c23a6dd51612dfc613e673e087ddee",
-      "local_sha256": "0a9e488943155e2270396ea33321a3032aa983339e6017a77333230492e0dd4e",
-      "reason": "Regression coverage for forward path projection, position-only relay arrival and commanded-side lidar obstacle support for lateral traversal.",
+      "local_sha256": "e5ec7ab10c49b0cba73e745e0524646d739f63343d09e4b0505062202e57e7d0",
+      "reason": "Regression coverage for stop prediction, stale velocity fallback, path-projected virtual stops, terminal slow lock, independent bounded position/final-yaw budgets, bounded final-settle jitter recovery, and goal-plane crossings inside versus outside final position hysteresis.",
+      "behavioral_scope": "tests only"
+    },
+    "runtime/g1pilot_ros/test/test_arrival_gate.py": {
+      "upstream_sha256": "2e92d2b24fd1d7f6850b55519dda663231ff94cc902452822531b07a5f4de4c3",
+      "local_sha256": "efd7db9bb403f90a9df105cf1f838baf1d824e415b35ba6b16924a46373e0702",
+      "reason": "Regression coverage for terminal position latch retention between the exit and hard-failure radii.",
       "behavioral_scope": "tests only"
     },
     "runtime/g1pilot_ros/test/test_turn_execution_gate.py": {
       "upstream_sha256": "16643fc50ad8c040e61eeea88253ab48c104c8e8900c6da97f36c695648db7c6",
-      "local_sha256": "c876db7eb10647ff79c583cd50e6a6179a9bc2636ec8f88654a67b9156faef81",
-      "reason": "Regression coverage for large zero-crossing overshoot stand-settle and short reverse correction in both ordinary and final-yaw turn profiles.",
+      "local_sha256": "ae5301dffa91465615b3cb2acdf84f571f4839a08b5510eb487cfd189826c2b4",
+      "reason": "Regression coverage for large zero-crossing stand-settle, one short reverse correction and a latched failure before a second reversal.",
       "behavioral_scope": "tests only"
     },
     "runtime/g1pilot_ros/g1pilot/operator_console.py": {
       "upstream_sha256": "1fa7bf3fc2d70095064197bd696c0b8ceb45b62de634eac2c2337a99e4800225",
       "local_sha256": "1d074c692167dba3445cb79731d357be46829bec7698a93a283d268af7972fa3",
-      "reason": "Replace the navigation developer's absolute /home/vla save/load directory with the scoped G1PILOT_SAVED_MAP_DIR environment contract.",
+      "reason": "Replace the navigation developer's absolute /home/lgj_4090 save/load directory with the scoped G1PILOT_SAVED_MAP_DIR environment contract.",
       "behavioral_scope": "operator map file chooser default directory only; mapping, localization, planning and motion algorithms are unchanged"
+    },
+    "runtime/g1pilot_ros/config/faster_lio_mid360_g1_nx.yaml": {
+      "upstream_sha256": "f76d9cfd8b6ba61dcf180f081c60008a43a96026bc7e8cbd672695b8fd23de3a",
+      "local_sha256": "419fda1157fd708c81b51a561e26f847901d81cb82d9b67c2650fe03af1beddc",
+      "reason": " 2026-09-09: bounded source-time and nonce/RTT validation; reject old or repeated pose/scan samples through final Token input, preserve manual review after localization jumps; reduce LIO preprocessing load."
     }
   }
 }

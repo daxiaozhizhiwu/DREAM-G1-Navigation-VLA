@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Fetch only into a dedicated cache. Existing files are retained and unzip -n
 # never overwrites a previously extracted asset.
-CACHE_ROOT="${DREAM_G1_ASSET_CACHE:-/home/dream/.cache/dream_g1_sim_assets}"
+CACHE_ROOT="${DREAM_G1_ASSET_CACHE:-/home/fq/.cache/dream_g1_sim_assets}"
 DATASET_DIR="$CACHE_ROOT/unitree_sim_isaaclab_usds"
 EXTRACT_DIR="$CACHE_ROOT/extracted"
 EXPECTED_COMMIT="394cf2448f8a9ed815c77c701a761f3d1ff1c8fb"

@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PYTHON="${DREAM_PYTHON:-/home/dream/miniforge3/envs/dream/bin/python}"
+PYTHON="${DREAM_PYTHON:-/home/fq/miniforge3/envs/dream/bin/python}"
 RUN_DIR="${G1_INCREMENTAL_RUN_DIR:?请设置正在运行的审核语义图增量目录 G1_INCREMENTAL_RUN_DIR}"
 BUNDLE="${G1_FIXED_COARSE_BUNDLE:-$ROOT/configs/demo/g1_reviewed_coarse_active.json}"
 KEEP_OUTS="${G1_SESSION_KEEPOUTS:-$ROOT/configs/navigation/g1_reviewed_session_keepouts.yaml}"

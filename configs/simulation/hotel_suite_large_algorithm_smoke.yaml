@@ -1,6 +1,6 @@
 experiment:
   name: hotel_suite_large_algorithm_smoke
-  output_root: /opt/DREAM/debug/simulated_experiment_smoke
+  output_root: /home/fq/BJHYZJ_FQ/DREAM/debug/simulated_experiment_smoke
 
 simulation:
   scene: hotel_suite_large

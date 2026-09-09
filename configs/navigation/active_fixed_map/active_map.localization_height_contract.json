@@ -1,6 +1,6 @@
 {
   "schema_version": "dream/g1-fixed-map-localization-height-contract/v1",
-  "map_yaml": "/opt/DREAM/configs/navigation/active_fixed_map/active_map.yaml",
+  "map_yaml": "/home/fq/BJHYZJ_FQ/DREAM/configs/navigation/active_fixed_map/active_map.yaml",
   "map_pgm_sha256": "796477878ed00c68a4c3c4b3543078ce25be01dc60c344d2a7c3c1dcc15994fe",
   "map_builder": {
     "algorithm": "DynamicOccupancyMap",
@@ -18,7 +18,7 @@
     "matching_height_m": [0.1, 1.6],
     "planar_x_equation": "p_local=R(yaw_odom+pi)^T*(p_world-t_odom)",
     "planar_y_equation": "same-stamp odom inversion; pi converts torso +X to physical chest-forward",
-    "configuration": "/opt/dream-workspace/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/src/g1_hybrid_localization/config/hybrid_2d_localization.yaml",
+    "configuration": "/home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/src/g1_hybrid_localization/config/hybrid_2d_localization.yaml",
     "configuration_sha256": "7faf68e7a4b29f907aebe4ee1bec06af28e610e788fc9dec54917ceb545a613e"
   },
   "live_audit_2026_08_17": {

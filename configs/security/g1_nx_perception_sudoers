@@ -1,0 +1,7 @@
+# Managed by DREAM for the read-only/sensor-only LiDAR lifecycle wrapper.
+# This does not grant arbitrary docker, shell, controller, or motion commands.
+dev ALL=(root) NOPASSWD: /usr/bin/bash /home/dev/g1_lidar_mapping_docker.sh start
+dev ALL=(root) NOPASSWD: /usr/bin/bash /home/dev/g1_lidar_mapping_docker.sh stop
+dev ALL=(root) NOPASSWD: /usr/bin/bash /home/dev/g1_lidar_mapping_docker.sh restart
+dev ALL=(root) NOPASSWD: /usr/bin/bash /home/dev/g1_lidar_mapping_docker.sh status
+dev ALL=(root) NOPASSWD: /usr/bin/bash /home/dev/g1_lidar_mapping_docker.sh logs

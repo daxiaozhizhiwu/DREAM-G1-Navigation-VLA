@@ -4213,8 +4213,8 @@ def parse_args() -> argparse.Namespace:
         default="ram_grounded_sam2",
         choices=["grounded_sam2", "ram_grounded_sam2", "qwen_grounded_sam2"],
     )
-    parser.add_argument("--dovsg-root", default="/opt/dream-workspace/dovsg/DovSG")
-    parser.add_argument("--ram-checkpoint", default="/opt/dream-workspace/dovsg/DovSG/checkpoints/recognize_anything/ram_swin_large_14m.pth")
+    parser.add_argument("--dovsg-root", default="/home/fq/BJHYZJ_FQ/dovsg/DovSG")
+    parser.add_argument("--ram-checkpoint", default="/home/fq/BJHYZJ_FQ/dovsg/DovSG/checkpoints/recognize_anything/ram_swin_large_14m.pth")
     parser.add_argument("--ram-bert", default="bert-base-uncased")
     parser.add_argument("--siglip-version", default="base", choices=["base", "so400m"])
     parser.add_argument("--max-ram-classes", type=int, default=80)

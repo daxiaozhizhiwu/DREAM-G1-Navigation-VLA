@@ -1,0 +1,9 @@
+交付名称: G1建图导航交接包_20260813
+打包时间: 2026-08-13T18:49:19+08:00
+开发源: /home/lgj_4090/文档/sonic_wbc/GR00T-WholeBodyControl
+开发源 Git HEAD: 52dc8d4e2a817cad58fc3d10ee71175bb0928f1b
+运行时源: /home/lgj_4090/文档/sonic_wbc/g1-navigation-runtime
+ROS 2: Humble
+默认 ROS_DOMAIN_ID: 50
+默认 NX: dev@192.168.0.240
+注意: 交付包不含 NX SONIC 模型/二进制、Docker 镜像、日志或已建地图。

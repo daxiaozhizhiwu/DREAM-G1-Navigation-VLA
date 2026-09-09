@@ -33,11 +33,11 @@ def git_head(path: Path) -> str | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--workspace", type=Path, default=Path("/home/dream/isaac_ros_ws"))
+    parser.add_argument("--workspace", type=Path, default=Path("/home/fq/isaac_ros_ws"))
     parser.add_argument(
         "--messages-workspace",
         type=Path,
-        default=Path("/home/dream/isaac_ros_nvblox_msgs_ws"),
+        default=Path("/home/fq/isaac_ros_nvblox_msgs_ws"),
     )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

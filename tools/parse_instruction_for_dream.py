@@ -30,18 +30,18 @@ from typing import Any
 
 
 DEFAULT_OUTPUT_DIR = (
-    "/opt/DREAM/debug/service_side/"
+    "/home/fq/BJHYZJ_FQ/DREAM/debug/service_side/"
     "instruction_parsing"
 )
 DEFAULT_SCENE_MAP = (
-    "/opt/DREAM/debug/service_side/"
+    "/home/fq/BJHYZJ_FQ/DREAM/debug/service_side/"
     "office_colmap_retry_mapping_full/semantic_map.pkl"
 )
 DEFAULT_SCENE_OUTPUT_DIR = (
-    "/opt/DREAM/debug/service_side/"
+    "/home/fq/BJHYZJ_FQ/DREAM/debug/service_side/"
     "office_colmap_retry_mapping_full/visualization/instruction_execution"
 )
-DEFAULT_API_KEY_FILE = "/opt/DREAM/.secrets/llm_api_key"
+DEFAULT_API_KEY_FILE = "/home/fq/BJHYZJ_FQ/DREAM/.secrets/llm_api_key"
 
 HARDCODED_LLM_API_KEY = ""
 

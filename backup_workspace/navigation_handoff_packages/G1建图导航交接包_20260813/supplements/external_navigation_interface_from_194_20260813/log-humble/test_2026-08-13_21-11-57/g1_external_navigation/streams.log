@@ -1,0 +1,13 @@
+[0.113s] Invoking command in '/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/supplements/external_navigation_interface_from_194_20260813': CONDA_PROMPT_MODIFIER=(base) PYTEST_ADDOPTS=--tb=short --junit-xml=/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/supplements/external_navigation_interface_from_194_20260813/build-humble/g1_external_navigation/pytest.xml --junit-prefix=g1_external_navigation -o cache_dir=/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/supplements/external_navigation_interface_from_194_20260813/build-humble/g1_external_navigation/.pytest_cache PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -m pytest
+[0.278s] ============================= test session starts ==============================
+[0.278s] platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+[0.278s] cachedir: build-humble/g1_external_navigation/.pytest_cache
+[0.278s] rootdir: /home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/supplements/external_navigation_interface_from_194_20260813
+[0.278s] plugins: ament-pep257-0.12.15, launch-testing-ros-0.19.13, ament-xmllint-0.12.15, ament-copyright-0.12.15, ament-lint-0.12.15, launch-testing-1.0.14, ament-flake8-0.12.15, cov-3.0.0, colcon-core-0.21.0
+[0.279s] collected 7 items
+[0.279s] 
+[0.283s] test/test_validation.py .......                                          [100%]
+[0.283s] 
+[0.283s] - generated xml file: /home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/supplements/external_navigation_interface_from_194_20260813/build-humble/g1_external_navigation/pytest.xml -
+[0.283s] ============================== 7 passed in 0.03s ===============================
+[0.304s] Invoked command in '/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/supplements/external_navigation_interface_from_194_20260813' returned '0': CONDA_PROMPT_MODIFIER=(base) PYTEST_ADDOPTS=--tb=short --junit-xml=/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/supplements/external_navigation_interface_from_194_20260813/build-humble/g1_external_navigation/pytest.xml --junit-prefix=g1_external_navigation -o cache_dir=/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/supplements/external_navigation_interface_from_194_20260813/build-humble/g1_external_navigation/.pytest_cache PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -m pytest

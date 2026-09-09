@@ -12,7 +12,7 @@ STAMP="$(date +%Y%m%d_%H%M%S)"
 OUTPUT_DIR="${OUTPUT_DIR:-$ROOT/debug/g1_fixed_map_relocalization_only_$STAMP}"
 SEMANTIC_DIR="$OUTPUT_DIR/semantic/$(basename "$OUTPUT_DIR")"
 FIXED_MAP_PGM="$(
-  /home/dream/miniforge3/envs/dream/bin/python - "$G1_FIXED_NAVIGATION_MAP_YAML" <<'PY'
+  /home/fq/miniforge3/envs/dream/bin/python - "$G1_FIXED_NAVIGATION_MAP_YAML" <<'PY'
 from pathlib import Path
 import sys, yaml
 p=Path(sys.argv[1]).expanduser().resolve()

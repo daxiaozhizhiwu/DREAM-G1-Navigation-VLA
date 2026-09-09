@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ACTION="${1:-status}"
-ROOT="${S2_DREAM_ROOT:-/opt/DREAM}"
+ROOT="${S2_DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
 INTERFACE="${S2_NETWORK_INTERFACE:-eno1}"
 HOST_CIDR="${S2_HOST_CIDR:-192.168.127.100/24}"
 CONTROLLER_IP="${S2_CONTROLLER_IP:-192.168.127.10}"
@@ -23,7 +23,7 @@ HTTP_PID="${PID_DIR}/http.pid"
 setup_ros() {
   set +u
   source /opt/ros/humble/setup.bash
-  [[ -f /opt/dream-workspace/livox_ws/install/setup.bash ]] && source /opt/dream-workspace/livox_ws/install/setup.bash
+  [[ -f /home/fq/BJHYZJ_FQ/livox_ws/install/setup.bash ]] && source /home/fq/BJHYZJ_FQ/livox_ws/install/setup.bash
   set -u
   export ROS_DOMAIN_ID="$DOMAIN_ID"
   export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp

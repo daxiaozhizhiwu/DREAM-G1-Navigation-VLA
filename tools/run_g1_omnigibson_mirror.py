@@ -62,7 +62,7 @@ from dream.twin.scene_evidence import (  # noqa: E402
 
 
 DEFAULT_G1_USD = Path(
-    "/home/dream/.cache/dream_g1_sim_assets/extracted/assets/robots/"
+    "/home/fq/.cache/dream_g1_sim_assets/extracted/assets/robots/"
     "g1-29dof_wholebody_dex3/g1_29dof_with_dex3_rev_1_0.usd"
 )
 

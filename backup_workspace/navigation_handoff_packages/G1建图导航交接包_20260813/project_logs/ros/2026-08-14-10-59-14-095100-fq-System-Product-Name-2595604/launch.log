@@ -1,0 +1,16 @@
+1786676354.0954757 [INFO] [launch]: All log files can be found below /home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/project_logs/ros/2026-08-14-10-59-14-095100-fq-System-Product-Name-2595604
+1786676354.0955482 [INFO] [launch]: Default logging verbosity is set to INFO
+1786676354.1744263 [INFO] [g1_sensor_bridge-1]: process started with pid [2595715]
+1786676354.1745179 [INFO] [robot_state_publisher-2]: process started with pid [2595717]
+1786676354.1745505 [INFO] [operator_console-3]: process started with pid [2595719]
+1786676354.1745753 [INFO] [rviz2-4]: process started with pid [2595721]
+1786676953.4968491 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1786676953.6291842 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 2595717]
+1786676953.6549022 [INFO] [g1_sensor_bridge-1]: process has finished cleanly [pid 2595715]
+1786676953.7378926 [INFO] [rviz2-4]: process has finished cleanly [pid 2595721]
+1786676958.5029063 [ERROR] [operator_console-3]: process[operator_console-3] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1786676958.5033371 [INFO] [operator_console-3]: sending signal 'SIGTERM' to process[operator_console-3]
+1786676963.5044525 [ERROR] [operator_console-3]: process[operator_console-3] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1786676963.5053208 [INFO] [operator_console-3]: sending signal 'SIGKILL' to process[operator_console-3]
+1786676963.5181086 [ERROR] [operator_console-3]: process has died [pid 2595719, exit code -9, cmd '/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros/install-humble/g1pilot/lib/g1pilot/operator_console --profile real --raw-map-topic /g1_lidar_slam/map_nav --active-map-topic /g1pilot/navigation_map --ros-args -r __node:=operator_console'].
+1786676963.5184329 [INFO] [launch.user]: Operator console exited; shutting down the complete G1Pilot terminal 2 stack.

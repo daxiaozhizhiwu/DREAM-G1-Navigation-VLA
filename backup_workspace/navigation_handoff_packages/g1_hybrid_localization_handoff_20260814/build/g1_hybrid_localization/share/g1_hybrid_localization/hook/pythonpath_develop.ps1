@@ -1,0 +1,3 @@
+# generated from colcon_powershell/shell/template/hook_prepend_value.ps1.em
+
+colcon_prepend_unique_value PYTHONPATH "$env:COLCON_CURRENT_PREFIX//home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/build/g1_hybrid_localization"

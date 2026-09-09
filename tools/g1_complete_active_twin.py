@@ -92,7 +92,7 @@ class CompleteActiveTwin(CompleteShadowTwin):
         if frozen_bundle is not None:
             verification = subprocess.run(
                 [
-                    "/home/dream/miniforge3/envs/dream/bin/python",
+                    "/home/fq/miniforge3/envs/dream/bin/python",
                     str(ROOT / "tools" / "verify_g1_frozen_coarse_bundle.py"),
                     "--bundle",
                     str(frozen_bundle),

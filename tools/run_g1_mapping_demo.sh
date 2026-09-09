@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -eo pipefail
 
-ROOT=/opt/DREAM
-source /home/dream/miniforge3/etc/profile.d/conda.sh
+ROOT=/home/fq/BJHYZJ_FQ/DREAM
+source /home/fq/miniforge3/etc/profile.d/conda.sh
 conda activate dream_det
 source /opt/ros/humble/setup.bash
 source /tmp/g1_dream_last_run.env

@@ -28,7 +28,7 @@ if str(SRC) not in sys.path:
 from dream.twin.pose_validation_demo import create_registration_meshes  # noqa: E402
 
 
-DEFAULT_FOUNDATIONPOSE_ROOT = Path("/home/dream/.cache/dream_pose_validation/FoundationPose")
+DEFAULT_FOUNDATIONPOSE_ROOT = Path("/home/fq/.cache/dream_pose_validation/FoundationPose")
 
 
 @dataclass
@@ -425,9 +425,9 @@ def main() -> int:
     dream_python = str(Path(dream_environment["CONDA_PREFIX"]) / "bin/python")
     isaac_python = str(Path(isaac_environment["CONDA_PREFIX"]) / "bin/python")
     foundationpose_python = str(Path(fp_environment["CONDA_PREFIX"]) / "bin/python")
-    source_appdata = Path("/home/dream/.cache/dream_pose_validation/omnigibson_source_appdata")
+    source_appdata = Path("/home/fq/.cache/dream_pose_validation/omnigibson_source_appdata")
     source_appdata.mkdir(parents=True, exist_ok=True)
-    shared_global_appdata = Path("/home/dream/BEHAVIOR-1K/OmniGibson/appdata/global")
+    shared_global_appdata = Path("/home/fq/BEHAVIOR-1K/OmniGibson/appdata/global")
     if not shared_global_appdata.is_dir():
         raise FileNotFoundError(shared_global_appdata)
     source_global = source_appdata / "global"

@@ -1,7 +1,7 @@
 {
   "schema_version": "dream/g1-usd-asset/v1",
   "model": "Unitree G1 29-DOF whole-body with dual Dex3",
-  "usd_path": "/home/dream/.cache/dream_g1_sim_assets/extracted/assets/robots/g1-29dof_wholebody_dex3/g1_29dof_with_dex3_rev_1_0.usd",
+  "usd_path": "/home/fq/.cache/dream_g1_sim_assets/extracted/assets/robots/g1-29dof_wholebody_dex3/g1_29dof_with_dex3_rev_1_0.usd",
   "usd_sha256": "01677e6ab1d321e72533dc42393500c17655584d7f272b328857ab5080ef7c98",
   "asset_repository": "https://huggingface.co/datasets/unitreerobotics/unitree_sim_isaaclab_usds",
   "asset_repository_commit": "394cf2448f8a9ed815c77c701a761f3d1ff1c8fb",

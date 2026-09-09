@@ -86,7 +86,7 @@ if [[ "${G1_REUSE_NAVIGATION_TERMINAL1:-0}" == 1 ]]; then
 fi
 echo "[session-local-table] 监控终端先执行：source $SESSION_ENV"
 
-/home/dream/miniforge3/envs/dream/bin/python - "$SEMANTIC_DIR" "$STATIC_GOAL" <<'PY' &
+/home/fq/miniforge3/envs/dream/bin/python - "$SEMANTIC_DIR" "$STATIC_GOAL" <<'PY' &
 import json
 import os
 import sys
@@ -255,4 +255,4 @@ cleanup_goal_writer
 trap - EXIT INT TERM
 
 echo "[session-local-table] 运行结束。执行以下命令验收："
-echo "/home/dream/miniforge3/envs/dream/bin/python tools/verify_g1_session_local_table_fine_twin.py --run-dir '$OUTPUT_DIR'"
+echo "/home/fq/miniforge3/envs/dream/bin/python tools/verify_g1_session_local_table_fine_twin.py --run-dir '$OUTPUT_DIR'"

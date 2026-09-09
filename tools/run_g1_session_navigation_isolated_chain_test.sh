@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PYTHON="${DREAM_PYTHON:-/home/dream/miniforge3/envs/dream/bin/python}"
+PYTHON="${DREAM_PYTHON:-/home/fq/miniforge3/envs/dream/bin/python}"
 OUT="${OUTPUT_DIR:-$ROOT/debug/g1_session_navigation_isolated_$(date +%Y%m%d_%H%M%S)}"
 DOMAIN="${ROS_DOMAIN_ID:-219}"
 

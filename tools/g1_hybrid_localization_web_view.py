@@ -141,6 +141,10 @@ def parse_args() -> argparse.Namespace:
         "--navigation-motion-mode-topic",
         default="/g1pilot/navigation_motion_mode",
     )
+    parser.add_argument(
+        "--navigation-arrival-profile-topic",
+        default="/g1pilot/navigation_arrival_profile",
+    )
     parser.add_argument("--no-progress-timeout-sec", type=float, default=10.0)
     parser.add_argument(
         "--terminal-adjustment-no-progress-timeout-sec",
@@ -182,6 +186,9 @@ def parse_args() -> argparse.Namespace:
         "--lateral-no-progress-timeout-sec", type=float, default=45.0
     )
     parser.add_argument("--goal-yaw-tolerance-deg", type=float, default=15.0)
+    parser.add_argument(
+        "--table2-goal-yaw-tolerance-deg", type=float, default=8.0
+    )
     parser.add_argument(
         "--localization-input-freshness-sec", type=float, default=0.50,
         help="maximum accepted age for localization pose/odom/cloud inputs",
@@ -795,6 +802,10 @@ class LocalizationView(Node):
         self.amcl_covariance: list[float] | None = None
         self.amcl_pose_time = 0.0
         self.accepted_pose_time = 0.0
+        self.accepted_pose_stamp = None
+        self.status_received_monotonic = 0.0
+        self.last_pose_jump_event = 0.0
+        self.require_source_timing = os.environ.get("G1_SOURCE_TIMING_REQUIRED") == "1"
         self.walked_path_segments: list[list[tuple[float, float, float]]] = []
         self.walked_path_total_distance_m = 0.0
         self.walked_path_last_time = 0.0
@@ -887,6 +898,11 @@ class LocalizationView(Node):
             )
         if not 0.0 < args.goal_yaw_tolerance_deg <= 45.0:
             raise ValueError("goal yaw tolerance must be in (0, 45] degrees")
+        if not 0.0 < args.table2_goal_yaw_tolerance_deg <= args.goal_yaw_tolerance_deg:
+            raise ValueError(
+                "table2 goal yaw tolerance must be positive and no greater "
+                "than the default goal yaw tolerance"
+            )
         if not 0.0 < args.gateway_ready_wait_sec <= 15.0:
             raise ValueError("gateway-ready wait must be within (0, 15] seconds")
         if not 0.5 <= args.relay_transition_settle_sec <= 10.0:
@@ -988,6 +1004,7 @@ class LocalizationView(Node):
         self.operator_goal_pub = None
         self.cancel_pub = None
         self.navigation_motion_mode_pub = None
+        self.navigation_arrival_profile_pub = None
         if args.operator_control:
             self.operator_enable_pub = self.create_publisher(
                 Bool, args.operator_enable_topic, reliable
@@ -1001,6 +1018,9 @@ class LocalizationView(Node):
             self.cancel_pub = self.create_publisher(Bool, args.cancel_topic, reliable)
             self.navigation_motion_mode_pub = self.create_publisher(
                 String, args.navigation_motion_mode_topic, reliable
+            )
+            self.navigation_arrival_profile_pub = self.create_publisher(
+                String, args.navigation_arrival_profile_topic, reliable
             )
             self.create_subscription(
                 Bool, args.gateway_ready_topic, self.on_gateway_ready, transient
@@ -2010,7 +2030,16 @@ class LocalizationView(Node):
             self.goal_last_progress_time = now
 
     def on_pose(self, message: PoseWithCovarianceStamped) -> None:
+        stamp = message.header.stamp.sec * 1000000000 + message.header.stamp.nanosec
+        previous = getattr(self, "accepted_pose_stamp", None)
+        if stamp <= 0 or (previous is not None and stamp <= previous):
+            return
         now = time.monotonic()
+        if getattr(self, "require_source_timing", False):
+            from g1_source_timing import sample_is_fresh
+            if not sample_is_fresh(self.status.get("source_timing", {}), stamp * 1e-9, now):
+                return
+        self.accepted_pose_stamp = stamp
         with self.lock:
             self.accepted_pose = (
                 float(message.pose.pose.position.x),
@@ -2053,6 +2082,7 @@ class LocalizationView(Node):
         if isinstance(value, dict):
             with self.lock:
                 self.status = value
+                self.status_received_monotonic = time.monotonic()
 
     def on_gateway_ready(self, message: Bool) -> None:
         with self.lock:
@@ -2066,6 +2096,16 @@ class LocalizationView(Node):
         if isinstance(value, dict):
             with self.lock:
                 self.gateway_status = value
+                jump = value.get("pose_jump_wall_time", 0.0)
+                new_jump = (isinstance(jump, (float, int)) and math.isfinite(jump)
+                            and jump > getattr(self, "last_pose_jump_event", 0.0))
+                if new_jump:
+                    self.last_pose_jump_event = jump
+            if new_jump:
+                self.lock_navigation()
+                with self.lock:
+                    self.navigation_task_state = "localization_jump_review_required"
+                    self.navigation_abort_reason = "global localization jumped; recheck pose and Approve"
 
     def on_token_adapter_status(self, message: String) -> None:
         try:
@@ -2115,11 +2155,25 @@ class LocalizationView(Node):
                 self.goal_in_flight = False
                 self.goal_position_reached = True
                 self.goal_final_yaw_error_deg = yaw_error_deg
+                arrival_target_id = str(
+                    (self.shadow_plan or {}).get("reviewed_object_id")
+                    or (self.shadow_plan or {}).get("agent_target_id")
+                    or ""
+                )
+                yaw_tolerance_deg = (
+                    getattr(
+                        self.args,
+                        "table2_goal_yaw_tolerance_deg",
+                        self.args.goal_yaw_tolerance_deg,
+                    )
+                    if arrival_target_id == "table_2"
+                    else self.args.goal_yaw_tolerance_deg
+                )
                 pose_complete = bool(
                     not orientation_required
                     or (
                         yaw_error_deg is not None
-                        and yaw_error_deg <= self.args.goal_yaw_tolerance_deg
+                        and yaw_error_deg <= yaw_tolerance_deg
                     )
                 )
                 self.goal_reached = pose_complete
@@ -2139,7 +2193,7 @@ class LocalizationView(Node):
                     else (
                         f"position reached but final yaw error "
                         f"{yaw_error_text} exceeds "
-                        f"{self.args.goal_yaw_tolerance_deg:.1f} deg"
+                        f"{yaw_tolerance_deg:.1f} deg"
                     )
                 )
                 self.navigation_armed = False
@@ -2147,6 +2201,9 @@ class LocalizationView(Node):
                     self.shadow_plan["goal_position_reached"] = True
                     self.shadow_plan["goal_reached"] = pose_complete
                     self.shadow_plan["final_yaw_error_deg"] = yaw_error_deg
+                    self.shadow_plan["applied_goal_yaw_tolerance_deg"] = (
+                        yaw_tolerance_deg
+                    )
                     self.shadow_plan["goal_reached_wall_time"] = (
                         self.goal_reached_wall_time
                     )
@@ -2228,6 +2285,11 @@ class LocalizationView(Node):
         motion_mode_pub = getattr(self, "navigation_motion_mode_pub", None)
         if motion_mode_pub is not None:
             motion_mode_pub.publish(String(data="forward_path"))
+        arrival_profile_pub = getattr(
+            self, "navigation_arrival_profile_pub", None
+        )
+        if arrival_profile_pub is not None:
+            arrival_profile_pub.publish(String(data="default"))
         self.get_logger().info(
             "Goal reached; navigation disarmed and the completed path cleared."
         )
@@ -2653,6 +2715,11 @@ class LocalizationView(Node):
                 if not self.accepted_pose_time
                 else time.monotonic() - self.accepted_pose_time
             )
+        if getattr(self, "require_source_timing", False):
+            from g1_source_timing import sample_is_fresh
+            stamp = getattr(self, "accepted_pose_stamp", None)
+            if stamp is None or not sample_is_fresh(status.get("source_timing", {}), stamp * 1e-9, time.monotonic()):
+                return False, "source acquisition time or validated timing report is stale"
         if status.get("initialized") is not True:
             return False, "localization is not committed"
         if status.get("failed_gates"):
@@ -2898,12 +2965,21 @@ class LocalizationView(Node):
             plan = self.plan_reviewed_queue_goal(index)
         else:
             goal = tuple(float(value) for value in task["goal_xyt"])
+            preserved_metadata = {
+                key: value
+                for key, value in previous_plan.items()
+                if key.startswith("agent_")
+                or key in {"motion_mode", "inspection_required"}
+            }
             plan = self._plan_world_goal(
                 goal,
                 require_final_orientation=bool(
                     previous_plan.get("final_orientation_required")
                 ),
-                metadata={"recovered_interrupted_goal": True},
+                metadata={
+                    **preserved_metadata,
+                    "recovered_interrupted_goal": True,
+                },
             )
         with self.lock:
             self.interrupted_navigation_task = None
@@ -3388,6 +3464,21 @@ class LocalizationView(Node):
             if plan.get("reviewed_queue"):
                 self.reviewed_queue_state = "navigating"
         motion_mode = str(plan.get("motion_mode") or "forward_path")
+        target_id = str(
+            plan.get("reviewed_object_id")
+            or plan.get("agent_target_id")
+            or ""
+        )
+        arrival_profile = (
+            "precision_table2" if target_id == "table_2" else "default"
+        )
+        plan["arrival_profile"] = arrival_profile
+        arrival_profile_pub = getattr(
+            self, "navigation_arrival_profile_pub", None
+        )
+        if arrival_profile_pub is not None:
+            for _ in range(3):
+                arrival_profile_pub.publish(String(data=arrival_profile))
         motion_mode_pub = getattr(self, "navigation_motion_mode_pub", None)
         if motion_mode_pub is not None:
             for _ in range(3):
@@ -4123,6 +4214,8 @@ class LocalizationView(Node):
             cells = np.asarray(self.map["cells"]).copy()
             status = dict(self.status)
             accepted = self.accepted_pose
+            accepted_fresh = (self.accepted_pose_time > 0 and time.monotonic() - self.accepted_pose_time <= 0.5
+                              and (not getattr(self, "require_source_timing", False) or self.source_timing_is_fresh()))
             amcl_fresh = bool(
                 self.amcl_pose is not None
                 and time.monotonic() - self.amcl_pose_time <= 1.0
@@ -4204,7 +4297,7 @@ class LocalizationView(Node):
         # A volatile accepted-cloud sample can outlive a restarted localizer
         # inside this viewer. Never draw it green while the current status is
         # uncommitted; otherwise an old success visually masks a fresh reject.
-        if status.get("initialized") is True:
+        if status.get("initialized") is True and accepted_fresh:
             draw_cloud(matching_points, matching_frame, (40, 210, 60))
 
         map_view = image[header_height:]
@@ -4325,9 +4418,10 @@ class LocalizationView(Node):
                 "ROBOT GLOBAL INFLATION",
                 scale,
             )
-            self.draw_pose(map_view, accepted, (40, 210, 60), "ACCEPTED", scale)
+            self.draw_pose(map_view, accepted, (40, 210, 60) if accepted_fresh else (0, 120, 255),
+                           "ACCEPTED" if accepted_fresh else "STALE - NOT LIVE", scale)
 
-        state = "ACCEPTED" if status.get("initialized") is True else "UNCOMMITTED"
+        state = ("ACCEPTED" if accepted_fresh else "STALE") if status.get("initialized") is True else "UNCOMMITTED"
         state_color = (40, 210, 60) if state == "ACCEPTED" else (0, 145, 255)
         cv2.putText(image, f"HYBRID 2-D LOCALIZATION: {state} [{self.args.view_label}]", (20, 38), cv2.FONT_HERSHEY_SIMPLEX, 0.78, state_color, 2, cv2.LINE_AA)
         metrics = (
@@ -4484,12 +4578,19 @@ class LocalizationView(Node):
             walked_temporary, self.output_dir / "walked_path_latest.json"
         )
 
+    def source_timing_is_fresh(self):
+        from g1_source_timing import status_is_fresh
+        return status_is_fresh(self.status.get("source_timing", {}), time.monotonic())
+
     def snapshot(self) -> tuple[bytes, dict[str, Any]]:
         with self.lock:
             return self.latest_png, {
                 "updated_wall_time": self.updated_wall_time,
                 "status": self.status,
                 "accepted_pose": self.accepted_pose,
+                "accepted_pose_age_sec": None if not self.accepted_pose_time else time.monotonic() - self.accepted_pose_time,
+                "status_receipt_age_sec": None if not self.status_received_monotonic else time.monotonic() - self.status_received_monotonic,
+                "source_timing_fresh": self.source_timing_is_fresh(),
                 "amcl_pose": self.amcl_pose,
                 "amcl_covariance": self.amcl_covariance,
                 "map_sha256": self.map["pgm_sha256"],
@@ -4708,6 +4809,7 @@ button:hover{background:#eaf3ff}
 <div id='goal-status'>导航任务：尚未开始</div>
 <div id='queue-status'>审核任务队列：等待定位批准</div>
 <div id='inspection-status'>细检门：等待导航到达；细检期间导航保持锁定</div>
+<div id='source-timing-status' style='font-size:20px;padding:10px'>等待传感器采集时间检查</div>
 <div id='recovery-status'>定位恢复：正常</div>
 <div id='vla-status'>VLA对接：默认关闭</div>
 <img id='frame' src='/frame.png' style='width:100%;height:auto;border:1px solid #888;cursor:crosshair'>
@@ -4761,7 +4863,7 @@ f.addEventListener('click', async e => {
     position=null;f.style.outline='none';
     return;
   }
-  if(position===null){position=p;state.textContent='Position recorded. Live image paused. Now click the facing direction.';f.style.outline='3px solid #e0a020';return;}
+  if(position===null){position=p;state.textContent='Position recorded. Live image continues updating. Now click the facing direction.';f.style.outline='3px solid #e0a020';return;}
   try{
     const response=await fetch('/set-initial-pose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({position_px:position,direction_px:p})});
     const result=await response.json();
@@ -4769,17 +4871,29 @@ f.addEventListener('click', async e => {
   }catch(error){state.textContent=`Failed: ${error}`}
   position=null;f.style.outline='none';f.src='/frame.png?t='+Date.now();
 });
-setInterval(()=>{if(position===null)f.src='/frame.png?t='+Date.now()},500);
+let framePending=false;
+f.addEventListener('load',()=>{framePending=false;});
+f.addEventListener('error',()=>{framePending=false;});
+setInterval(()=>{if(!framePending){framePending=true;f.src='/frame.png?t='+Date.now()}},500);
+let statusRequestPending=false;
 async function refreshSystemStatus(){
+  if(statusRequestPending)return;
+  statusRequestPending=true;
   try{
-    const payload=await (await fetch('/status.json?t='+Date.now())).json(), s=payload.status||{}, failed=s.failed_gates||[];
+    const payload=await (await fetch('/status.json?t='+Date.now(),{signal:AbortSignal.timeout(2000)})).json(), s=payload.status||{}, failed=s.failed_gates||[];
+    const timing=s.source_timing||{}, timingAge=Number(s.source_timing_receipt_age_sec);
+    const timingOk=payload.source_timing_fresh===true && payload.status_receipt_age_sec!==null && Number(payload.status_receipt_age_sec)<=0.5 && !(s.failed_gates||[]).includes('source_fresh');
+    const ageText=v=>typeof v==='number' && Number.isFinite(v)?v.toFixed(3)+' s':'无数据';
+    const timingEl=document.getElementById('source-timing-status');
+    timingEl.textContent=`传感器采集延迟：里程计 ${ageText(timing.odom_source_age_sec)} | 点云 ${ageText(timing.cloud_source_age_sec)} | 往返 ${ageText(timing.round_trip_sec)} | ${timingOk?'正常':'已过期或未就绪，导航禁止执行'}`;
+    timingEl.style.background=timingOk?'#e7f6ea':'#fde2e2';
     const task=payload.navigation_task_state||'idle', nav=payload.navigation_state||'UNKNOWN';
     const order=payload.reviewed_queue_order||[], qi=Number(payload.reviewed_queue_index||0), qs=payload.reviewed_queue_state||'disabled', completed=(payload.reviewed_queue_history||[]).map(x=>x.object_id).join(' → ');
     const ig=payload.inspection_gate_state||'disabled', ip=payload.inspection_pending_object_id||'', ih=payload.inspection_hold_status||{}, is=payload.inspection_status||{};
     const rs=payload.recovery_state||'disabled', ra=Number(payload.recovery_attempts||0), rm=Number(payload.recovery_maximum_attempts||0);
     const vs=payload.vla_handoff_state||'disabled', ve=payload.vla_failure_reason||'', vp=Boolean(payload.vla_navigation_port_ready), vn=Boolean(payload.vla_handoff_after_navigation_only);
     const ap=payload.accepted_pose||[], rv=payload.recorded_viewpoints||{};
-    currentPose.textContent=ap.length===3?`Current accepted pose\nx=${Number(ap[0]).toFixed(3)}  y=${Number(ap[1]).toFixed(3)}  yaw=${Number(ap[2]*180/Math.PI).toFixed(1)}°\nglobal inflation radius=${Number(payload.global_inflation_radius_m||0).toFixed(2)} m`:'Current accepted pose: unavailable';
+    currentPose.textContent=ap.length===3?`${timingOk && payload.accepted_pose_age_sec!==null && Number(payload.accepted_pose_age_sec)<=0.5?"当前位姿":"历史位姿（已过期）"}\nx=${Number(ap[0]).toFixed(3)}  y=${Number(ap[1]).toFixed(3)}  yaw=${Number(ap[2]*180/Math.PI).toFixed(1)}°\nglobal inflation radius=${Number(payload.global_inflation_radius_m||0).toFixed(2)} m`:'Current accepted pose: unavailable';
     const formatVp=(name)=>{const p=rv[name]||[];return p.length===3?`${name}: [${Number(p[0]).toFixed(3)}, ${Number(p[1]).toFixed(3)}, ${Number(p[2]*180/Math.PI).toFixed(1)}°]`:`${name}: unavailable`;};
     viewpointStatus.textContent=`${formatVp('table_2')}\n${formatVp('table_1')}\nrecording=${Boolean(payload.viewpoint_recording_enabled)}`;
     queueStatus.textContent=`审核队列：${order.join(' → ')||'disabled'} | 当前 ${Math.min(qi+1,order.length||1)}/${order.length||0} | 状态 ${qs} | 已完成 ${completed||'无'} | 实际行走 ${Number(payload.walked_path_total_distance_m||0).toFixed(2)} m`;
@@ -4819,7 +4933,8 @@ async function refreshSystemStatus(){
     else if(failed.length===1 && failed[0]==='motion_excitation'){
       systemStatus.style.color='#d06000';systemStatus.textContent=`GEOMETRY PASSED. ACTION REQUIRED: manually rotate 10-15 deg, stop briefly, then return. Observed yaw span=${Number(s.initial_odom_yaw_span_deg||0).toFixed(2)} deg; required >=8 deg.`;
     }else{systemStatus.style.color='#a04000';systemStatus.textContent=`UNCOMMITTED | failed_gates=${failed.join(', ')} | ${s.reason||'waiting'}`;}
-  }catch(error){systemStatus.style.color='#b00020';systemStatus.textContent='Status unavailable: '+error;}
+  }catch(error){systemStatus.style.color='#b00020';systemStatus.textContent='状态连接中断；地图位置为最后记录：'+error;const t=document.getElementById('source-timing-status');t.textContent='定位状态不可用，禁止据此执行';t.style.background='#fde2e2';}
+  finally{statusRequestPending=false;}
 }
 setInterval(refreshSystemStatus,1000);refreshSystemStatus();
 </script>

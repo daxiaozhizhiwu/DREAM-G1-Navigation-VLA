@@ -1,15 +1,15 @@
 schema_version: dream/navigation-map-inspection-viewpoints/v2
 frame_id: navigation_map
 bundle_id: g1_reviewed_coarse_20260814_mapnav153610_rev0003
-bundle_path: /opt/DREAM/configs/demo/g1_reviewed_coarse_20260814_mapnav153610_rev0003.json
+bundle_path: /home/fq/BJHYZJ_FQ/DREAM/configs/demo/g1_reviewed_coarse_20260814_mapnav153610_rev0003.json
 bundle_sha256: 26331f6dd5c8d2730145363b56abf23c7459be848c6c31130ea6475f1fb5d597
 navigation_map:
   map_id: sha256:4c63e0c29209
   content_sha256: 4c63e0c292094733d2c377ce3bba15b50d46fdb8b3ac6dd6d8bce9201cecb7c5
   frame_id: map
   frame_semantics: operator-approved LiDAR navigation OccupancyGrid
-  yaml: /opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_regions_v1.yaml
-  pgm: /opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_regions_v1.pgm
+  yaml: /home/fq/BJHYZJ_FQ/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_regions_v1.yaml
+  pgm: /home/fq/BJHYZJ_FQ/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_regions_v1.pgm
   resolution_m: 0.05000000074505806
   origin:
   - -8.10624335434946
@@ -19,7 +19,7 @@ navigation_map:
   negate: 0
   occupied_thresh: 0.65
   free_thresh: 0.196
-  g1map: /opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_regions_v1.g1map.json
+  g1map: /home/fq/BJHYZJ_FQ/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_regions_v1.g1map.json
   g1map_sha256: 4f8779aceda574bba5c1663449a8425cae46cf3b76819f0097699c7226f9fc89
   g1map_format: g1pilot-editable-map-v1
   g1map_anchor_pose:

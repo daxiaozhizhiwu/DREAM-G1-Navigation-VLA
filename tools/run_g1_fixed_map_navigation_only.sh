@@ -21,7 +21,7 @@ if [[ -e "$G1_FIXED_MAP_DISPATCH_FILE" ]]; then
   exit 2
 fi
 
-/home/dream/miniforge3/envs/dream/bin/python - "$RESULT" "$ALIGNED" "$RUNTIME" <<'PY'
+/home/fq/miniforge3/envs/dream/bin/python - "$RESULT" "$ALIGNED" "$RUNTIME" <<'PY'
 import json,os,sys,time
 from pathlib import Path
 rel=json.loads(Path(sys.argv[1]).read_text())

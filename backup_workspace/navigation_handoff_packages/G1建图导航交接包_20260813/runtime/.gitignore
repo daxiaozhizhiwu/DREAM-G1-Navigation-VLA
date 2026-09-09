@@ -1,0 +1,50 @@
+# ROS 2 / colcon output
+build/
+install/
+log/
+g1pilot_ros/build*/
+g1pilot_ros/install*/
+g1pilot_ros/log*/
+
+# Local Python environments and caches
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Runtime data: never commit robot logs, maps, bags, or generated engines
+logs/
+saved_maps/
+rosbags/
+*.bag
+*.db3
+*.mcap
+*.pcd
+*.ply
+*.trt
+*.engine
+
+# Model weights stay on the NX deployment host
+policy/
+checkpoints/
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Secrets and workstation state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+*~
+.DS_Store
+

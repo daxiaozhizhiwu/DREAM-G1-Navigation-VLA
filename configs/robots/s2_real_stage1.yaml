@@ -27,7 +27,7 @@ network:
   transparent_dual_nic_dds: false
 
 authority:
-  navigation_repository: /home/dream/nav2
+  navigation_repository: /home/fq/nav2
   navigation_git_commit: fbe0e4a7491de35552fab13fea1279d2db43822e
   navigation_owns:
     - mapping

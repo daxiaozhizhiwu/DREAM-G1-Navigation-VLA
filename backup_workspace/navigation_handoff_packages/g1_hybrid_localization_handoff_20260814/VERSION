@@ -1,0 +1,4 @@
+g1_hybrid_localization 1.0.0
+Build date: 2026-08-14
+ROS distribution: Humble
+Robot calibration: body_yaw_offset=pi, cloud_yaw_offset=0

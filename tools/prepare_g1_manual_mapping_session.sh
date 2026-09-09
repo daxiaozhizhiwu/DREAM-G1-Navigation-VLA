@@ -5,7 +5,7 @@ set -euo pipefail
 # The resulting environment is shared by the receiver, mapper, dashboard and
 # fine-inspection processes.
 
-ROOT="${DREAM_ROOT:-/opt/DREAM}"
+ROOT="${DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
 G1_HOST_IP="${G1_HOST_IP:-192.168.0.185}"
 G1_ROBOT_IP="${G1_ROBOT_IP:-192.168.0.240}"
 RUN_ID="${RUN_ID:-g1_manual_$(date +%Y%m%d_%H%M%S)}"

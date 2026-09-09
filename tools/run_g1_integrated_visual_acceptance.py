@@ -225,8 +225,8 @@ def main() -> int:
 
     environment = dict(os.environ)
     environment["OMNI_KIT_ACCEPT_EULA"] = environment.get("OMNI_KIT_ACCEPT_EULA", "YES")
-    environment.setdefault("OMNIGIBSON_DATA_PATH", "/home/dream/omnigibson_data")
-    rerun_exe = Path("/home/dream/miniforge3/envs/dream/bin/rerun")
+    environment.setdefault("OMNIGIBSON_DATA_PATH", "/home/fq/omnigibson_data")
+    rerun_exe = Path("/home/fq/miniforge3/envs/dream/bin/rerun")
     if not rerun_exe.is_file():
         raise FileNotFoundError(rerun_exe)
 

@@ -1,0 +1,33 @@
+{
+  "version": "g1/localization-latency-runtime/v1",
+  "files": [
+    {
+      "path": "DREAM/tools/g1_source_timing.py",
+      "sha256": "5e912ce14da1e3c819ac90673c54e2cf1e724e5a6484d03d0f6f5e8da4869356"
+    },
+    {
+      "path": "DREAM/tools/g1_lio_latest_input.py",
+      "sha256": "d704043a0b9f90507a3e0dc70cd0652b02fb549492342b5fa6bc349bb3ef115c"
+    },
+    {
+      "path": "DREAM/tools/g1_world_cloud_scan_bridge.py",
+      "sha256": "17724b8600cfa8d6902d4bc22b0ad18a27671e15a4b776682445fccc22eac677"
+    },
+    {
+      "path": "DREAM/tools/g1_lidar_mapping_docker.sh",
+      "sha256": "b1ba950535a46a818902917bb8a5f1f18b69f19dd33de877bd734625f07bb47d"
+    },
+    {
+      "path": "navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/src/g1_hybrid_localization/g1_hybrid_localization/hybrid_localizer.py",
+      "sha256": "425ae6f1bf2556a9b29fe450a028be5a85fdc905da366014221f79b4c9b4d7a7"
+    },
+    {
+      "path": "navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/src/g1_hybrid_localization/g1_hybrid_localization/scan_matcher.py",
+      "sha256": "cb610ef439880e4aec4689e0d7f2e7851c7ad9632bf065aa740814ca14ad5d4b"
+    },
+    {
+      "path": "navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/src/g1_hybrid_localization/config/fixed_map_human_reviewed_navigation_20260817.yaml",
+      "sha256": "f3a099a43f292f55cf62383ddd8f28e290eaf1f14f50978aa0f63cfb0c6dbf19"
+    }
+  ]
+}

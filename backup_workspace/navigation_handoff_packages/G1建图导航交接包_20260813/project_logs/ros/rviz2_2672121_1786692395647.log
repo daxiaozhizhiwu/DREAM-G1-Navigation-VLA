@@ -1,0 +1,15 @@
+[INFO] [1786692396.042154176] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1786692396.042203920] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1786692396.090076346] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1786692396.193937695] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1786692396.557387021] [rviz2]: Trying to create a map of size 256 x 258 using 1 swatches
+[INFO] [1786692537.586030771] [rviz2]: Trying to create a map of size 257 x 258 using 1 swatches
+[INFO] [1786692553.502415604] [rviz2]: Trying to create a map of size 257 x 262 using 1 swatches
+[INFO] [1786692555.738928537] [rviz2]: Trying to create a map of size 257 x 259 using 1 swatches
+[INFO] [1786692556.506273943] [rviz2]: Trying to create a map of size 260 x 259 using 1 swatches
+[INFO] [1786692557.563519531] [rviz2]: Trying to create a map of size 262 x 259 using 1 swatches
+[INFO] [1786692558.522128034] [rviz2]: Trying to create a map of size 262 x 258 using 1 swatches
+[INFO] [1786692567.527911938] [rviz2]: Trying to create a map of size 262 x 257 using 1 swatches
+[INFO] [1786692573.514571298] [rviz2]: Trying to create a map of size 262 x 256 using 1 swatches
+[INFO] [1786692576.495441989] [rviz2]: Trying to create a map of size 262 x 255 using 1 swatches
+[INFO] [1786692797.676710517] [rclcpp]: signal_handler(SIGINT/SIGTERM)

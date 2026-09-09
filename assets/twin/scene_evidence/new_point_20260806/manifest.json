@@ -1,0 +1,74 @@
+{
+  "collision_enabled": false,
+  "levels": [
+    {
+      "bounds": {
+        "maximum_m": [
+          16.49226188659668,
+          10.557954788208008,
+          2.9173200130462646
+        ],
+        "minimum_m": [
+          -14.459939956665039,
+          -9.669683456420898,
+          -0.6940082907676697
+        ]
+      },
+      "filtered_point_count": 828839,
+      "path": "/home/fq/BJHYZJ_FQ/DREAM/assets/twin/scene_evidence/new_point_20260806/map_evidence_voxel_0050mm.npz",
+      "render_point_count": 166295,
+      "source_path": "/home/fq/point_mesh/data/new_point.pcd",
+      "source_point_count": 828839,
+      "source_sha256": "6631067ccad832e4a522da45ff6d7abcb36263ad98087c2c0e98252111ad79f0",
+      "voxel_size_m": 0.05
+    },
+    {
+      "bounds": {
+        "maximum_m": [
+          16.48337745666504,
+          10.551070213317871,
+          2.9127306938171387
+        ],
+        "minimum_m": [
+          -14.452847480773926,
+          -9.669683456420898,
+          -0.6940082907676697
+        ]
+      },
+      "filtered_point_count": 828839,
+      "path": "/home/fq/BJHYZJ_FQ/DREAM/assets/twin/scene_evidence/new_point_20260806/map_evidence_voxel_0100mm.npz",
+      "render_point_count": 42903,
+      "source_path": "/home/fq/point_mesh/data/new_point.pcd",
+      "source_point_count": 828839,
+      "source_sha256": "6631067ccad832e4a522da45ff6d7abcb36263ad98087c2c0e98252111ad79f0",
+      "voxel_size_m": 0.1
+    },
+    {
+      "bounds": {
+        "maximum_m": [
+          16.48337745666504,
+          10.533318519592285,
+          2.8958868980407715
+        ],
+        "minimum_m": [
+          -14.452847480773926,
+          -9.669683456420898,
+          -0.6940082907676697
+        ]
+      },
+      "filtered_point_count": 828839,
+      "path": "/home/fq/BJHYZJ_FQ/DREAM/assets/twin/scene_evidence/new_point_20260806/map_evidence_voxel_0200mm.npz",
+      "render_point_count": 10690,
+      "source_path": "/home/fq/point_mesh/data/new_point.pcd",
+      "source_point_count": 828839,
+      "source_sha256": "6631067ccad832e4a522da45ff6d7abcb36263ad98087c2c0e98252111ad79f0",
+      "voxel_size_m": 0.2
+    }
+  ],
+  "schema_version": "dream/twin-scene-evidence-manifest/v1",
+  "source_pcd": "/home/fq/point_mesh/data/new_point.pcd",
+  "usage": {
+    "interactive_default": "/home/fq/BJHYZJ_FQ/DREAM/assets/twin/scene_evidence/new_point_20260806/map_evidence_voxel_0100mm.npz",
+    "note": "Point evidence is localization/render context only; semantic assets own physics collision."
+  }
+}

@@ -2,7 +2,7 @@ extends: benevolence_1_int_full_pipeline.yaml
 
 experiment:
   name: benevolence_1_int_adapter_smoke
-  output_root: /opt/DREAM/debug/simulated_experiment_smoke
+  output_root: /home/fq/BJHYZJ_FQ/DREAM/debug/simulated_experiment_smoke
 
 simulation:
   num_frames: 12

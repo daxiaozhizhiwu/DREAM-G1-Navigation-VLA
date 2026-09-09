@@ -1,0 +1,69 @@
+{
+  "schema_version": "dream/g1-local-navigation-runtime-patches/v1",
+  "upstream_package": "/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813",
+  "policy": "All files must match the upstream checksum manifest except exact audited overrides listed here.",
+  "approved_external_overrides": {
+    "supplements/external_navigation_interface_from_194_20260813/g1_external_navigation/gateway.py": {
+      "upstream_sha256": "bb4e2f6cec136159a66a1b01e0c5a84c99a9dfca9de2bd3fd0d05384c4a7db83",
+      "local_sha256": "2b2582e9a9b50a5a8b170b976c7b0466397700fe1f0eb1d4773e55c6aca9e4a4",
+      "reason": "Use a 0.65 entry threshold, 0.60 exit threshold and a bounded 0.75-second confidence-only loss debounce so a single walking-overlap dip cannot permanently cancel an otherwise fresh, jump-free localization.",
+      "behavioral_scope": "fixed-map localization confidence hysteresis only; stale pose/confidence, map/frame errors, covariance and pose-jump gates remain immediate fail-closed"
+    }
+  },
+  "approved_overrides": {
+    "runtime/g1pilot_ros/scripts/run_nx_perception.sh": {
+      "upstream_sha256": "a533afb1adc598dfced63f2898c7a397a6744e1e7edc5dda0e84f5e2a1bfb0c6",
+      "local_sha256": "e7863a5cdc85f0730f1b264f71da242b16659bce2ae6817384f023560e2bfae4",
+      "reason": "Broaden the compact body-cloud ROI, add a current-scan world-cloud relay, and permit an explicitly acknowledged already-stable navigation Token/POSE controller to coexist while perception starts.",
+      "behavioral_scope": "perception transport and an explicit preserve-control startup gate; mapping, planner algorithms and motion commands are unchanged"
+    },
+    "runtime/g1pilot_ros/scripts/run_token_navigation_adapter.sh": {
+      "upstream_sha256": "65d97cd223aaa9b6061d2d173885ae02c146093b5056bc4a84a391da4b950f3f",
+      "local_sha256": "1a1644685f36cd8dba023924a2c5df66570d04656833391b78ec5a4a71810ea7",
+      "reason": "Make the Token odometry subscription configurable while retaining /g1pilot/navigation_odom as the default; the local fixed-map workflow explicitly consumes the gateway-authoritative /lidar_odometry/pose_fixed stream.",
+      "behavioral_scope": "Token input odometry topic selection only; command topics, recorded primitives, feedback watchdog and motion limits are unchanged"
+    },
+    "runtime/gear_sonic/scripts/sonic_token_navigation_controller.py": {
+      "upstream_sha256": "c3240b067254590d86a867ba4a8e34e749ccd8712ca6b82ed5d77c03ef5fd2d8",
+      "local_sha256": "519b65f8307ae9d791a95f44a504c7beb99fe703960901533d17d8af9913c6e5",
+      "reason": "Keep shoulder straps attached through stage 2, repeatedly assert planner-IDLE until fresh pre-POSE g1_debug proves the NX control loop started despite PUB/SUB slow join, refuse the POSE transition if that feedback never arrives, require fresh post-POSE feedback, use reliable ROS navigation inputs, publish a Token-input readiness heartbeat, and convert a transient closed-loop feedback dropout into a latched software-E-stop recovery instead of terminating the complete adapter session.",
+      "behavioral_scope": "two-stage safety gating, feedback timing, ROS input observability and fail-closed recovery; recorded stand tokens and locomotion primitives are unchanged"
+    },
+    "runtime/g1pilot_ros/g1pilot/navigation/dijkstra_planner.py": {
+      "upstream_sha256": "ed8fbd1a494c18862c31892f4f9cb8417b79bba1901bd8ed3f11c9d70e21712d",
+      "local_sha256": "cb3fd08f10f365bf43063a5ef3a2d1c3c282dc939ca58200ba365625c811a50d",
+      "reason": "Publish an explicit empty completion path and add an audited obstacle-clearance cost field so valid routes prefer corridor centers; prevent shortcut/smoothing from returning to a wall-grazing line.",
+      "behavioral_scope": "global path selection and completion cleanup; the 0.15 m hard inflation, unknown-space rejection and occupancy threshold remain fail-closed"
+    },
+    "runtime/g1pilot_ros/g1pilot/navigation/nav2point.py": {
+      "upstream_sha256": "2a7e64761f78b9ac92f0b99c61968fac6141d9eaaff1420743072c1960b346aa",
+      "local_sha256": "c6aad5d8b230a4ca12fbd18d8080f31a36fd122330b9235b92a27715846f105a",
+      "reason": "Use bounded monotonic forward path projection, shorter lookahead, tighter waypoint tracking and slow Token motion when cross-track error is elevated; give position-only reviewed relay goals a separate 0.20 m trigger / 0.35 m final arrival gate with no final-yaw alignment.",
+      "behavioral_scope": "path tracking and position-only relay arrival; inspection-pose yaw, emergency obstacle stop, operator interlock, odometry freshness and localization gates remain unchanged"
+    },
+    "runtime/g1pilot_ros/launch/navigation_sonic.launch.py": {
+      "upstream_sha256": "d5ea048f3dc815054d14f33a4609e21aa30ee1dc7433b2b6146f301c25be4a94",
+      "local_sha256": "81ed5190832a91cc9e284d3488d390709f5c2273d2979189d1781c882b0ef027",
+      "reason": "Keep the operator-selected 0.15 m hard radius, add 0.50 m soft clearance preference, tighten Token path tracking, allow a bounded 15-second inspection final-yaw adjustment, and configure the reviewed relay position-only arrival band.",
+      "behavioral_scope": "fixed-map planning, tracking and relay arrival accuracy; unknown-space rejection, occupancy threshold, 0.45 m translation emergency stop and maximum speed remain unchanged"
+    },
+    "runtime/g1pilot_ros/test/test_dijkstra_start_recovery.py": {
+      "upstream_sha256": "e6c7a1fa6b63ba528203ec87343e4a8adde90d60db6cce1d5db9bb9a93c33b5d",
+      "local_sha256": "30511e6c3edeab59816c94b60fa25a45dddd6b855a6d1736c1734378af702075",
+      "reason": "Regression coverage for clearance-aware corridor-center routing and shortcut clearance.",
+      "behavioral_scope": "tests only"
+    },
+    "runtime/g1pilot_ros/test/test_nav2point_safety.py": {
+      "upstream_sha256": "9457a7dc6349ea449dce26ee495c510283c23a6dd51612dfc613e673e087ddee",
+      "local_sha256": "c565bd424cdd437b5bd0812ca2b17aba99a6628860a5982fdc304cc161d5e138",
+      "reason": "Regression coverage for monotonic forward path projection and yaw-free position-only relay arrival.",
+      "behavioral_scope": "tests only"
+    },
+    "runtime/g1pilot_ros/g1pilot/operator_console.py": {
+      "upstream_sha256": "1fa7bf3fc2d70095064197bd696c0b8ceb45b62de634eac2c2337a99e4800225",
+      "local_sha256": "1d074c692167dba3445cb79731d357be46829bec7698a93a283d268af7972fa3",
+      "reason": "Replace the navigation developer's absolute /home/lgj_4090 save/load directory with the scoped G1PILOT_SAVED_MAP_DIR environment contract.",
+      "behavioral_scope": "operator map file chooser default directory only; mapping, localization, planning and motion algorithms are unchanged"
+    }
+  }
+}

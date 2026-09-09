@@ -7,7 +7,7 @@
     2.2573946114355783
   ],
   "anchor_semantics": "authoritative_final_map_nav_pose_at_snapshot_save; metadata_reference_only_for_fixed-map auto-relocalization",
-  "source_run": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_105931",
+  "source_run": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_105931",
   "operator_reviewed": false,
   "map_edit_status": "operator_regions_applied_full_map_review_pending",
   "source_map_sha256": "2c8a576e5396a0a0a2d6ce87963890fbfd89077098f2a7e64fd5c1e6954a83a1",

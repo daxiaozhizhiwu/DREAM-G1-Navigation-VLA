@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PYTHON="${DREAM_PYTHON:-/home/dream/miniforge3/envs/dream/bin/python}"
+PYTHON="${DREAM_PYTHON:-/home/fq/miniforge3/envs/dream/bin/python}"
 STAMP="$(date +%Y%m%d_%H%M%S)"
 RUN_DIR="${G1_MANUAL_NAVIGATION_RUN_DIR:-$ROOT/debug/g1_manual_navigation_${STAMP}}"
 MAP_DIR="$RUN_DIR/current_fastlio_map"

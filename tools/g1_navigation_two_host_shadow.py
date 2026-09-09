@@ -25,7 +25,7 @@ from typing import Any, Sequence
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_REMOTE_ROOT = "/opt/sonic_wbc/g1-navigation-runtime"
+DEFAULT_REMOTE_ROOT = "/home/lgj_4090/文档/sonic_wbc/g1-navigation-runtime"
 TERMINAL_1_READY = (
     "[NX perception] fresh odom/cloud/map verified; "
     "NAVIGATION perception RUNNING."
@@ -58,7 +58,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output-dir", default="")
     parser.add_argument("--nav-host", default="192.168.0.194")
     parser.add_argument("--nav-user", default="lgj_4090")
-    parser.add_argument("--nav-ssh-key", default="/home/dream/.ssh/id_ed25519")
+    parser.add_argument("--nav-ssh-key", default="/home/fq/.ssh/id_ed25519")
     parser.add_argument("--nx-host", default="192.168.0.240")
     parser.add_argument("--nx-user", default="dev")
     parser.add_argument("--remote-root", default=DEFAULT_REMOTE_ROOT)

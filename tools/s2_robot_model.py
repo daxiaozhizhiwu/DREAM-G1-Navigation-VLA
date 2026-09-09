@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 DEFAULT_URDF = Path(
-    "/opt/dream-workspace/S2_3DURDF/S2_3DURDF_gazebo_clean.urdf"
+    "/home/fq/BJHYZJ_FQ/S2_3DURDF/S2_3DURDF_gazebo_clean.urdf"
 )
 
 

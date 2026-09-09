@@ -1452,7 +1452,7 @@ def parse_args() -> argparse.Namespace:
         help="Simulation diagnostics only; formal runs require readiness=surveyed.",
     )
     parser.add_argument("--max-rgb-base-pose-delta-ms", type=float, default=100.0)
-    parser.add_argument("--foundationpose-root", type=Path, default=Path("/home/dream/.cache/dream_pose_validation/FoundationPose"))
+    parser.add_argument("--foundationpose-root", type=Path, default=Path("/home/fq/.cache/dream_pose_validation/FoundationPose"))
     parser.add_argument("--registration-iterations", type=int, default=4)
     parser.add_argument("--tracking-iterations", type=int, default=2)
     parser.add_argument(

@@ -15,7 +15,7 @@ from docx.shared import Inches, Pt, RGBColor
 
 
 OUTPUT = Path(
-    "/opt/dream-workspace/日志/2026-07-21_PBD-AG_AAAI完整论文初稿.docx"
+    "/home/fq/BJHYZJ_FQ/日志/2026-07-21_PBD-AG_AAAI完整论文初稿.docx"
 )
 
 

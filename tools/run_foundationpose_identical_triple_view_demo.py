@@ -200,8 +200,8 @@ def main() -> int:
 
     base_environment = dict(os.environ)
     base_environment["OMNI_KIT_ACCEPT_EULA"] = "YES"
-    if Path("/home/dream/omnigibson_data").is_dir():
-        base_environment.setdefault("OMNIGIBSON_DATA_PATH", "/home/dream/omnigibson_data")
+    if Path("/home/fq/omnigibson_data").is_dir():
+        base_environment.setdefault("OMNIGIBSON_DATA_PATH", "/home/fq/omnigibson_data")
     dream_environment = conda_environment(conda, "dream", base_environment)
     isaac_environment = conda_environment(conda, "isaacsim51", base_environment)
     fp_environment = conda_environment(conda, "foundationpose", base_environment)
@@ -214,9 +214,9 @@ def main() -> int:
     dream_python = str(Path(dream_environment["CONDA_PREFIX"]) / "bin/python")
     isaac_python = str(Path(isaac_environment["CONDA_PREFIX"]) / "bin/python")
     fp_python = str(Path(fp_environment["CONDA_PREFIX"]) / "bin/python")
-    source_appdata = Path("/home/dream/.cache/dream_pose_validation/omnigibson_source_appdata")
+    source_appdata = Path("/home/fq/.cache/dream_pose_validation/omnigibson_source_appdata")
     source_appdata.mkdir(parents=True, exist_ok=True)
-    shared_global = Path("/home/dream/BEHAVIOR-1K/OmniGibson/appdata/global")
+    shared_global = Path("/home/fq/BEHAVIOR-1K/OmniGibson/appdata/global")
     if not shared_global.is_dir():
         raise FileNotFoundError(shared_global)
     source_global = source_appdata / "global"

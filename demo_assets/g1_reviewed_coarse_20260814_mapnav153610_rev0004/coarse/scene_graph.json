@@ -1,0 +1,727 @@
+{
+  "graph_id": "dream_manual_review::g1_map_nav_active_mapping_20260814_153610",
+  "root_id": "floor_0",
+  "map_version": 4,
+  "obs_watermark": 91,
+  "created_at": 1786695308.0834541,
+  "updated_at": 1787119157.370374,
+  "nodes": {
+    "floor_0": {
+      "node_id": "floor_0",
+      "object_id": null,
+      "class_name": "floor",
+      "parent_id": null,
+      "parent_relation": null,
+      "children": [
+        "cabinet_1",
+        "chair_1",
+        "chair_2",
+        "manual_chair_001",
+        "manual_chair_002",
+        "table_1",
+        "table_2"
+      ],
+      "is_part": false,
+      "center": [
+        0.0,
+        0.0,
+        -0.023487
+      ],
+      "bbox_min": [
+        0.0,
+        0.0,
+        -0.023487
+      ],
+      "bbox_max": [
+        0.0,
+        0.0,
+        -0.023487
+      ],
+      "nav_pose": null,
+      "confidence": 1.0,
+      "evidence": {
+        "floor_height": -0.02348690712824464
+      }
+    },
+    "chair_2": {
+      "node_id": "chair_2",
+      "object_id": "chair_2",
+      "class_name": "chair",
+      "parent_id": "floor_0",
+      "parent_relation": "on",
+      "children": [],
+      "is_part": false,
+      "center": [
+        4.3871,
+        10.1053,
+        0.3
+      ],
+      "bbox_min": [
+        3.996563,
+        9.714763,
+        0.0
+      ],
+      "bbox_max": [
+        4.777637,
+        10.495837,
+        0.6
+      ],
+      "nav_pose": null,
+      "confidence": 1.0,
+      "evidence": {
+        "num_points": 272,
+        "semantic_score_max": 0.136646,
+        "semantic_score_mean": 0.113448,
+        "geometry_stats": {
+          "bbox_mode": "percentile",
+          "robust_bbox_percentile": 2.0,
+          "raw_bbox_min": [
+            3.888091,
+            9.45096,
+            -0.016119
+          ],
+          "raw_bbox_max": [
+            4.842683,
+            10.749631,
+            1.090327
+          ],
+          "raw_bbox_extent": [
+            0.954592,
+            1.298671,
+            1.106446
+          ],
+          "oriented_bbox_xy": {
+            "schema_version": "dream/oriented_bbox_xy/v1",
+            "mode": "percentile",
+            "center_xy": [
+              4.387143,
+              10.105306
+            ],
+            "major_axis_xy": [
+              0.2219,
+              0.97507
+            ],
+            "minor_axis_xy": [
+              -0.97507,
+              0.2219
+            ],
+            "major_extent_m": 1.128859,
+            "minor_extent_m": 0.849659,
+            "z_min_m": -0.002649,
+            "z_max_m": 1.070585,
+            "height_m": 1.073234,
+            "yaw_rad": 1.347034,
+            "robust_percentile": 2.0
+          },
+          "support_surface_z": 0.683283,
+          "manual_review": {
+            "schema_version": "dream/manual-oriented-bbox/v1",
+            "center": [
+              4.3871,
+              10.1053,
+              0.3
+            ],
+            "size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "yaw_deg": -22.0,
+            "review_status": "accepted",
+            "notes": ""
+          }
+        },
+        "human_reviewed": true,
+        "parent_relation": {
+          "relation": "on",
+          "confidence": 1.0,
+          "evidence": {
+            "source": "human_review"
+          }
+        }
+      }
+    },
+    "cabinet_1": {
+      "node_id": "cabinet_1",
+      "object_id": "cabinet_1",
+      "class_name": "cabinet",
+      "parent_id": "floor_0",
+      "parent_relation": "on",
+      "children": [],
+      "is_part": false,
+      "center": [
+        1.0661,
+        -0.5309,
+        0.549
+      ],
+      "bbox_min": [
+        0.367174,
+        -1.637244,
+        0.0228
+      ],
+      "bbox_max": [
+        1.765026,
+        0.575444,
+        1.0752
+      ],
+      "nav_pose": null,
+      "confidence": 1.0,
+      "evidence": {
+        "num_points": 1197,
+        "semantic_score_max": 0.142904,
+        "semantic_score_mean": 0.115278,
+        "geometry_stats": {
+          "bbox_mode": "percentile",
+          "robust_bbox_percentile": 2.0,
+          "raw_bbox_min": [
+            0.574907,
+            -1.796811,
+            -0.016426
+          ],
+          "raw_bbox_max": [
+            1.67028,
+            0.53119,
+            1.088859
+          ],
+          "raw_bbox_extent": [
+            1.095373,
+            2.328001,
+            1.105285
+          ],
+          "oriented_bbox_xy": {
+            "schema_version": "dream/oriented_bbox_xy/v1",
+            "mode": "percentile",
+            "center_xy": [
+              1.066119,
+              -0.53089
+            ],
+            "major_axis_xy": [
+              0.432007,
+              0.90187
+            ],
+            "minor_axis_xy": [
+              -0.90187,
+              0.432007
+            ],
+            "major_extent_m": 2.220495,
+            "minor_extent_m": 0.486342,
+            "z_min_m": 0.02279,
+            "z_max_m": 1.075206,
+            "height_m": 1.052416,
+            "yaw_rad": 1.124079,
+            "robust_percentile": 2.0
+          },
+          "manual_review": {
+            "schema_version": "dream/manual-oriented-bbox/v1",
+            "center": [
+              1.0661,
+              -0.5309,
+              0.549
+            ],
+            "size": [
+              2.2205,
+              0.4863,
+              1.0524
+            ],
+            "yaw_deg": 64.405,
+            "review_status": "accepted",
+            "notes": ""
+          }
+        },
+        "human_reviewed": true,
+        "parent_relation": {
+          "relation": "on",
+          "confidence": 1.0,
+          "evidence": {
+            "source": "human_review"
+          }
+        }
+      }
+    },
+    "table_1": {
+      "node_id": "table_1",
+      "object_id": "table_1",
+      "class_name": "table",
+      "parent_id": "floor_0",
+      "parent_relation": "on",
+      "children": [],
+      "is_part": false,
+      "center": [
+        3.5,
+        10.5,
+        0.786
+      ],
+      "bbox_min": [
+        2.14905,
+        8.596474,
+        0.57795
+      ],
+      "bbox_max": [
+        4.850949,
+        12.403526,
+        0.99405
+      ],
+      "nav_pose": null,
+      "confidence": 1.0,
+      "evidence": {
+        "num_points": 1499,
+        "semantic_score_max": 0.135991,
+        "semantic_score_mean": 0.112409,
+        "geometry_stats": {
+          "bbox_mode": "percentile",
+          "robust_bbox_percentile": 2.0,
+          "raw_bbox_min": [
+            2.545051,
+            8.547317,
+            0.451577
+          ],
+          "raw_bbox_max": [
+            3.592549,
+            10.204436,
+            0.994818
+          ],
+          "raw_bbox_extent": [
+            1.047498,
+            1.65712,
+            0.543241
+          ],
+          "oriented_bbox_xy": {
+            "schema_version": "dream/oriented_bbox_xy/v1",
+            "mode": "percentile",
+            "center_xy": [
+              2.885415,
+              9.284465
+            ],
+            "major_axis_xy": [
+              0.458465,
+              -0.888712
+            ],
+            "minor_axis_xy": [
+              0.888712,
+              0.458465
+            ],
+            "major_extent_m": 1.741926,
+            "minor_extent_m": 0.59405,
+            "z_min_m": 0.577954,
+            "z_max_m": 0.994098,
+            "height_m": 0.416143,
+            "yaw_rad": -1.094529,
+            "robust_percentile": 2.0
+          },
+          "support_surface_z": 0.872796,
+          "manual_review": {
+            "schema_version": "dream/manual-oriented-bbox/v1",
+            "center": [
+              3.5,
+              10.5,
+              0.786
+            ],
+            "size": [
+              1.5,
+              3.5,
+              0.4161
+            ],
+            "yaw_deg": -22.0,
+            "review_status": "accepted",
+            "notes": ""
+          }
+        },
+        "human_reviewed": true,
+        "parent_relation": {
+          "relation": "on",
+          "confidence": 1.0,
+          "evidence": {
+            "source": "human_review"
+          }
+        }
+      }
+    },
+    "table_2": {
+      "node_id": "table_2",
+      "object_id": "table_2",
+      "class_name": "table",
+      "parent_id": "floor_0",
+      "parent_relation": "on",
+      "children": [],
+      "is_part": false,
+      "center": [
+        1.6,
+        1.2,
+        0.4245
+      ],
+      "bbox_min": [
+        1.15,
+        0.75,
+        0.03715
+      ],
+      "bbox_max": [
+        2.05,
+        1.65,
+        0.81185
+      ],
+      "nav_pose": null,
+      "confidence": 1.0,
+      "evidence": {
+        "num_points": 419,
+        "semantic_score_max": 0.137752,
+        "semantic_score_mean": 0.117211,
+        "geometry_stats": {
+          "bbox_mode": "percentile",
+          "robust_bbox_percentile": 2.0,
+          "raw_bbox_min": [
+            1.222996,
+            0.39611,
+            0.030403
+          ],
+          "raw_bbox_max": [
+            2.024805,
+            1.158753,
+            0.821717
+          ],
+          "raw_bbox_extent": [
+            0.801808,
+            0.762642,
+            0.791314
+          ],
+          "oriented_bbox_xy": {
+            "schema_version": "dream/oriented_bbox_xy/v1",
+            "mode": "operator_screenshot_registered_round_table",
+            "center_xy": [
+              1.6,
+              1.2
+            ],
+            "major_axis_xy": [
+              1.0,
+              0.0
+            ],
+            "minor_axis_xy": [
+              0.0,
+              1.0
+            ],
+            "major_extent_m": 0.9,
+            "minor_extent_m": 0.9,
+            "z_min_m": 0.037179,
+            "z_max_m": 0.811901,
+            "height_m": 0.774722,
+            "yaw_rad": 0.0,
+            "operator_reviewed": true
+          },
+          "support_surface_z": 0.787648,
+          "manual_review": {
+            "schema_version": "dream/manual-oriented-bbox/v1",
+            "center": [
+              1.6,
+              1.2,
+              0.42454
+            ],
+            "size": [
+              0.9,
+              0.9,
+              0.774722
+            ],
+            "yaw_deg": 0.0,
+            "review_status": "accepted",
+            "notes": "table2 center registered from operator red annotation; round diameter follows reviewed semantic extent"
+          },
+          "operator_geometry_correction": {
+            "schema_version": "dream/operator-table-geometry-correction/v1",
+            "source_annotation": "/home/fq/.codex/attachments/705c3667-939f-4432-a770-fa0efa379f42/codex-clipboard-59d54048-28b7-484a-a78e-55c9ced1f75e.png",
+            "center_xy_m": [
+              1.6,
+              1.2
+            ],
+            "diameter_m": 0.9,
+            "evidence": "operator screenshot registration plus live Coke-can/table observation",
+            "created_at": "2026-08-19T13:59:17+08:00"
+          }
+        },
+        "human_reviewed": true,
+        "parent_relation": {
+          "relation": "on",
+          "confidence": 1.0,
+          "evidence": {
+            "source": "human_review"
+          }
+        }
+      }
+    },
+    "chair_1": {
+      "node_id": "chair_1",
+      "object_id": "chair_1",
+      "class_name": "chair",
+      "parent_id": "floor_0",
+      "parent_relation": "on",
+      "children": [],
+      "is_part": false,
+      "center": [
+        -1.9889,
+        -0.117,
+        0.2984
+      ],
+      "bbox_min": [
+        -2.598428,
+        -0.639716,
+        -0.03045
+      ],
+      "bbox_max": [
+        -1.379372,
+        0.405716,
+        0.62725
+      ],
+      "nav_pose": null,
+      "confidence": 1.0,
+      "evidence": {
+        "num_points": 834,
+        "semantic_score_max": 0.134644,
+        "semantic_score_mean": 0.114243,
+        "geometry_stats": {
+          "bbox_mode": "percentile",
+          "robust_bbox_percentile": 2.0,
+          "raw_bbox_min": [
+            -2.684538,
+            -0.889769,
+            -0.069469
+          ],
+          "raw_bbox_max": [
+            -1.135563,
+            0.44229,
+            0.742546
+          ],
+          "raw_bbox_extent": [
+            1.548975,
+            1.332059,
+            0.812015
+          ],
+          "oriented_bbox_xy": {
+            "schema_version": "dream/oriented_bbox_xy/v1",
+            "mode": "percentile",
+            "center_xy": [
+              -1.988928,
+              -0.117049
+            ],
+            "major_axis_xy": [
+              1.0,
+              0.000445
+            ],
+            "minor_axis_xy": [
+              -0.000445,
+              1.0
+            ],
+            "major_extent_m": 1.218626,
+            "minor_extent_m": 1.044941,
+            "z_min_m": -0.030433,
+            "z_max_m": 0.627237,
+            "height_m": 0.65767,
+            "yaw_rad": 0.000445,
+            "robust_percentile": 2.0
+          },
+          "support_surface_z": 0.425352,
+          "manual_review": {
+            "schema_version": "dream/manual-oriented-bbox/v1",
+            "center": [
+              -1.9889,
+              -0.117,
+              0.2984
+            ],
+            "size": [
+              1.2186,
+              1.0449,
+              0.6577
+            ],
+            "yaw_deg": 0.025,
+            "review_status": "accepted",
+            "notes": ""
+          }
+        },
+        "human_reviewed": true,
+        "parent_relation": {
+          "relation": "on",
+          "confidence": 1.0,
+          "evidence": {
+            "source": "human_review"
+          }
+        }
+      }
+    },
+    "manual_chair_001": {
+      "node_id": "manual_chair_001",
+      "object_id": "manual_chair_001",
+      "class_name": "chair",
+      "parent_id": "floor_0",
+      "parent_relation": "on",
+      "children": [],
+      "is_part": false,
+      "center": [
+        5.0,
+        11.5,
+        0.3
+      ],
+      "bbox_min": [
+        4.609463,
+        11.109463,
+        0.0
+      ],
+      "bbox_max": [
+        5.390537,
+        11.890537,
+        0.6
+      ],
+      "nav_pose": null,
+      "confidence": 1.0,
+      "evidence": {
+        "num_points": 0,
+        "semantic_score_max": 0.0,
+        "semantic_score_mean": 0.0,
+        "geometry_stats": {
+          "manual_review": {
+            "schema_version": "dream/manual-oriented-bbox/v1",
+            "center": [
+              5.0,
+              11.5,
+              0.3
+            ],
+            "size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "yaw_deg": -22.0,
+            "review_status": "accepted",
+            "notes": ""
+          }
+        },
+        "human_reviewed": true,
+        "parent_relation": {
+          "relation": "on",
+          "confidence": 1.0,
+          "evidence": {
+            "source": "human_review"
+          }
+        }
+      }
+    },
+    "manual_chair_002": {
+      "node_id": "manual_chair_002",
+      "object_id": "manual_chair_002",
+      "class_name": "chair",
+      "parent_id": "floor_0",
+      "parent_relation": "on",
+      "children": [],
+      "is_part": false,
+      "center": [
+        3.8,
+        9.0,
+        0.3
+      ],
+      "bbox_min": [
+        3.409463,
+        8.609463,
+        0.0
+      ],
+      "bbox_max": [
+        4.190537,
+        9.390537,
+        0.6
+      ],
+      "nav_pose": null,
+      "confidence": 1.0,
+      "evidence": {
+        "num_points": 311,
+        "semantic_score_max": 0.0,
+        "semantic_score_mean": 0.0,
+        "geometry_stats": {
+          "manual_review": {
+            "schema_version": "dream/manual-oriented-bbox/v1",
+            "center": [
+              3.8,
+              9.0,
+              0.3
+            ],
+            "size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "yaw_deg": -22.0,
+            "review_status": "accepted",
+            "notes": ""
+          }
+        },
+        "human_reviewed": true,
+        "parent_relation": {
+          "relation": "on",
+          "confidence": 1.0,
+          "evidence": {
+            "source": "human_review"
+          }
+        }
+      }
+    }
+  },
+  "edges": [
+    {
+      "child_id": "cabinet_1",
+      "parent_id": "floor_0",
+      "relation": "on",
+      "confidence": 1.0,
+      "evidence": {
+        "source": "human_review"
+      }
+    },
+    {
+      "child_id": "chair_1",
+      "parent_id": "floor_0",
+      "relation": "on",
+      "confidence": 1.0,
+      "evidence": {
+        "source": "human_review"
+      }
+    },
+    {
+      "child_id": "chair_2",
+      "parent_id": "floor_0",
+      "relation": "on",
+      "confidence": 1.0,
+      "evidence": {
+        "source": "human_review"
+      }
+    },
+    {
+      "child_id": "manual_chair_001",
+      "parent_id": "floor_0",
+      "relation": "on",
+      "confidence": 1.0,
+      "evidence": {
+        "source": "human_review"
+      }
+    },
+    {
+      "child_id": "manual_chair_002",
+      "parent_id": "floor_0",
+      "relation": "on",
+      "confidence": 1.0,
+      "evidence": {
+        "source": "human_review"
+      }
+    },
+    {
+      "child_id": "table_1",
+      "parent_id": "floor_0",
+      "relation": "on",
+      "confidence": 1.0,
+      "evidence": {
+        "source": "human_review"
+      }
+    },
+    {
+      "child_id": "table_2",
+      "parent_id": "floor_0",
+      "relation": "on",
+      "confidence": 1.0,
+      "evidence": {
+        "source": "human_review"
+      }
+    }
+  ],
+  "secondary_edges": []
+}

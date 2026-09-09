@@ -21,8 +21,8 @@ import zmq
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DREAM_PYTHON = Path("/home/dream/miniforge3/envs/dream/bin/python")
-DETECTOR_PYTHON = Path("/home/dream/miniforge3/envs/dream_det/bin/python")
+DREAM_PYTHON = Path("/home/fq/miniforge3/envs/dream/bin/python")
+DETECTOR_PYTHON = Path("/home/fq/miniforge3/envs/dream_det/bin/python")
 
 
 def atomic_json(path: Path, payload: dict[str, Any]) -> None:

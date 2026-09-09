@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DREAM_ROOT="${DREAM_ROOT:-/opt/DREAM}"
+DREAM_ROOT="${DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
 MATRIX_DIR="$DREAM_ROOT/configs/simulation/generated/hotel_suite_large_active_policy_aaai27_20260728_v3"
 EPISODES_DIR="$DREAM_ROOT/simulated experiments/hotel_suite_large"
 

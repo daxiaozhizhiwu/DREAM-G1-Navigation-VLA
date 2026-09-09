@@ -1,7 +1,7 @@
 {
   "schema_version": "dream/reviewed-navigation-control-points/v1",
-  "navigation_map_yaml": "/opt/DREAM/configs/navigation/active_fixed_map/g1_clean_map_20260814_105931_door_glass_v2.yaml",
-  "reviewed_bundle": "/opt/DREAM/configs/demo/g1_reviewed_coarse_active.json",
+  "navigation_map_yaml": "/home/fq/BJHYZJ_FQ/DREAM/configs/navigation/active_fixed_map/g1_clean_map_20260814_105931_door_glass_v2.yaml",
+  "reviewed_bundle": "/home/fq/BJHYZJ_FQ/DREAM/configs/demo/g1_reviewed_coarse_active.json",
   "pairs": [
     {
       "id": "replace_with_same_physical_corner_A",

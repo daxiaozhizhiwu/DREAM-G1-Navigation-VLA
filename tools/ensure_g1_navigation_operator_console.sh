@@ -11,7 +11,7 @@ ssh -o BatchMode=yes -o ConnectTimeout=5 "$NAV_TARGET" 'bash -s' <<'REMOTE'
 set -Eeuo pipefail
 
 ROS_SETUP=/opt/ros/humble/setup.bash
-NAV_SETUP=/opt/sonic_wbc/GR00T-WholeBodyControl/G1-Nav-master/install/setup.bash
+NAV_SETUP=/home/lgj_4090/文档/sonic_wbc/GR00T-WholeBodyControl/G1-Nav-master/install/setup.bash
 PID_FILE=/tmp/dream_perception_navigation_operator_console.pid
 LOG_FILE=/tmp/dream_perception_navigation_operator_console.log
 
@@ -55,7 +55,7 @@ else
     bash -lc '
       set -Ee
       source /opt/ros/humble/setup.bash
-      source /opt/sonic_wbc/GR00T-WholeBodyControl/G1-Nav-master/install/setup.bash
+      source /home/lgj_4090/文档/sonic_wbc/GR00T-WholeBodyControl/G1-Nav-master/install/setup.bash
       echo $$ > /tmp/dream_perception_navigation_operator_console.pid
       exec ros2 run g1pilot operator_console \
         --profile real \

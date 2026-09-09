@@ -3,17 +3,17 @@
   "stack_id": "g1_fixed_stack_20260814_mapnav105931_rev0002",
   "selected_at": "2026-08-14T12:17:00+08:00",
   "coarse_bundle": {
-    "path": "/opt/DREAM/configs/demo/g1_reviewed_coarse_20260814_mapnav105931_rev0002.json",
-    "active_alias": "/opt/DREAM/configs/demo/g1_reviewed_coarse_active.json",
+    "path": "/home/fq/BJHYZJ_FQ/DREAM/configs/demo/g1_reviewed_coarse_20260814_mapnav105931_rev0002.json",
+    "active_alias": "/home/fq/BJHYZJ_FQ/DREAM/configs/demo/g1_reviewed_coarse_active.json",
     "sha256": "711823ba6f8d414d3af1c0bbc12f33290995874dd73cb8053a193b8b33da5360",
     "verification": "FAIL_QUARANTINED_POSE_INTEGRITY",
-    "pose_integrity_audit": "/opt/DREAM/configs/demo/g1_reviewed_coarse_20260814_mapnav105931_rev0002.pose_integrity.json",
+    "pose_integrity_audit": "/home/fq/BJHYZJ_FQ/DREAM/configs/demo/g1_reviewed_coarse_20260814_mapnav105931_rev0002.pose_integrity.json",
     "review_revision": 2,
     "table_ids": ["table_1", "table_2"]
   },
   "fixed_navigation_map": {
-    "yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v2.yaml",
-    "active_directory_alias": "/opt/DREAM/configs/navigation/active_fixed_map",
+    "yaml": "/home/fq/BJHYZJ_FQ/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_105931/g1_clean_map_20260814_105931_door_glass_v2.yaml",
+    "active_directory_alias": "/home/fq/BJHYZJ_FQ/DREAM/configs/navigation/active_fixed_map",
     "yaml_sha256": "c094f66c7566fa2a902470ce51e9bd3c5ab914aef6988f2cade7d7c8089915b9",
     "pgm_sha256": "1b095c40c61684f7b5adec211956f19d5b6b5851aa73e4bdb64778c4dc53e4d8",
     "sidecar_sha256": "c7b118d25bb97d0839dc435304e948f8597e9a2843912c830f0653792337ef50",
@@ -26,7 +26,7 @@
   },
   "reviewed_to_navigation_alignment": {
     "status": "INVALIDATED_BY_COARSE_POSE_INTEGRITY",
-    "path": "/opt/DREAM/configs/navigation/g1_reviewed_navigation_alignment.json",
+    "path": "/home/fq/BJHYZJ_FQ/DREAM/configs/navigation/g1_reviewed_navigation_alignment.json",
     "method": "same_mapping_session_frame_provenance_with_time_corrected_trajectory_crosscheck",
     "shared_frame_id": "map",
     "reviewed_map_T_navigation_map": "identity",
@@ -40,12 +40,12 @@
       "table_1": 1,
       "table_2": 1
     },
-    "active_path": "/opt/DREAM/configs/navigation/g1_reviewed_inspection_viewpoints.yaml",
+    "active_path": "/home/fq/BJHYZJ_FQ/DREAM/configs/navigation/g1_reviewed_inspection_viewpoints.yaml",
     "sha256": "8d3417d8d35298d7161e5f649bf89ebfb9b137330327b0583d36a3e7d5054927",
     "schema_version": "dream/navigation-map-inspection-viewpoints/v2",
     "map_content_sha256": "1b095c40c61684f7b5adec211956f19d5b6b5851aa73e4bdb64778c4dc53e4d8",
     "operator_reviewed": true,
-    "legacy_archived_path": "/opt/DREAM/configs/navigation/archive/g1_reviewed_inspection_viewpoints_20260813_old_bundle_v1.yaml",
+    "legacy_archived_path": "/home/fq/BJHYZJ_FQ/DREAM/configs/navigation/archive/g1_reviewed_inspection_viewpoints_20260813_old_bundle_v1.yaml",
     "dispatch_allowed": false
   },
   "readiness": {

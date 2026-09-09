@@ -1,92 +1,37 @@
-# Python
-__pycache__/
-*.py[cod]
-*.so
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.venv/
-venv/
-*.egg-info/
+/simulated data/
+/relation_result/
+/data/
 
-# IDE / OS
-.idea/
-.vscode/
-*.swp
-.DS_Store
+# Local large/runtime data
+debug/
+dream_log/
+data/
+simulated data/
+relation_result/test*/
+src/checkpoints/
+simulated experiments/
 
-# Credentials and local environment
+# Local credentials and per-machine environment files
 .env
 .env.*
-!.env.example
 .secrets/
-*.pem
-*.key
-*.lic
-*.signature
-*.public_key
-*credentials*
+*api_key*
 
-# Models and generated binaries
-checkpoints/
-**/checkpoints/
+# Model/data artifacts
+*.pkl
+*.pickle
+*.mp4
+*.avi
+*.mov
+*.mkv
 *.pt
 *.pth
 *.ckpt
 *.onnx
-*.engine
-*.plan
-
-# Robot and experiment data
-data/
-debug/
-logs/
-audits/
-relation_result/
-experiment_matrices/
-simulated data/
-simulated experiments/
-demo_assets/
-version_snapshots/
-memory/
-*.bag
-*.db3
-*.mcap
-*.rrd
 *.npz
 *.npy
-*.pcd
-*.ply
-*.pgm
-*.png
-*.jpg
-*.jpeg
-*.mp4
-*.avi
-*.zip
-*.tar
-*.tar.gz
-*.pdf
 
-# Curated project documentation, reviewed maps and reusable visual assets
-!docs/**/*.png
-!docs/**/*.jpg
-!docs/**/*.jpeg
-!docs/**/*.zip
-!docs/media/*.mp4
-!*.pdf
-!assets/twin/coke_can_v1/visual/textures/*.png
-!src/anygrasp_manipulation/example_data/*.png
-!configs/**/*.pgm
-!configs/**/*.png
-!src/dream_ros2_bridge/config/ORBvoc.txt.tar.gz
-
-# Hardware-specific large assets
-src/checkpoints/
-
-# Personal documents
-*简历*
-*求职*
-*实习*
-*offer*
-*resume*
+# Python build/cache artifacts
+__pycache__/
+*.pyc
+*.egg-info/

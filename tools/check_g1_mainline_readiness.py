@@ -35,8 +35,8 @@ from dream.twin.map_reference_alignment import MapReferenceAlignment  # noqa: E4
 from dream.twin.sim_map_calibration import SimMapCalibration  # noqa: E402
 
 
-CONDA_ROOT = Path("/home/dream/miniforge3/envs")
-DEFAULT_FP_ROOT = Path("/home/dream/.cache/dream_pose_validation/FoundationPose")
+CONDA_ROOT = Path("/home/fq/miniforge3/envs")
+DEFAULT_FP_ROOT = Path("/home/fq/.cache/dream_pose_validation/FoundationPose")
 
 
 def parse_args() -> argparse.Namespace:

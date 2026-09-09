@@ -1,0 +1,67 @@
+{
+  "schema_version": "dream/manual-coarse-scene-review-bundle/v1",
+  "created_at": "2026-08-14T16:15:08+08:00",
+  "revision": 3,
+  "source_run_dir": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610",
+  "source_artifacts_immutable": true,
+  "review_complete": true,
+  "active_object_count": 7,
+  "deleted_object_count": 1,
+  "class_counts": {
+    "cabinet": 1,
+    "chair": 4,
+    "table": 2
+  },
+  "semantic_point_assignment": {
+    "assigned_points": 4532,
+    "total_points": 44093,
+    "coverage_ratio": 0.10278275463225456
+  },
+  "semantic_map": {
+    "schema_version": "dream/reviewed-semantic-map/v1",
+    "revision": 3,
+    "created_at": "2026-08-14T16:15:08+08:00",
+    "source_semantic_map": {
+      "path": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/semantic/g1_map_nav_active_mapping_20260814_153610/semantic_map.pkl",
+      "size_bytes": 698796134,
+      "mtime_ns": 1786693536168506815
+    },
+    "object_ids": [
+      "chair_2",
+      "cabinet_1",
+      "table_1",
+      "table_2",
+      "chair_1",
+      "manual_chair_001",
+      "manual_chair_002"
+    ],
+    "class_names": [
+      "table",
+      "chair",
+      "fridge",
+      "cabinet",
+      "fan",
+      "television"
+    ],
+    "assignment_policy": "inside human oriented 3-D bbox; overlapping boxes choose minimum normalized center distance",
+    "materialized": true,
+    "path": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/manual_review/materialized/semantic_map_reviewed.pkl"
+  },
+  "paths": {
+    "scene_objects_pkl": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/manual_review/revisions/rev_0003/scene_objects.pkl",
+    "scene_objects_json": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/manual_review/revisions/rev_0003/scene_objects.json",
+    "scene_graph_pkl": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/manual_review/revisions/rev_0003/scene_graph.pkl",
+    "scene_graph_json": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/manual_review/revisions/rev_0003/scene_graph.json",
+    "scene_graph_dot": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/manual_review/revisions/rev_0003/scene_graph.dot",
+    "scene_graph_html": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/manual_review/revisions/rev_0003/scene_graph.html",
+    "scene_graph_png": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/manual_review/revisions/rev_0003/scene_graph.png",
+    "scene_graph_spatial_html": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/manual_review/revisions/rev_0003/scene_graph_spatial.html",
+    "debug_objects_ply": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/manual_review/revisions/rev_0003/debug_objects.ply",
+    "debug_objects_ply_points": 4532,
+    "nav_map_reviewed_pgm": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/manual_review/revisions/rev_0003/nav_map_reviewed.pgm",
+    "nav_map_reviewed_overlay_png": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/manual_review/revisions/rev_0003/nav_map_reviewed_overlay.png",
+    "semantic_objects_2d_png": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/manual_review/revisions/rev_0003/semantic_objects_2d.png",
+    "reviewed_2d_objects_json": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/manual_review/revisions/rev_0003/reviewed_2d_objects.json",
+    "semantic_map_reviewed_pkl": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/manual_review/materialized/semantic_map_reviewed.pkl"
+  }
+}

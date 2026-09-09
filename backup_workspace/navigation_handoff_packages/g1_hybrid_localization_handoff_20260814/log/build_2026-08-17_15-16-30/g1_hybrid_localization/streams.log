@@ -1,0 +1,18 @@
+[0.360s] Invoking command in '/home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/build/g1_hybrid_localization': CONDA_PROMPT_MODIFIER=(base) PYTHONPATH=/home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/build/g1_hybrid_localization/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/install/g1_hybrid_localization/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/build/g1_hybrid_localization/build --no-deps symlink_data
+[0.460s] running develop
+[0.515s] running egg_info
+[0.515s] writing g1_hybrid_localization.egg-info/PKG-INFO
+[0.515s] writing dependency_links to g1_hybrid_localization.egg-info/dependency_links.txt
+[0.515s] writing entry points to g1_hybrid_localization.egg-info/entry_points.txt
+[0.515s] writing requirements to g1_hybrid_localization.egg-info/requires.txt
+[0.515s] writing top-level names to g1_hybrid_localization.egg-info/top_level.txt
+[0.516s] reading manifest file 'g1_hybrid_localization.egg-info/SOURCES.txt'
+[0.517s] writing manifest file 'g1_hybrid_localization.egg-info/SOURCES.txt'
+[0.517s] running build_ext
+[0.517s] Creating /home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/install/g1_hybrid_localization/lib/python3.10/site-packages/g1-hybrid-localization.egg-link (link to .)
+[0.518s] Installing g1_sensor_bridge script to /home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/install/g1_hybrid_localization/lib/g1_hybrid_localization
+[0.518s] Installing hybrid_2d_localizer script to /home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/install/g1_hybrid_localization/lib/g1_hybrid_localization
+[0.518s] 
+[0.518s] Installed /home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/build/g1_hybrid_localization
+[0.518s] running symlink_data
+[0.538s] Invoked command in '/home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/build/g1_hybrid_localization' returned '0': CONDA_PROMPT_MODIFIER=(base) PYTHONPATH=/home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/build/g1_hybrid_localization/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/install/g1_hybrid_localization/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/build/g1_hybrid_localization/build --no-deps symlink_data

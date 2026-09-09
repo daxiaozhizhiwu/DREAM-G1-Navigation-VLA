@@ -826,7 +826,7 @@ def main() -> None:
         "Use the `replay_time` timeline for the supplementary-video pacing; use the "
         "`frame` timeline for exact source-frame inspection.\n\n"
         "```bash\n"
-        f"/home/dream/miniforge3/envs/dream/bin/rerun '{rrd_path}' --window-size 1920x1080\n"
+        f"/home/fq/miniforge3/envs/dream/bin/rerun '{rrd_path}' --window-size 1920x1080\n"
         "```\n\n"
         "The recording is an offline evidence replay rather than the unavailable "
         "original live `.rrd`. It does not rerun perception or modify the frozen metrics.\n",

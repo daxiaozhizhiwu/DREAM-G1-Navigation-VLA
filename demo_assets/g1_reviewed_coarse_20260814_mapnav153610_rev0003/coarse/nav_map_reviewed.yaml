@@ -1,0 +1,11 @@
+image: nav_map_reviewed.pgm
+mode: trinary
+resolution: 0.05
+origin:
+- -25.6
+- -25.6
+- 0.0
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196
+manual_semantic_overlay: semantic_objects_2d.png

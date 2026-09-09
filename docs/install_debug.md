@@ -162,8 +162,6 @@ conda create -n anygrasp python=3.10 -y
 conda activate anygrasp
 
 # install Segment-anything-2
-mkdir -p third_party
-git clone https://github.com/facebookresearch/sam2.git third_party/segment-anything-2
 cd third_party/segment-anything-2
 pip install -e .
 
@@ -256,8 +254,6 @@ pip install git+https://github.com/luca-medeiros/lang-segment-anything.git  # -i
 
 # set lib_cxx.so and gsnet.so
 ```bash
-# Obtain the licensed AnyGrasp SDK separately and place it at
-# third_party/anygrasp_sdk before copying its binary modules.
 # set {python version} to 310 when you use python==3.10
 cp third_party/anygrasp_sdk/grasp_detection/gsnet_versions/gsnet.cpython-310-x86_64-linux-gnu.so src/anygrasp_manipulation/gsnet.so
 cp third_party/anygrasp_sdk/license_registration/lib_cxx_versions/lib_cxx.cpython-310-x86_64-linux-gnu.so src/anygrasp_manipulation/lib_cxx.so

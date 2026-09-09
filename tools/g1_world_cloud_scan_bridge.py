@@ -7,6 +7,7 @@ import argparse
 from collections import deque
 import json
 import math
+import os
 import time
 
 import numpy as np
@@ -78,12 +79,17 @@ class WorldCloudScanBridge(Node):
     def __init__(self, args: argparse.Namespace):
         super().__init__("g1_world_cloud_scan_bridge")
         self.args = args
+        self.require_source_timing = os.environ.get("G1_SOURCE_TIMING_REQUIRED") == "1"
+        self.source_timing = {}
+        if self.require_source_timing:
+            from g1_source_timing import sample_is_fresh
+            self.source_sample_check = sample_is_fresh
         self.odom_history: deque[tuple[float, tuple[float, float, float]]] = deque(
             maxlen=200
         )
         self.last_cloud_wall_time = 0.0
         self.last_skew = None
-        sensor = QoSProfile(depth=10)
+        sensor = QoSProfile(depth=1)
         sensor.reliability = ReliabilityPolicy.BEST_EFFORT
         sensor.durability = DurabilityPolicy.VOLATILE
         reliable = QoSProfile(depth=10)
@@ -91,6 +97,7 @@ class WorldCloudScanBridge(Node):
         transient = QoSProfile(depth=1)
         transient.reliability = ReliabilityPolicy.RELIABLE
         transient.durability = DurabilityPolicy.TRANSIENT_LOCAL
+        self.create_subscription(String, "/g1pilot/perception_source_status", self.on_source_timing, sensor)
         self.create_subscription(Odometry, args.odom_topic, self.on_odom, sensor)
         self.create_subscription(
             PointCloud2, args.world_cloud_topic, self.on_cloud, sensor
@@ -101,7 +108,23 @@ class WorldCloudScanBridge(Node):
         )
         self.create_timer(0.2, self.publish_status)
 
+    def on_source_timing(self, message):
+        try:
+            payload = json.loads(message.data)
+            if isinstance(payload, dict):
+                self.source_timing = payload
+        except (ValueError, TypeError):
+            pass
+
+    def source_fresh(self, stamp):
+        return (not self.require_source_timing or
+                self.source_sample_check(self.source_timing, stamp_seconds(stamp), time.monotonic()))
+
     def on_odom(self, message: Odometry) -> None:
+        if not self.source_fresh(message.header.stamp):
+            return
+        if self.odom_history and stamp_seconds(message.header.stamp) <= self.odom_history[-1][0]:
+            return
         self.odom_history.append(
             (
                 stamp_seconds(message.header.stamp),
@@ -116,12 +139,27 @@ class WorldCloudScanBridge(Node):
     def nearest_odom(self, target: float):
         if not self.odom_history:
             return None, math.inf
-        source_time, pose = min(
-            self.odom_history, key=lambda item: abs(item[0] - target)
-        )
-        return pose, abs(source_time - target)
+        samples = tuple(self.odom_history)
+        for stamp, pose in samples:
+            if stamp == target:
+                return pose, 0.0
+        for (left, a), (right, b) in zip(samples, samples[1:]):
+            if left < target < right:
+                alpha = (target - left) / (right - left)
+                delta_yaw = math.atan2(math.sin(b[2] - a[2]), math.cos(b[2] - a[2]))
+                yaw = a[2] + alpha * delta_yaw
+                pose = (a[0] + alpha * (b[0] - a[0]),
+                        a[1] + alpha * (b[1] - a[1]),
+                        math.atan2(math.sin(yaw), math.cos(yaw)))
+                # Both sides must be close; a nearly exact left sample must
+                # not hide a long sensor outage on the right.
+                return pose, max(target - left, right - target)
+        stamp, pose = min(samples, key=lambda item: abs(item[0] - target))
+        return pose, abs(stamp - target)
 
     def on_cloud(self, message: PointCloud2) -> None:
+        if not self.source_fresh(message.header.stamp):
+            return
         try:
             xyz = point_cloud2.read_points_numpy(
                 message, field_names=["x", "y", "z"], skip_nans=True
@@ -155,6 +193,8 @@ class WorldCloudScanBridge(Node):
         output.range_min = self.args.range_min
         output.range_max = self.args.range_max
         output.ranges = ranges.tolist()
+        if not self.source_fresh(message.header.stamp):
+            return
         self.scan_pub.publish(output)
         self.last_cloud_wall_time = time.monotonic()
 

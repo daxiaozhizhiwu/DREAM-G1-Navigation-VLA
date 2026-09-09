@@ -673,11 +673,11 @@ def write_env(layout: dict[str, Path], config_path: Path, config: dict[str, Any]
         ),
         "SIM_VISUAL_ROBOT_ENABLED": int(bool(simulation.get("visual_robot_enabled", False))),
         "SIM_S2_URDF": simulation.get(
-            "s2_urdf", "/opt/dream-workspace/S2_3DURDF/urdf/S2_3DURDF.urdf"
+            "s2_urdf", "/home/fq/BJHYZJ_FQ/S2_3DURDF/urdf/S2_3DURDF.urdf"
         ),
         "SIM_LANSI_URDF": simulation.get(
             "lansi_urdf",
-            "/opt/dream-workspace/LANSI_urdf/蓝思/URDF/urdf/lens_dual_arm_description.urdf",
+            "/home/fq/BJHYZJ_FQ/LANSI_urdf/蓝思/URDF/urdf/lens_dual_arm_description.urdf",
         ),
         "SIM_VISUAL_ROBOT_MOUNT_XYZ": simulation.get("visual_robot_mount_xyz", "0,0,0.42"),
         "SIM_VISUAL_ROBOT_MOUNT_RPY": simulation.get("visual_robot_mount_rpy", "0,0,0"),

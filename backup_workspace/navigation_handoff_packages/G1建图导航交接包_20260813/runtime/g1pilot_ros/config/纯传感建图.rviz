@@ -1,0 +1,103 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: 显示项目
+  - Class: rviz_common/Views
+    Name: 视角
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 25; 28; 32
+    Fixed Frame: map
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: 米制网格
+      Enabled: true
+      Alpha: 0.35
+      Cell Size: 1
+      Plane Cell Count: 30
+      Color: 100; 100; 105
+    - Class: rviz_default_plugins/Map
+      Name: 实时二维建图
+      Enabled: true
+      Alpha: 0.82
+      Color Scheme: map
+      Topic:
+        Value: /g1_lidar_slam/map_nav
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 5
+    - Class: rviz_default_plugins/Axes
+      Name: 地图坐标轴
+      Enabled: true
+      Reference Frame: map
+      Length: 1
+      Radius: 0.025
+    - Class: rviz_default_plugins/Axes
+      Name: 机器人坐标轴
+      Enabled: true
+      Reference Frame: base_footprint
+      Length: 0.6
+      Radius: 0.02
+    - Class: rviz_default_plugins/LaserScan
+      Name: 实时二维激光障碍
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 5
+      Style: Points
+      Size (Pixels): 3
+      Color: 255; 45; 45
+      Decay Time: 0.25
+      Queue Size: 10
+    - Class: rviz_default_plugins/PointCloud2
+      Name: FAST-LIO三维累计地图
+      Enabled: true
+      Topic:
+        Value: /fastlio/map_cloud_nav
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: RGB
+      Decay Time: 0
+      Queue Size: 1
+    - Class: rviz_default_plugins/RobotModel
+      Name: G1模型
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 5
+      Visual Enabled: true
+      Collision Enabled: false
+      Alpha: 1
+    - Class: rviz_default_plugins/TF
+      Name: 坐标变换
+      Enabled: true
+      Frame Timeout: 15
+      Show Axes: true
+      Show Names: false
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: 二维俯视
+      Angle: 0
+      Scale: 45
+      X: 0
+      Y: 0

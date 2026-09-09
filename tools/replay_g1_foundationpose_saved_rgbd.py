@@ -26,7 +26,7 @@ import zmq
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FP_PYTHON = Path("/home/dream/miniforge3/envs/foundationpose/bin/python")
+FP_PYTHON = Path("/home/fq/miniforge3/envs/foundationpose/bin/python")
 
 
 def free_port() -> int:

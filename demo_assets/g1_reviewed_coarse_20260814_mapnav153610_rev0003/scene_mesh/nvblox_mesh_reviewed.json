@@ -1,0 +1,24 @@
+{
+  "schema_version": "dream/nvblox-rerun-final-mesh/v1",
+  "source_recording": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/twin/active_object/twin/live/rerun/g1_live_fk.rrd",
+  "output_mesh": "/home/fq/BJHYZJ_FQ/DREAM/demo_assets/.g1_reviewed_coarse_20260814_mapnav153610_rev0003.incomplete/scene_mesh/nvblox_mesh_reviewed.npz",
+  "frame_id": "map",
+  "clear_semantics_applied": true,
+  "vertex_count": 153882,
+  "triangle_count": 225221,
+  "bounds_min_max_m": [
+    [
+      -4.224999904632568,
+      -4.875000476837158,
+      -0.375
+    ],
+    [
+      6.935911655426025,
+      13.745038032531738,
+      1.2847888469696045
+    ]
+  ],
+  "final_sequence": 4375,
+  "recorded_entity_count": 1635,
+  "active_entity_count": 1633
+}

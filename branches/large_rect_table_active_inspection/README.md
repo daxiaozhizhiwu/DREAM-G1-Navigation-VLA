@@ -27,14 +27,14 @@
 离线、可重复回归：
 
 ```bash
-cd /opt/DREAM
+cd /home/fq/BJHYZJ_FQ/DREAM
 bash branches/large_rect_table_active_inspection/run_demo.sh --vlm-mode heuristic
 ```
 
 真实 DashScope VLM 验收（密钥只进入当前进程环境）：
 
 ```bash
-cd /opt/DREAM
+cd /home/fq/BJHYZJ_FQ/DREAM
 bash branches/large_rect_table_active_inspection/run_demo.sh --vlm-mode live
 ```
 
@@ -45,14 +45,14 @@ bash branches/large_rect_table_active_inspection/run_demo.sh --vlm-mode live
 
 ```bash
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
-  /opt/miniforge3/envs/dream/bin/python -m pytest -q \
+  /home/fq/miniforge3/envs/dream/bin/python -m pytest -q \
   branches/large_rect_table_active_inspection/tests
 ```
 
 当前冻结的真实 VLM 验收产物：
 
 ```text
-/opt/DREAM/debug/large_rect_table_active_inspection_live_20260811/
+/home/fq/BJHYZJ_FQ/DREAM/debug/large_rect_table_active_inspection_live_20260811/
 ```
 
 详见 `docs/技术路线_验收结果与后续主流程合并边界_20260811.md`。
@@ -62,8 +62,8 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
 使用保存的 G1 D435i内参、约 1.277 m光心高度、0.25 m前移和严格 45°光轴运行：
 
 ```bash
-cd /opt/DREAM
-/opt/miniforge3/envs/dream/bin/python \
+cd /home/fq/BJHYZJ_FQ/DREAM
+/home/fq/miniforge3/envs/dream/bin/python \
   branches/large_rect_table_active_inspection/run_demo.py \
   --config branches/large_rect_table_active_inspection/config/large_table_6x2_g1_fixed45.yaml \
   --output-dir debug/large_rect_table_active_inspection_g1_fixed45_20260811 \

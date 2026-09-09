@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -eo pipefail
 
-ROOT="${DREAM_ROOT:-/opt/DREAM}"
-DREAM_ENV_BIN="${DREAM_ENV_BIN:-/home/dream/miniforge3/envs/dream/bin}"
-CONDA_BIN="${CONDA_BIN:-/home/dream/miniforge3/bin/conda}"
+ROOT="${DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
+DREAM_ENV_BIN="${DREAM_ENV_BIN:-/home/fq/miniforge3/envs/dream/bin}"
+CONDA_BIN="${CONDA_BIN:-/home/fq/miniforge3/bin/conda}"
 G1_SSH="${G1_SSH:-g1-dream}"
 G1_IP="${G1_IP:-192.168.0.240}"
 STATE_PORT="${G1_STATE_PORT:-56030}"

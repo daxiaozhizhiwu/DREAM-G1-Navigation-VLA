@@ -13,7 +13,7 @@ from std_msgs.msg import Bool
 
 ROOT = Path(__file__).resolve().parents[1]
 EXTERNAL = Path(
-    "/opt/dream-workspace/navigation_handoff_packages/"
+    "/home/fq/BJHYZJ_FQ/navigation_handoff_packages/"
     "G1建图导航交接包_20260813/supplements/"
     "external_navigation_interface_from_194_20260813"
 )
@@ -807,6 +807,56 @@ def test_automatic_relocalization_reseeds_then_requires_review(monkeypatch):
     assert planned == [0]
     assert result["recovered_interrupted_goal"]["reviewed_object_id"] == "table_2"
     assert view.recovery_state == "idle"
+    assert view.navigation_armed is False
+
+
+def test_agent_goal_recovery_preserves_command_identity():
+    module = load_web_module()
+    view = object.__new__(module.LocalizationView)
+    view.lock = threading.RLock()
+    view.map = {"pgm_sha256": "map-sha"}
+    view.interrupted_navigation_task = {
+        "goal_xyt": [1.0, 2.0, 0.3],
+        "plan": {
+            "map_sha256": "map-sha",
+            "final_orientation_required": True,
+            "agent_command": True,
+            "agent_command_id": "nav-table2-command",
+            "agent_task_id": "reception-task",
+            "agent_target_id": "table_2",
+            "agent_leg_index": 1,
+            "agent_prearmed_by_operator": False,
+            "motion_mode": "forward_path",
+            "inspection_required": False,
+        },
+    }
+    view.recovery_state = "recovered_review_required"
+    view.recovery_reason = "old"
+    view.recovery_seed_pose = (0.0, 0.0, 0.0)
+    view.recovery_ready_since_monotonic = 1.0
+    view.recovery_history = []
+    view.navigation_armed = True
+    view.navigation_task_state = "relocalization_recovered_review_required"
+    captured = {}
+
+    def plan(goal, *, require_final_orientation, metadata):
+        captured.update(metadata)
+        return {
+            "goal_xyt": list(goal),
+            "final_orientation_required": require_final_orientation,
+            **metadata,
+        }
+
+    view._plan_world_goal = plan
+    result = view.restore_interrupted_navigation_after_review()
+
+    assert result["recovered_interrupted_goal"] is True
+    assert result["agent_command_id"] == "nav-table2-command"
+    assert result["agent_task_id"] == "reception-task"
+    assert result["agent_target_id"] == "table_2"
+    assert result["agent_leg_index"] == 1
+    assert result["motion_mode"] == "forward_path"
+    assert view.interrupted_navigation_task is None
     assert view.navigation_armed is False
 
 

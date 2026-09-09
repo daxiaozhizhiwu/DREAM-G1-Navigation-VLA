@@ -1,0 +1,17 @@
+running develop
+running egg_info
+writing g1_hybrid_localization.egg-info/PKG-INFO
+writing dependency_links to g1_hybrid_localization.egg-info/dependency_links.txt
+writing entry points to g1_hybrid_localization.egg-info/entry_points.txt
+writing requirements to g1_hybrid_localization.egg-info/requires.txt
+writing top-level names to g1_hybrid_localization.egg-info/top_level.txt
+reading manifest file 'g1_hybrid_localization.egg-info/SOURCES.txt'
+writing manifest file 'g1_hybrid_localization.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/install/g1_hybrid_localization/lib/python3.10/site-packages/g1-hybrid-localization.egg-link (link to .)
+Installing g1_sensor_bridge script to /home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/install/g1_hybrid_localization/lib/g1_hybrid_localization
+Installing hybrid_2d_localizer script to /home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/install/g1_hybrid_localization/lib/g1_hybrid_localization
+
+Installed /home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/build/g1_hybrid_localization
+running symlink_data
+symbolically linking /home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/build/g1_hybrid_localization/config/table2_reviewed_prior_20260817.yaml -> /home/fq/BJHYZJ_FQ/navigation_handoff_packages/g1_hybrid_localization_handoff_20260814/install/g1_hybrid_localization/share/g1_hybrid_localization/config

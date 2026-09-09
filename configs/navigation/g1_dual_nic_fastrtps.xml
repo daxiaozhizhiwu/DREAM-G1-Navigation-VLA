@@ -5,7 +5,7 @@
       G1 NX navigation relay profile.
 
       The raw LiDAR / FAST-LIO graph lives on eth10 (192.168.123.164), while
-      the navigation workstation is reached over wlan0 (192.168.0.240).  An
+      the navigation workstation is reached over wlan0 (192.168.5.240).  An
       unconstrained Fast DDS participant can select only the robot-internal
       interface and make the relay invisible to the workstation.  Keep both
       interfaces in one UDP transport so a relay can subscribe internally and
@@ -21,7 +21,7 @@
         <interfaceWhiteList>
           <address>127.0.0.1</address>
           <address>192.168.123.164</address>
-          <address>192.168.0.240</address>
+          <address>192.168.5.240</address>
         </interfaceWhiteList>
       </transport_descriptor>
     </transport_descriptors>

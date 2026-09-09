@@ -1,0 +1,132 @@
+# Audio Model Parameters
+audio:
+  # Whisper supports 16kHz by default
+  sample_rate: 16000
+  # Number of audio channels (1 for mono, 2 for stereo)
+  channels: 1
+  # Recording duration in seconds
+  duration: 5
+  # Max recording time in seconds
+  exceed_time: 20
+  # Silence threshold (lower is more sensitive)
+  threshold: 2000
+  # Duration of silence to end recording, in seconds
+  silence_duration: 5
+  # Enable audio recording
+  audio_record_enable: false
+  # Path to save the recorded audio file
+  audio_file_path: "./tmp_audio.wav"
+
+# TTS Speaker Parameters
+tts:
+  # Enable TTS speaker
+  tts_speak_enable: false
+  # Random seed for TTS
+  tts_random_seed: 1924
+  # Path to save the TTS output audio file
+  tts_output_file: "./tts_audio.wav"
+
+# Cloud Server Infos
+model:
+  # Model name for the cloud server
+  model_select: "deepseek-chat"
+  # model_select: "robobrain"
+
+  # Number of retries for planning
+  model_retry_planning: 5
+  model_dict:
+    # Model name for the cloud server
+    cloud_model: "deepseek-chat"
+    # cloud_model: "robobrain"
+
+    # Deploy for the cloud server
+    cloud_type: "default"
+    # API key for the cloud server (read from .env)
+    cloud_api_key: "${CLOUD_API_KEY}"
+    # cloud_api_key: "EMPTY"
+
+    # URL of the cloud server
+    cloud_server: "https://api.deepseek.com/"
+    # cloud_server: "http://localhost:4567/v1/"
+
+    # Maximum number of chat messages to keep in memory
+    max_chat_message: 50
+# Collaborator Parameters
+collaborator:
+  # Hostname or IP address of the server
+  host: "127.0.0.1"
+  # Port number of the server
+  port: 6379
+  # database number
+  db: 0
+  # Whether clear the database on startup
+  clear: true
+  # Password for server
+  password: 0
+
+# Logging Parameters
+logger:
+  # Name of the master logger
+  master_logger_name: "GlobalAgent"
+  # Log level for task logger
+  master_logger_level: "DEBUG"
+  # Path to save the task log file
+  master_logger_file: ".logs/master_agent.log"
+  # Path to save the robot memory file
+  robot_memory_yaml: ".log/robot_memory.yaml"
+
+# Output reasoning context, time cost and other information
+profiling: true
+
+# scene profile
+profile:
+  path: ./scene/profile.yaml
+
+# Experience memory settings. These do not change the LLM provider.
+experience:
+  exploration_rate: 0.8  # 0=完全依赖经验, 1=完全自由探索
+  auto_save_on_success: true
+
+# Master-side camera diagnosis switch. VLM provider remains configured in slaver/config.yaml.
+camera:
+  enabled: false
+
+# 单罐接待真机链路。默认关闭；VLA地址和现场安全条件确认后改 enabled:true，
+# 或在启动Master的同一终端显式设置 RECEPTION_MODE=real、VLA_BASE_URL=...
+reception_real:
+  enabled: true
+  contract_version: "fq/reception-lan/v1"
+  dream_base_url: "http://192.168.5.185:8001"
+  vla_base_url: "http://192.168.5.194:8091"
+  vla_result_policy: "hand_state_only"
+  runtime_dir: "./sop/runtime/reception"
+  request_timeout_sec: 10
+  dream_poll_interval_sec: 0.5
+  vla_poll_interval_sec: 1.0
+  navigation_timeout_sec: 900
+  navigation_transport_timeout_sec: 30
+  dream_inspection_enabled: false
+  inspection_timeout_sec: 300
+  camera_handoff_timeout_sec: 60
+  door_lateral_timeout_sec: 300
+  vla_timeout_sec: 600
+  place_timeout_sec: 1800
+  snapshot_timeout_sec: 30
+  auto_retry_business_step: false
+  camera_owner: "vla"
+  grasp_camera_view: "left_wrist"
+  place_camera_view: "ego_view"
+  grasp_photo_verification_enabled: false
+  place_photo_verification_enabled: false
+  verification:
+    min_vlm_confidence: 0.5
+    vlm:
+      model: "qwen3-vl-plus"
+      api_base: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+      api_key_env: "VLM_API_KEY"
+      timeout_sec: 120
+    llm:
+      model: "deepseek-chat"
+      api_base: "https://api.deepseek.com"
+      api_key_env: "CLOUD_API_KEY"
+      timeout_sec: 60

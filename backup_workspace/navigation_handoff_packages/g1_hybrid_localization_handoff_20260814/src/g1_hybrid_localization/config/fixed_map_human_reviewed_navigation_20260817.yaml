@@ -1,0 +1,35 @@
+# Fixed-map navigation profile with explicit human localization review.
+# Geometry gates remain unchanged. A stricter static consensus replaces the
+# pre-localization motion requirement because navigation cannot safely move
+# before a global pose exists; the web UI adds a separate human approval gate.
+/**:
+  ros__parameters:
+    require_source_freshness: true
+    initial_linear_window: 3.0
+    initial_angular_window_deg: 60.0
+    initial_translation_prior_weight: 0.03
+    initial_yaw_prior_weight: 0.04
+    initial_max_translation_from_prior: 0.0
+    initial_max_yaw_from_prior_deg: 0.0
+    semantic_support_gate_enabled: false
+
+    # The fixed map contains operator-marked glass doors that MID-360 may not
+    # return during navigation. Initial commitment remains at 0.50 from the
+    # base profile; only post-commit tracking uses this lower hysteresis gate.
+    tracking_minimum_match_score: 0.30
+
+    initial_min_odom_translation_span: 0.0
+    initial_min_odom_yaw_span_deg: 0.0
+    initial_candidate_history_size: 60
+    initial_confirmation_matches: 20
+    initial_consensus_window: 30
+    initial_min_consensus_ratio: 0.85
+    initial_max_translation_spread: 0.20
+    initial_max_yaw_spread_deg: 4.0
+
+    cloud_accumulation_frames: 10
+    stationary_cloud_accumulation_frames: 8
+    stationary_max_translation: 0.015
+    stationary_max_yaw_deg: 1.0
+    stationary_min_bin_observations: 2
+    stationary_range_quantile: 0.20

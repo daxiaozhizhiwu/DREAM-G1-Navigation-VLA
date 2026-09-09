@@ -1,0 +1,125 @@
+schema_version: dream/g1-d435i-factory-calibration/v1
+captured_at: '2026-08-25T14:53:47+08:00'
+capture_mode: read_only_live_device_factory_calibration
+source_host:
+  hostname: unitree-g1-nx4
+  ssh: dev@192.168.0.240
+device:
+  name: Intel RealSense D435I
+  serial_number: '401622070679'
+  firmware_version: 5.15.1.55
+  product_id: '0B3A'
+  physical_port: 1-3-3
+  usb_type_descriptor: '2.1'
+  camera_locked: true
+  note: >-
+    A second Intel RealSense D435 with serial 013222073639 is also connected.
+    Every acquisition must select serial 401622070679 explicitly.
+
+# Directly queried with librealsense depth_sensor::get_depth_scale().
+depth_scale:
+  meters_per_raw_unit_measured: 0.0010000000475
+  meters_per_raw_unit_nominal: 0.001
+  raw_encoding: 16UC1
+
+# Factory video-profile intrinsics from rs-enumerate-devices -c.
+# Matrix convention: [fx, 0, cx; 0, fy, cy; 0, 0, 1].
+factory_profiles:
+  color_640x480_15hz:
+    width: 640
+    height: 480
+    fps: 15
+    distortion_model_librealsense: inverse_brown_conrady
+    distortion_coefficients: [0.0, 0.0, 0.0, 0.0, 0.0]
+    fx: 604.737670898438
+    fy: 604.221618652344
+    cx: 324.630462646484
+    cy: 253.832839965820
+    camera_matrix:
+      - [604.737670898438, 0.0, 324.630462646484]
+      - [0.0, 604.221618652344, 253.832839965820]
+      - [0.0, 0.0, 1.0]
+  depth_640x480_15hz:
+    width: 640
+    height: 480
+    fps: 15
+    distortion_model_librealsense: brown_conrady
+    distortion_coefficients: [0.0, 0.0, 0.0, 0.0, 0.0]
+    fx: 385.593688964844
+    fy: 385.593688964844
+    cx: 319.212036132812
+    cy: 233.034225463867
+    camera_matrix:
+      - [385.593688964844, 0.0, 319.212036132812]
+      - [0.0, 385.593688964844, 233.034225463867]
+      - [0.0, 0.0, 1.0]
+
+# Factory optical transform reported by librealsense. Translation is metres.
+depth_to_color:
+  rotation_row_major:
+    - [0.99997000, 0.00732671, 0.00240928]
+    - [-0.00732236, 0.99997200, -0.00180736]
+    - [-0.00242245, 0.00178966, 0.99999500]
+  translation_m:
+    - 0.014916218817234
+    - 0.000279961212072521
+    - 0.000306159199681133
+
+# DREAM/PBD-AG used color-aligned depth at 640x480 and then resized both RGB
+# and aligned depth to 640x360. Therefore the effective depth intrinsics are
+# the resized COLOR intrinsics, not the native depth profile above.
+dream_rgbd_transport_profile:
+  source_resolution: [640, 480]
+  output_resolution: [640, 360]
+  source_fps: 15
+  rgb_topic: /g1_camera/g1_d435i/color/image_raw
+  depth_topic: /g1_camera/g1_d435i/aligned_depth_to_color/image_raw
+  camera_info_topic: /g1_camera/g1_d435i/color/camera_info
+  optical_frame: g1_d435i_color_optical_frame
+  depth_alignment: depth_to_color
+  resize_method:
+    rgb: area
+    depth: nearest
+    scale_x: 1.0
+    scale_y: 0.75
+  effective_color_and_aligned_depth_intrinsics:
+    width: 640
+    height: 360
+    ros_distortion_model: plumb_bob
+    distortion_coefficients: [0.0, 0.0, 0.0, 0.0, 0.0]
+    fx: 604.7376708984375
+    fy: 453.1662139892578
+    cx: 324.6304626464844
+    cy: 190.37462997436523
+    camera_matrix:
+      - [604.7376708984375, 0.0, 324.6304626464844]
+      - [0.0, 453.1662139892578, 190.37462997436523]
+      - [0.0, 0.0, 1.0]
+    rectification_matrix:
+      - [1.0, 0.0, 0.0]
+      - [0.0, 1.0, 0.0]
+      - [0.0, 0.0, 1.0]
+
+verification:
+  factory_intrinsics_command: rs-enumerate-devices -c
+  factory_options_command: rs-enumerate-devices -o
+  current_depth_scale_api: librealsense depth_sensor::get_depth_scale()
+  historical_live_camera_info: >-
+    debug/g1_two_coke_final_20260818_140240/live/active_object/rgbd_frames/
+    relay_recent/frame_000001079/meta.json
+  historical_live_match:
+    serial_number: true
+    color_intrinsics_after_resize: true
+    distortion_coefficients: true
+    source_and_output_resolution: true
+
+usage_contract:
+  for_raw_color_640x480: factory_profiles.color_640x480_15hz
+  for_raw_depth_640x480: factory_profiles.depth_640x480_15hz
+  for_aligned_depth_to_color_640x480: factory_profiles.color_640x480_15hz
+  for_dream_aligned_rgbd_640x360: dream_rgbd_transport_profile.effective_color_and_aligned_depth_intrinsics
+  base_to_camera_extrinsic_included: false
+  note: >-
+    Camera factory intrinsics remain valid when the rigid mount moves, but
+    base_T_camera does not. Use the separately surveyed/current mount
+    extrinsic only after confirming that the camera installation has not moved.

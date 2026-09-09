@@ -1,0 +1,12 @@
+[console_scripts]
+create_map = g1pilot.navigation.create_map:main
+dijkstra_planner = g1pilot.navigation.dijkstra_planner:main
+g1_hardware_bridge = g1pilot.navigation.g1_hardware_bridge:main
+g1_sensor_bridge = g1pilot.navigation.g1_sensor_bridge:main
+nav2point = g1pilot.navigation.nav2point:main
+navigation_sim = g1pilot.navigation.navigation_sim:main
+operator_console = g1pilot.operator_console:main
+pointcloud_to_occupancy = g1pilot.navigation.pointcloud_to_occupancy:main
+sim_sensor_bridge = g1pilot.navigation.sim_sensor_bridge:main
+sonic_sim_odometry = g1pilot.navigation.sonic_sim_odometry:main
+

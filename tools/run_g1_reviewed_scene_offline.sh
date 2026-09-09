@@ -3,8 +3,8 @@ set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUNDLE="${G1_FIXED_COARSE_BUNDLE:-$ROOT/configs/demo/g1_reviewed_coarse_active.json}"
-DREAM_PYTHON="${DREAM_PYTHON:-/home/dream/miniforge3/envs/dream/bin/python}"
-RERUN_BIN="${RERUN_BIN:-/home/dream/miniforge3/envs/dream/bin/rerun}"
+DREAM_PYTHON="${DREAM_PYTHON:-/home/fq/miniforge3/envs/dream/bin/python}"
+RERUN_BIN="${RERUN_BIN:-/home/fq/miniforge3/envs/dream/bin/rerun}"
 STAMP="$(date +%Y%m%d_%H%M%S)"
 OUT="${OUTPUT_DIR:-$ROOT/debug/g1_reviewed_scene_offline_$STAMP}"
 

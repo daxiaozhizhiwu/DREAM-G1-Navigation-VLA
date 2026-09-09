@@ -1,7 +1,7 @@
 schema_version: dream/reviewed-inspection-viewpoints/v1
 frame_id: reviewed_map
 bundle_id: g1_reviewed_coarse_20260812_rev0002
-bundle_path: /opt/DREAM/configs/demo/g1_reviewed_coarse_20260812_rev0002.json
+bundle_path: /home/fq/BJHYZJ_FQ/DREAM/configs/demo/g1_reviewed_coarse_20260812_rev0002.json
 bundle_sha256: 5d130268219c39bfbf68f909cc74497001d0b52b9ef2651fcb21d0a0fa379250
 requirements:
   table_1: 2

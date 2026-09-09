@@ -1,0 +1,16 @@
+{
+  "schema_version": "dream/g1-navigation-version-snapshot/v1",
+  "snapshot_id": "20260819_pre_terminal_position_latch_v1",
+  "created_offline": true,
+  "reason": "Preserve the working version before inspection-pose position latch and final-yaw reversal tuning.",
+  "files": {
+    "g1_fixed_map_relocalize_navigation_workflow.sh": "fa50cf6ab1dcef9956e8eb18cbe96b82cbaa942da0f34b38a9d9da3a5d49aeee",
+    "g1_hybrid_localization_web_view.py": "693329b7b07ea8aa6d5be9f97bf91515d7b53624cf5fdddd1b2c2c3e7b572aaf",
+    "g1_local_navigation_runtime_patch_manifest.json": "88febc545dc71f5a500952601a130c8e4d3662ec3e8ced5692c6f043e714c0bf",
+    "nav2point.py": "c6aad5d8b230a4ca12fbd18d8080f31a36fd122330b9235b92a27715846f105a",
+    "navigation_sonic.launch.py": "81ed5190832a91cc9e284d3488d390709f5c2273d2979189d1781c882b0ef027",
+    "test_nav2point_safety.py": "c565bd424cdd437b5bd0812ca2b17aba99a6628860a5982fdc304cc161d5e138",
+    "test_turn_execution_gate.py": "16643fc50ad8c040e61eeea88253ab48c104c8e8900c6da97f36c695648db7c6",
+    "turn_execution_gate.py": "57e10d41fca2bd6e567e12f5f8f01bdc9c15f1602e329ceb82988e8584af5feb"
+  }
+}

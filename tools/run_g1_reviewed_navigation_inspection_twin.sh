@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PYTHON="${DREAM_PYTHON:-/home/dream/miniforge3/envs/dream/bin/python}"
+PYTHON="${DREAM_PYTHON:-/home/fq/miniforge3/envs/dream/bin/python}"
 : "${DREAM_HOST_IP:?请设置感知主机有线/Wi-Fi 地址 DREAM_HOST_IP}"
 : "${DISPATCH_ENABLE_FILE:?请设置本次会话专用 DISPATCH_ENABLE_FILE；启动时必须不存在}"
 : "${DREAM_NAVIGATION_LIVE_API_ACK:?请设置正式高层接口安全确认}"

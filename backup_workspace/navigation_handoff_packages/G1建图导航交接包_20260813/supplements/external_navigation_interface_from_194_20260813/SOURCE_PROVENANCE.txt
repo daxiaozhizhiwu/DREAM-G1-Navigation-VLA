@@ -1,0 +1,4 @@
+source_host=lgj_4090@192.168.0.194
+source_path=/home/lgj_4090/文档/sonic_wbc/GR00T-WholeBodyControl/external_navigation_interface
+source_git_state=untracked
+captured_at=2026-08-13T20:25:00+08:00

@@ -35,12 +35,14 @@ def main() -> int:
     if args.robot_radius_m < 0.10:
         raise ValueError("reviewed queue validation radius must not be below 0.10 m")
     order = [value.strip() for value in args.order.split(",") if value.strip()]
-    expected_order = [
-        "table_2", "relay_1", "relay_2", "relay_3", "table_1"
+    expected_orders = [
+        ["table_2", "relay_1", "relay_2", "relay_3", "table_1"],
+        ["table_2", "relay_1", "relay_2", "relay_3", "relay_4"],
     ]
-    if order != expected_order:
+    if order not in expected_orders:
         raise ValueError(
-            "operational reviewed queue must be " + ",".join(expected_order)
+            "operational reviewed queue must be one of: "
+            + " | ".join(",".join(value) for value in expected_orders)
         )
 
     module = load_web_module()

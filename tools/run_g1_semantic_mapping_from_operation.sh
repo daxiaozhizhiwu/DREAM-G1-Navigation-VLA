@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -Eeo pipefail
 
-ROOT="${DREAM_ROOT:-/opt/DREAM}"
+ROOT="${DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
 : "${OUT:?Set OUT to a new semantic-map session directory}"
 : "${ROBOT_CAMERA_CONFIG:?Set ROBOT_CAMERA_CONFIG to surveyed G1 base_T_camera YAML}"
 : "${LIVE_MAP_SESSION_CONTRACT:?Set LIVE_MAP_SESSION_CONTRACT to the generated session contract}"
 
 set +u
-source /home/dream/miniforge3/etc/profile.d/conda.sh
+source /home/fq/miniforge3/etc/profile.d/conda.sh
 conda activate dream_det
 source /opt/ros/humble/setup.bash
 set -u

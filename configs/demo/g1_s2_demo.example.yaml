@@ -5,7 +5,7 @@ paths:
   runs_root: /DATA/DREAM/incremental_runs/demo_room_v001
   current_env: /tmp/g1_dream_last_run.env
   runtime_state: /tmp/g1_dream_demo_services.json
-  class_file: /opt/DREAM/configs/scene_graph/household_classes.txt
+  class_file: /home/fq/BJHYZJ_FQ/DREAM/configs/scene_graph/household_classes.txt
 
 robot:
   capture_host: 10.11.32.162
@@ -21,7 +21,7 @@ navigation:
   ros_domain_id: 0
   frame_id: map
   action_name: /navigate_to_pose
-  nav2_workspace: /opt/dream-workspace/nav2_ws
+  nav2_workspace: /home/fq/BJHYZJ_FQ/nav2_ws
   launch_nav2_stack: true
   nav2_use_rviz: true
   enable_motion: true
@@ -39,8 +39,8 @@ world_state:
   pose_stale_sec: 2.0
 
 mapping:
-  command_file: /opt/DREAM/tools/run_g1_mapping_demo.sh
+  command_file: /home/fq/BJHYZJ_FQ/DREAM/tools/run_g1_mapping_demo.sh
 
 inspection:
   enabled: true
-  command_file: /opt/DREAM/tools/run_g1_fine_inspection_demo.sh
+  command_file: /home/fq/BJHYZJ_FQ/DREAM/tools/run_g1_fine_inspection_demo.sh

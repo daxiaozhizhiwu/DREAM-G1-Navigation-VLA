@@ -42,11 +42,11 @@ args=(
   --keepouts "$KEEP_OUTS"
   --nav-host "${NAV_HOST:-192.168.0.194}"
   --nav-user "${NAV_USER:-lgj_4090}"
-  --nav-ssh-key "${NAV_SSH_KEY:-/home/dream/.ssh/id_ed25519}"
+  --nav-ssh-key "${NAV_SSH_KEY:-/home/fq/.ssh/id_ed25519}"
   --nx-host "${NX_HOST:-192.168.0.240}"
   --nx-user "${NX_USER:-dev}"
-  --remote-root "${NAV_RUNTIME_ROOT:-/opt/sonic_wbc/g1-navigation-runtime}"
-  --navigation-project-root "${NAV_PROJECT_ROOT:-/opt/sonic_wbc/GR00T-WholeBodyControl}"
+  --remote-root "${NAV_RUNTIME_ROOT:-/home/lgj_4090/文档/sonic_wbc/g1-navigation-runtime}"
+  --navigation-project-root "${NAV_PROJECT_ROOT:-/home/lgj_4090/文档/sonic_wbc/GR00T-WholeBodyControl}"
   --real-control-ack "${SONIC_REAL_CONTROL_ACK:-}"
   --complete-ready-timeout-sec "${FULL_STACK_READY_TIMEOUT_SEC:-900}"
 )
@@ -89,7 +89,7 @@ if ! ssh-add -l >/dev/null 2>&1; then
   eval "$(ssh-agent -s)" >/dev/null
   agent_started=1
 fi
-if ! ssh-add "${NAV_SSH_KEY:-/home/dream/.ssh/id_ed25519}" >/dev/null; then
+if ! ssh-add "${NAV_SSH_KEY:-/home/fq/.ssh/id_ed25519}" >/dev/null; then
   if [[ "$agent_started" == 1 ]]; then
     ssh-agent -k >/dev/null 2>&1 || true
   fi

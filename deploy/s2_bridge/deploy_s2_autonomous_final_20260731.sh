@@ -5,7 +5,7 @@ DEPLOY_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUNDLE_ROOT="${DEPLOY_ROOT}/final_20260731"
 LAPTOP_HOST="${S2_LAPTOP_HOST:-10.11.32.179}"
 LAPTOP_USER="${S2_LAPTOP_USER:-fq}"
-IDENTITY_FILE="${S2_LAPTOP_IDENTITY:-/home/dream/.ssh/id_ed25519}"
+IDENTITY_FILE="${S2_LAPTOP_IDENTITY:-/home/fq/.ssh/id_ed25519}"
 KNOWN_HOSTS="${S2_LAPTOP_KNOWN_HOSTS:-/tmp/s2_laptop_known_hosts}"
 REMOTE_STAGE="/tmp/s2_autonomous_final_20260731"
 
@@ -59,7 +59,7 @@ echo "[deploy-s2-auto] checking GPU-host -> laptop -> S2 links"
 "${ssh_args[@]}" "${remote}" \
   "test \"\$(hostname)\" = fq-Latitude-5490 &&
    ping -c 3 -W 1 192.168.127.10 >/dev/null &&
-   test -d /home/dream/nav2/.git"
+   test -d /home/fq/nav2/.git"
 
 running="$(
   "${ssh_args[@]}" "${remote}" \
@@ -104,8 +104,8 @@ fi
 "${ssh_args[@]}" "${remote}" 'bash -s' <<'REMOTE'
 set -euo pipefail
 
-repo=/home/dream/nav2
-bridge=/home/dream/dream_s2_bridge
+repo=/home/fq/nav2
+bridge=/home/fq/dream_s2_bridge
 stage=/tmp/s2_autonomous_final_20260731
 expected_commit=fbe0e4a7491de35552fab13fea1279d2db43822e
 actual_commit="$(git -C "${repo}" rev-parse HEAD)"
@@ -168,7 +168,7 @@ require_runtime_hash \
   "${repo}/nav2_ws/install/setup.bash"
 
 stamp="$(date +%Y%m%d_%H%M%S)"
-backup="/home/dream/s2_nav2_backups/s2_autonomous_final_${stamp}"
+backup="/home/fq/s2_nav2_backups/s2_autonomous_final_${stamp}"
 mkdir -p \
   "${backup}/nav2/bin" \
   "${backup}/nav2/tools" \
@@ -306,7 +306,7 @@ REMOTE
 
 echo
 echo "[deploy-s2-auto] next step (interactive laptop SSH):"
-echo "  cd /home/dream/nav2"
+echo "  cd /home/fq/nav2"
 echo "  export S2_NETWORK_INTERFACE=enp0s31f6"
 echo "  export S2_NAV2_USE_RVIZ=false"
 echo "  export S2_AUTO_MAPPING_MAX_RUNTIME_SEC=180"

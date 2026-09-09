@@ -80,8 +80,8 @@
     },
     "source_frame": "map",
     "target_frame": "dream_semantic_map",
-    "semantic_pose_file": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_105931/semantic/g1_map_nav_active_mapping_20260814_105931/nav_map_latest.json",
-    "state_file": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_105931/semantic/g1_map_nav_active_mapping_20260814_105931/lidar_semantic_alignment_samples.json",
+    "semantic_pose_file": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_105931/semantic/g1_map_nav_active_mapping_20260814_105931/nav_map_latest.json",
+    "state_file": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_105931/semantic/g1_map_nav_active_mapping_20260814_105931/lidar_semantic_alignment_samples.json",
     "updated_at": "2026-08-14T11:09:21+0800"
   }
 }

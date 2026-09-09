@@ -1,0 +1,55 @@
+g1_perception_navigation_gateway:
+  ros__parameters:
+    map_frame: map
+    base_frame: base_footprint
+
+    # API published by the perception host.
+    input_map_id_topic: /perception_navigation/map_id
+    input_localization_session_topic: /perception_navigation/localization_session_id
+    input_map_topic: /perception_navigation/map
+    input_pose_topic: /perception_navigation/pose
+    input_confidence_topic: /perception_navigation/confidence
+    input_heartbeat_topic: /perception_navigation/heartbeat
+    input_goal_topic: /perception_navigation/goal
+    input_cancel_topic: /perception_navigation/cancel
+
+    # Existing local operator and navigation feedback topics.
+    input_operator_enable_topic: /g1pilot/auto_enable
+    input_emergency_stop_topic: /g1pilot/emergency_stop
+    input_goal_reached_topic: /g1pilot/goal_reached
+    input_path_topic: /g1pilot/path
+
+    # Immutable input contract of the proven navigation motion chain.
+    output_map_topic: /g1pilot/navigation_map
+    output_pose_topic: /lidar_odometry/pose_fixed
+    output_goal_topic: /g1pilot/goal
+    output_cancel_topic: /g1pilot/cancel
+
+    # API feedback consumed by the perception host.
+    ready_topic: /perception_navigation/ready
+    status_topic: /perception_navigation/status
+    api_goal_reached_topic: /perception_navigation/goal_reached
+
+    pose_arrival_timeout: 0.50
+    pose_source_maximum_age: 0.50
+    goal_source_maximum_age: 2.00
+    maximum_future_timestamp: 0.10
+    confidence_timeout: 0.50
+    heartbeat_timeout: 0.75
+    operator_enable_timeout: 0.75
+    confidence_threshold: 0.70
+    localization_hold_time: 1.00
+
+    # Variances: 0.20 m standard deviation and 10 degree standard deviation.
+    maximum_xy_variance: 0.04
+    maximum_yaw_variance: 0.03046174198
+
+    # A legitimate larger global correction must change localization_session_id.
+    maximum_pose_jump: 0.50
+    maximum_yaw_jump: 0.5235987756
+
+    occupancy_threshold: 50
+    allow_unknown_robot_pose: false
+    allow_unknown_goal: false
+    maximum_map_cells: 25000000
+    status_rate: 10.0

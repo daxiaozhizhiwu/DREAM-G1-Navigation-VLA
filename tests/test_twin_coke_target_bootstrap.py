@@ -845,7 +845,7 @@ def test_simulated_operation_frame_uses_atomic_live_receiver_layout(tmp_path: Pa
     result = SOURCE_MODULE.save_atomic_operation_frame(
         tmp_path,
         seq=17,
-        stamp_ns=CHANGE_ME789,
+        stamp_ns=123456789,
         rgb=rgb,
         depth_m=depth_m,
         camera_K=camera_K,

@@ -1,0 +1,4 @@
+[console_scripts]
+g1_sensor_bridge = g1_hybrid_localization.g1_sensor_bridge:main
+hybrid_2d_localizer = g1_hybrid_localization.hybrid_localizer:main
+

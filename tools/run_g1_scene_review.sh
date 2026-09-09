@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-ROOT="${DREAM_ROOT:-/opt/DREAM}"
+ROOT="${DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
 RUN_DIR="${1:-}"
 if [[ -z "$RUN_DIR" ]]; then
   echo "usage: bash tools/run_g1_scene_review.sh debug/g1_complete_teleop_twin_<timestamp>" >&2
@@ -17,7 +17,7 @@ if [[ ! -d "$RUN_DIR" ]]; then
 fi
 
 set +u
-source /home/dream/miniforge3/etc/profile.d/conda.sh
+source /home/fq/miniforge3/etc/profile.d/conda.sh
 conda activate dream
 set -u
 

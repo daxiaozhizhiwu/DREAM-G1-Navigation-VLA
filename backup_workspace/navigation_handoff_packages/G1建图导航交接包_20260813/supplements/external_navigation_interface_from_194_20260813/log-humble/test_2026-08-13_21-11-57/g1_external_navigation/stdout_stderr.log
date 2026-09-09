@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: build-humble/g1_external_navigation/.pytest_cache
+rootdir: /home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/supplements/external_navigation_interface_from_194_20260813
+plugins: ament-pep257-0.12.15, launch-testing-ros-0.19.13, ament-xmllint-0.12.15, ament-copyright-0.12.15, ament-lint-0.12.15, launch-testing-1.0.14, ament-flake8-0.12.15, cov-3.0.0, colcon-core-0.21.0
+collected 7 items
+
+test/test_validation.py .......                                          [100%]
+
+- generated xml file: /home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/supplements/external_navigation_interface_from_194_20260813/build-humble/g1_external_navigation/pytest.xml -
+============================== 7 passed in 0.03s ===============================

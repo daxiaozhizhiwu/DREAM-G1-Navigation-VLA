@@ -5,8 +5,8 @@ set -euo pipefail
 # existing DREAM, FoundationPose, Isaac Sim, or OmniGibson environments.
 
 ACTION="${1:-check}"
-ISAAC_ROS_WS="${ISAAC_ROS_WS:-/home/dream/isaac_ros_ws}"
-DREAM_ROOT="${DREAM_ROOT:-/opt/DREAM}"
+ISAAC_ROS_WS="${ISAAC_ROS_WS:-/home/fq/isaac_ros_ws}"
+DREAM_ROOT="${DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
 COMMON_REPO="$ISAAC_ROS_WS/src/isaac_ros_common"
 NVBLOX_REPO="$ISAAC_ROS_WS/src/isaac_ros_nvblox"
 RELEASE="${ISAAC_ROS_RELEASE:-release-3.2}"

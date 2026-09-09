@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Source this file before launching the locally compiled Nav2 workspace.
 
-S2_NAV2_WS="${S2_NAV2_WS:-/opt/dream-workspace/nav2_ws}"
+S2_NAV2_WS="${S2_NAV2_WS:-/home/fq/BJHYZJ_FQ/nav2_ws}"
 S2_NAV2_DEPS="${S2_NAV2_DEPS:-${S2_NAV2_WS}/local_deps}"
 S2_NAV2_ROS_LOCAL="${S2_NAV2_DEPS}/opt/ros/humble"
 
@@ -50,6 +50,6 @@ set -u
 export ROS_DOMAIN_ID="${S2_ROS_DOMAIN_ID:-0}"
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 export ROS_DISABLE_DAEMON=1
-export CYCLONEDDS_URI="file://${S2_CYCLONEDDS_CONFIG:-/opt/DREAM/configs/robots/s2_cyclonedds.xml}"
+export CYCLONEDDS_URI="file://${S2_CYCLONEDDS_CONFIG:-/home/fq/BJHYZJ_FQ/DREAM/configs/robots/s2_cyclonedds.xml}"
 
 echo "[s2-nav2] workspace=${S2_NAV2_WS} domain=${ROS_DOMAIN_ID}"

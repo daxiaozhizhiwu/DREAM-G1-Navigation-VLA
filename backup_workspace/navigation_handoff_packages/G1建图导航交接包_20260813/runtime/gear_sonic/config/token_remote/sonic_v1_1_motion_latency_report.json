@@ -1,0 +1,545 @@
+{
+  "format": "sonic_token_motion_latency_v1",
+  "source": "/home/lgj_4090/文档/sonic_wbc/GR00T-WholeBodyControl/gear_sonic/data/pose_primitives/raw/sonic_v1_1_forward_turn_recollect_20260806",
+  "measurement_notes": [
+    "Latency is measured from the token sequencer enter_start frame.",
+    "Onsets must persist for 0.16 s to reject one-frame motion noise.",
+    "Real recordings expose IMU/base yaw and joints but no global XY translation; null translation latency is not zero displacement."
+  ],
+  "records": [
+    {
+      "recording": "forward_normal_r01_20260806_105837",
+      "primitive": "forward_normal",
+      "repetition": 1,
+      "sample_rate_hz": 49.997,
+      "command_to_leg_activity_s": 0.24,
+      "command_to_base_yaw_1deg_s": 0.32,
+      "command_to_torso_yaw_1deg_s": 0.36,
+      "command_to_waist_yaw_1deg_s": 0.9601,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9401,
+      "recorded_exit_to_stand_s": 0.74
+    },
+    {
+      "recording": "forward_normal_r02_20260806_105913",
+      "primitive": "forward_normal",
+      "repetition": 2,
+      "sample_rate_hz": 50.008,
+      "command_to_leg_activity_s": 0.22,
+      "command_to_base_yaw_1deg_s": 0.32,
+      "command_to_torso_yaw_1deg_s": 0.3599,
+      "command_to_waist_yaw_1deg_s": 2.1397,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9599,
+      "recorded_exit_to_stand_s": 0.7599
+    },
+    {
+      "recording": "forward_normal_r03_20260806_110056",
+      "primitive": "forward_normal",
+      "repetition": 3,
+      "sample_rate_hz": 50.07,
+      "command_to_leg_activity_s": 0.2397,
+      "command_to_base_yaw_1deg_s": 0.3795,
+      "command_to_torso_yaw_1deg_s": 0.4194,
+      "command_to_waist_yaw_1deg_s": 2.2169,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9586,
+      "recorded_exit_to_stand_s": 0.7589
+    },
+    {
+      "recording": "forward_run_r01_20260806_115351",
+      "primitive": "forward_run",
+      "repetition": 1,
+      "sample_rate_hz": 50.019,
+      "command_to_leg_activity_s": 1.9193,
+      "command_to_base_yaw_1deg_s": 2.4991,
+      "command_to_torso_yaw_1deg_s": 0.7397,
+      "command_to_waist_yaw_1deg_s": 2.0992,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9596,
+      "recorded_exit_to_stand_s": 0.7597
+    },
+    {
+      "recording": "forward_run_r02_20260806_115430",
+      "primitive": "forward_run",
+      "repetition": 2,
+      "sample_rate_hz": 49.986,
+      "command_to_leg_activity_s": 2.0206,
+      "command_to_base_yaw_1deg_s": 0.4401,
+      "command_to_torso_yaw_1deg_s": 0.4201,
+      "command_to_waist_yaw_1deg_s": 2.2606,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9403,
+      "recorded_exit_to_stand_s": 0.7402
+    },
+    {
+      "recording": "forward_run_r03_20260806_115731",
+      "primitive": "forward_run",
+      "repetition": 3,
+      "sample_rate_hz": 50.01,
+      "command_to_leg_activity_s": 1.9596,
+      "command_to_base_yaw_1deg_s": 0.5399,
+      "command_to_torso_yaw_1deg_s": 0.4399,
+      "command_to_waist_yaw_1deg_s": 0.4599,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9598,
+      "recorded_exit_to_stand_s": 0.7598
+    },
+    {
+      "recording": "forward_slow_r01_20260806_103149",
+      "primitive": "forward_slow",
+      "repetition": 1,
+      "sample_rate_hz": 50.01,
+      "command_to_leg_activity_s": 0.24,
+      "command_to_base_yaw_1deg_s": 0.3199,
+      "command_to_torso_yaw_1deg_s": 0.4199,
+      "command_to_waist_yaw_1deg_s": 1.6597,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9598,
+      "recorded_exit_to_stand_s": 0.7598
+    },
+    {
+      "recording": "forward_slow_r02_20260806_105604",
+      "primitive": "forward_slow",
+      "repetition": 2,
+      "sample_rate_hz": 50.027,
+      "command_to_leg_activity_s": 0.2998,
+      "command_to_base_yaw_1deg_s": 0.4797,
+      "command_to_torso_yaw_1deg_s": 0.5197,
+      "command_to_waist_yaw_1deg_s": 0.8795,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9595,
+      "recorded_exit_to_stand_s": 0.7596
+    },
+    {
+      "recording": "forward_slow_r03_20260806_105625",
+      "primitive": "forward_slow",
+      "repetition": 3,
+      "sample_rate_hz": 50.007,
+      "command_to_leg_activity_s": 0.22,
+      "command_to_base_yaw_1deg_s": 0.3,
+      "command_to_torso_yaw_1deg_s": 0.32,
+      "command_to_waist_yaw_1deg_s": 0.9199,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9599,
+      "recorded_exit_to_stand_s": 0.7599
+    },
+    {
+      "recording": "turn_left_continuous_r01_20260806_110154",
+      "primitive": "turn_left_continuous",
+      "repetition": 1,
+      "sample_rate_hz": 50.015,
+      "command_to_leg_activity_s": 0.2199,
+      "command_to_base_yaw_1deg_s": 0.2599,
+      "command_to_torso_yaw_1deg_s": 0.2999,
+      "command_to_waist_yaw_1deg_s": 0.3399,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9597,
+      "recorded_exit_to_stand_s": 0.7598
+    },
+    {
+      "recording": "turn_left_continuous_r02_20260806_110257",
+      "primitive": "turn_left_continuous",
+      "repetition": 2,
+      "sample_rate_hz": 50.017,
+      "command_to_leg_activity_s": 0.3199,
+      "command_to_base_yaw_1deg_s": 0.2799,
+      "command_to_torso_yaw_1deg_s": 0.2799,
+      "command_to_waist_yaw_1deg_s": 1.6395,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9597,
+      "recorded_exit_to_stand_s": 0.7597
+    },
+    {
+      "recording": "turn_left_continuous_r03_20260806_110321",
+      "primitive": "turn_left_continuous",
+      "repetition": 3,
+      "sample_rate_hz": 50.035,
+      "command_to_leg_activity_s": 0.2398,
+      "command_to_base_yaw_1deg_s": 0.2398,
+      "command_to_torso_yaw_1deg_s": 0.2198,
+      "command_to_waist_yaw_1deg_s": 0.3198,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9593,
+      "recorded_exit_to_stand_s": 0.7595
+    },
+    {
+      "recording": "turn_left_normal_r01_20260806_115805",
+      "primitive": "turn_left_normal",
+      "repetition": 1,
+      "sample_rate_hz": 50.088,
+      "command_to_leg_activity_s": 0.2595,
+      "command_to_base_yaw_1deg_s": 0.2795,
+      "command_to_torso_yaw_1deg_s": 0.2995,
+      "command_to_waist_yaw_1deg_s": 0.4193,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9583,
+      "recorded_exit_to_stand_s": 0.7587
+    },
+    {
+      "recording": "turn_left_normal_r02_20260806_115818",
+      "primitive": "turn_left_normal",
+      "repetition": 2,
+      "sample_rate_hz": 49.976,
+      "command_to_leg_activity_s": 0.2401,
+      "command_to_base_yaw_1deg_s": 0.2801,
+      "command_to_torso_yaw_1deg_s": 0.3001,
+      "command_to_waist_yaw_1deg_s": 0.9004,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9404,
+      "recorded_exit_to_stand_s": 0.7404
+    },
+    {
+      "recording": "turn_left_normal_r03_20260806_115830",
+      "primitive": "turn_left_normal",
+      "repetition": 3,
+      "sample_rate_hz": 49.98,
+      "command_to_leg_activity_s": 0.2201,
+      "command_to_base_yaw_1deg_s": 0.2601,
+      "command_to_torso_yaw_1deg_s": 0.2801,
+      "command_to_waist_yaw_1deg_s": 1.2605,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9404,
+      "recorded_exit_to_stand_s": 0.7403
+    },
+    {
+      "recording": "turn_right_continuous_r01_20260806_110347",
+      "primitive": "turn_right_continuous",
+      "repetition": 1,
+      "sample_rate_hz": 50.021,
+      "command_to_leg_activity_s": 0.2199,
+      "command_to_base_yaw_1deg_s": 0.3399,
+      "command_to_torso_yaw_1deg_s": 0.6797,
+      "command_to_waist_yaw_1deg_s": 1.8192,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9596,
+      "recorded_exit_to_stand_s": 0.7597
+    },
+    {
+      "recording": "turn_right_continuous_r02_20260806_110411",
+      "primitive": "turn_right_continuous",
+      "repetition": 2,
+      "sample_rate_hz": 50.034,
+      "command_to_leg_activity_s": 0.2199,
+      "command_to_base_yaw_1deg_s": 0.2998,
+      "command_to_torso_yaw_1deg_s": 0.3398,
+      "command_to_waist_yaw_1deg_s": 0.4197,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9593,
+      "recorded_exit_to_stand_s": 0.7595
+    },
+    {
+      "recording": "turn_right_continuous_r03_20260806_110435",
+      "primitive": "turn_right_continuous",
+      "repetition": 3,
+      "sample_rate_hz": 50.047,
+      "command_to_leg_activity_s": 0.4196,
+      "command_to_base_yaw_1deg_s": 0.2598,
+      "command_to_torso_yaw_1deg_s": 0.6394,
+      "command_to_waist_yaw_1deg_s": 1.3987,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9591,
+      "recorded_exit_to_stand_s": 0.7593
+    },
+    {
+      "recording": "turn_right_normal_r01_20260806_115844",
+      "primitive": "turn_right_normal",
+      "repetition": 1,
+      "sample_rate_hz": 50.046,
+      "command_to_leg_activity_s": 0.2198,
+      "command_to_base_yaw_1deg_s": 0.3397,
+      "command_to_torso_yaw_1deg_s": 0.6194,
+      "command_to_waist_yaw_1deg_s": 1.1989,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9591,
+      "recorded_exit_to_stand_s": 0.7593
+    },
+    {
+      "recording": "turn_right_normal_r02_20260806_115856",
+      "primitive": "turn_right_normal",
+      "repetition": 2,
+      "sample_rate_hz": 49.977,
+      "command_to_leg_activity_s": 0.2201,
+      "command_to_base_yaw_1deg_s": 0.3802,
+      "command_to_torso_yaw_1deg_s": 0.5803,
+      "command_to_waist_yaw_1deg_s": 0.4002,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9404,
+      "recorded_exit_to_stand_s": 0.7403
+    },
+    {
+      "recording": "turn_right_normal_r03_20260806_115908",
+      "primitive": "turn_right_normal",
+      "repetition": 3,
+      "sample_rate_hz": 50.055,
+      "command_to_leg_activity_s": 0.2397,
+      "command_to_base_yaw_1deg_s": 0.2997,
+      "command_to_torso_yaw_1deg_s": 0.3396,
+      "command_to_waist_yaw_1deg_s": 0.6193,
+      "command_to_translation_1cm_s": null,
+      "translation_observable": false,
+      "command_to_stable_loop_s": 0.9589,
+      "recorded_exit_to_stand_s": 0.7592
+    }
+  ],
+  "summary": {
+    "forward_normal": {
+      "samples": 3,
+      "command_to_leg_activity_s": {
+        "median": 0.2397,
+        "minimum": 0.22,
+        "maximum": 0.24
+      },
+      "command_to_base_yaw_1deg_s": {
+        "median": 0.32,
+        "minimum": 0.32,
+        "maximum": 0.3795
+      },
+      "command_to_torso_yaw_1deg_s": {
+        "median": 0.36,
+        "minimum": 0.3599,
+        "maximum": 0.4194
+      },
+      "command_to_waist_yaw_1deg_s": {
+        "median": 2.1397,
+        "minimum": 0.9601,
+        "maximum": 2.2169
+      },
+      "command_to_translation_1cm_s": null,
+      "command_to_stable_loop_s": {
+        "median": 0.9586,
+        "minimum": 0.9401,
+        "maximum": 0.9599
+      },
+      "recorded_exit_to_stand_s": {
+        "median": 0.7589,
+        "minimum": 0.74,
+        "maximum": 0.7599
+      }
+    },
+    "forward_run": {
+      "samples": 3,
+      "command_to_leg_activity_s": {
+        "median": 1.9596,
+        "minimum": 1.9193,
+        "maximum": 2.0206
+      },
+      "command_to_base_yaw_1deg_s": {
+        "median": 0.5399,
+        "minimum": 0.4401,
+        "maximum": 2.4991
+      },
+      "command_to_torso_yaw_1deg_s": {
+        "median": 0.4399,
+        "minimum": 0.4201,
+        "maximum": 0.7397
+      },
+      "command_to_waist_yaw_1deg_s": {
+        "median": 2.0992,
+        "minimum": 0.4599,
+        "maximum": 2.2606
+      },
+      "command_to_translation_1cm_s": null,
+      "command_to_stable_loop_s": {
+        "median": 0.9596,
+        "minimum": 0.9403,
+        "maximum": 0.9598
+      },
+      "recorded_exit_to_stand_s": {
+        "median": 0.7597,
+        "minimum": 0.7402,
+        "maximum": 0.7598
+      }
+    },
+    "forward_slow": {
+      "samples": 3,
+      "command_to_leg_activity_s": {
+        "median": 0.24,
+        "minimum": 0.22,
+        "maximum": 0.2998
+      },
+      "command_to_base_yaw_1deg_s": {
+        "median": 0.3199,
+        "minimum": 0.3,
+        "maximum": 0.4797
+      },
+      "command_to_torso_yaw_1deg_s": {
+        "median": 0.4199,
+        "minimum": 0.32,
+        "maximum": 0.5197
+      },
+      "command_to_waist_yaw_1deg_s": {
+        "median": 0.9199,
+        "minimum": 0.8795,
+        "maximum": 1.6597
+      },
+      "command_to_translation_1cm_s": null,
+      "command_to_stable_loop_s": {
+        "median": 0.9598,
+        "minimum": 0.9595,
+        "maximum": 0.9599
+      },
+      "recorded_exit_to_stand_s": {
+        "median": 0.7598,
+        "minimum": 0.7596,
+        "maximum": 0.7599
+      }
+    },
+    "turn_left_continuous": {
+      "samples": 3,
+      "command_to_leg_activity_s": {
+        "median": 0.2398,
+        "minimum": 0.2199,
+        "maximum": 0.3199
+      },
+      "command_to_base_yaw_1deg_s": {
+        "median": 0.2599,
+        "minimum": 0.2398,
+        "maximum": 0.2799
+      },
+      "command_to_torso_yaw_1deg_s": {
+        "median": 0.2799,
+        "minimum": 0.2198,
+        "maximum": 0.2999
+      },
+      "command_to_waist_yaw_1deg_s": {
+        "median": 0.3399,
+        "minimum": 0.3198,
+        "maximum": 1.6395
+      },
+      "command_to_translation_1cm_s": null,
+      "command_to_stable_loop_s": {
+        "median": 0.9597,
+        "minimum": 0.9593,
+        "maximum": 0.9597
+      },
+      "recorded_exit_to_stand_s": {
+        "median": 0.7597,
+        "minimum": 0.7595,
+        "maximum": 0.7598
+      }
+    },
+    "turn_left_normal": {
+      "samples": 3,
+      "command_to_leg_activity_s": {
+        "median": 0.2401,
+        "minimum": 0.2201,
+        "maximum": 0.2595
+      },
+      "command_to_base_yaw_1deg_s": {
+        "median": 0.2795,
+        "minimum": 0.2601,
+        "maximum": 0.2801
+      },
+      "command_to_torso_yaw_1deg_s": {
+        "median": 0.2995,
+        "minimum": 0.2801,
+        "maximum": 0.3001
+      },
+      "command_to_waist_yaw_1deg_s": {
+        "median": 0.9004,
+        "minimum": 0.4193,
+        "maximum": 1.2605
+      },
+      "command_to_translation_1cm_s": null,
+      "command_to_stable_loop_s": {
+        "median": 0.9404,
+        "minimum": 0.9404,
+        "maximum": 0.9583
+      },
+      "recorded_exit_to_stand_s": {
+        "median": 0.7404,
+        "minimum": 0.7403,
+        "maximum": 0.7587
+      }
+    },
+    "turn_right_continuous": {
+      "samples": 3,
+      "command_to_leg_activity_s": {
+        "median": 0.2199,
+        "minimum": 0.2199,
+        "maximum": 0.4196
+      },
+      "command_to_base_yaw_1deg_s": {
+        "median": 0.2998,
+        "minimum": 0.2598,
+        "maximum": 0.3399
+      },
+      "command_to_torso_yaw_1deg_s": {
+        "median": 0.6394,
+        "minimum": 0.3398,
+        "maximum": 0.6797
+      },
+      "command_to_waist_yaw_1deg_s": {
+        "median": 1.3987,
+        "minimum": 0.4197,
+        "maximum": 1.8192
+      },
+      "command_to_translation_1cm_s": null,
+      "command_to_stable_loop_s": {
+        "median": 0.9593,
+        "minimum": 0.9591,
+        "maximum": 0.9596
+      },
+      "recorded_exit_to_stand_s": {
+        "median": 0.7595,
+        "minimum": 0.7593,
+        "maximum": 0.7597
+      }
+    },
+    "turn_right_normal": {
+      "samples": 3,
+      "command_to_leg_activity_s": {
+        "median": 0.2201,
+        "minimum": 0.2198,
+        "maximum": 0.2397
+      },
+      "command_to_base_yaw_1deg_s": {
+        "median": 0.3397,
+        "minimum": 0.2997,
+        "maximum": 0.3802
+      },
+      "command_to_torso_yaw_1deg_s": {
+        "median": 0.5803,
+        "minimum": 0.3396,
+        "maximum": 0.6194
+      },
+      "command_to_waist_yaw_1deg_s": {
+        "median": 0.6193,
+        "minimum": 0.4002,
+        "maximum": 1.1989
+      },
+      "command_to_translation_1cm_s": null,
+      "command_to_stable_loop_s": {
+        "median": 0.9589,
+        "minimum": 0.9404,
+        "maximum": 0.9591
+      },
+      "recorded_exit_to_stand_s": {
+        "median": 0.7592,
+        "minimum": 0.7403,
+        "maximum": 0.7593
+      }
+    }
+  }
+}

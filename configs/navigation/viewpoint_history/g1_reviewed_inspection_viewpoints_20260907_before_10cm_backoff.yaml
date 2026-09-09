@@ -1,0 +1,68 @@
+schema_version: dream/navigation-map-inspection-viewpoints/v2
+frame_id: navigation_map
+bundle_id: g1_reviewed_coarse_20260814_mapnav153610_rev0004
+bundle_path: /home/fq/BJHYZJ_FQ/DREAM/configs/demo/g1_reviewed_coarse_20260814_mapnav153610_rev0004.json
+bundle_sha256: bf3d0f4dd2480c186e5f32c4974d3e9fdc23ad5bf197c436c8ee43184a5eede3
+navigation_map:
+  map_id: sha256:96060426d32d
+  content_sha256: 96060426d32d4dab4c18495b43e2b72a12306dd1c0ee6eafd6b5ca22eb422fbc
+  frame_id: map
+  frame_semantics: operator-approved LiDAR navigation OccupancyGrid
+  yaml: /home/fq/BJHYZJ_FQ/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_obstacles_v3_green_clear.yaml
+  pgm: /home/fq/BJHYZJ_FQ/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_obstacles_v3_green_clear.pgm
+  resolution_m: 0.05000000074505806
+  origin:
+  - -8.10624335434946
+  - -4.88288295439142
+  - 0
+  mode: trinary
+  negate: 0
+  occupied_thresh: 0.65
+  free_thresh: 0.196
+  g1map: /home/fq/BJHYZJ_FQ/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_obstacles_v3_green_clear.g1map.json
+  g1map_sha256: 92fe22df7b3e38e7ae089ea5ea2294a907d414accc93f94f92b4555cbff3a0b8
+  g1map_format: g1pilot-editable-map-v1
+  g1map_anchor_pose:
+  - -1.0015331905192402
+  - -2.086301744931489
+  - 0.9844157792435737
+  robot_radius_m: 0.15
+requirements:
+  table_1: 1
+  table_2: 1
+operator_reviewed: true
+created_at: '2026-08-14T16:16:52+08:00'
+updated_at: '2026-09-05T10:29:10'
+viewpoints:
+  table_1:
+  - viewpoint_id: table_1::navigation_fixed_01
+    navigation_goal_xyt:
+    - 3.0873798986272165
+    - 8.279995338440145
+    - 1.175238157458919
+    yaw_deg: 67.336186
+    fixed_orientation: true
+    source: operator_recorded_from_live_accepted_localization
+    recorded_at: '2026-08-19T11:23:11.939'
+    recorded_map_sha256: 96060426d32d4dab4c18495b43e2b72a12306dd1c0ee6eafd6b5ca22eb422fbc
+    recorded_localization:
+      score: 0.7588038465976703
+      inlier_ratio: 0.9625
+      coverage: 0.9958333333333333
+      gateway_confidence: 0.7588038444519043
+  table_2:
+  - viewpoint_id: table_2::navigation_fixed_01
+    navigation_goal_xyt:
+    - 1.0037570440435382
+    - 1.1319511254960262
+    - -0.3050338025357986
+    yaw_deg: -17.477149
+    fixed_orientation: true
+    source: operator_recorded_from_live_accepted_localization
+    recorded_at: '2026-09-05T10:29:10.154'
+    recorded_map_sha256: 96060426d32d4dab4c18495b43e2b72a12306dd1c0ee6eafd6b5ca22eb422fbc
+    recorded_localization:
+      score: 0.6961134546521887
+      inlier_ratio: 0.8458333333333333
+      coverage: 0.9833333333333333
+      gateway_confidence: 0.6961134672164917

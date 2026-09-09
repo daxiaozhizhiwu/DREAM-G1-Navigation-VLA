@@ -1,0 +1,513 @@
+[0.076s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', '--log-base', 'g1pilot_ros/log-humble', 'test', '--packages-select', 'g1pilot', '--build-base', 'g1pilot_ros/build-humble', '--install-base', 'g1pilot_ros/install-humble']
+[0.076s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base='g1pilot_ros/log-humble', log_level=None, verb_name='test', build_base='/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros/build-humble', install_base='/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros/install-humble', merge_install=False, test_result_base=None, retest_until_fail=0, retest_until_pass=0, abort_on_error=False, return_code_on_test_failure=False, executor='parallel', parallel_workers=32, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['g1pilot'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], ctest_args=None, python_testing=None, pytest_args=None, pytest_with_coverage=False, unittest_args=None, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x726501e4ddb0>, verb_extension=<colcon_core.verb.test.TestVerb object at 0x726501e4cbe0>, main=<bound method TestVerb.main of <colcon_core.verb.test.TestVerb object at 0x726501e4cbe0>>)
+[0.145s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.146s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.146s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.146s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.146s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.146s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.146s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime'
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.151s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(LICENSES) by extensions ['ignore', 'ignore_ament_install']
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(LICENSES) by extension 'ignore'
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(LICENSES) by extension 'ignore_ament_install'
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(LICENSES) by extensions ['colcon_pkg']
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(LICENSES) by extension 'colcon_pkg'
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(LICENSES) by extensions ['colcon_meta']
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(LICENSES) by extension 'colcon_meta'
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(LICENSES) by extensions ['ros']
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(LICENSES) by extension 'ros'
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(LICENSES) by extensions ['cmake', 'python']
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(LICENSES) by extension 'cmake'
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(LICENSES) by extension 'python'
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(LICENSES) by extensions ['python_setup_py']
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(LICENSES) by extension 'python_setup_py'
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(g1pilot_ros) by extensions ['ignore', 'ignore_ament_install']
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(g1pilot_ros) by extension 'ignore'
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(g1pilot_ros) by extension 'ignore_ament_install'
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(g1pilot_ros) by extensions ['colcon_pkg']
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(g1pilot_ros) by extension 'colcon_pkg'
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(g1pilot_ros) by extensions ['colcon_meta']
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(g1pilot_ros) by extension 'colcon_meta'
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(g1pilot_ros) by extensions ['ros']
+[0.152s] Level 1:colcon.colcon_core.package_identification:_identify(g1pilot_ros) by extension 'ros'
+[0.153s] DEBUG:colcon.colcon_core.package_identification:Package 'g1pilot_ros' with type 'ros.ament_python' and name 'g1pilot'
+[0.153s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic) by extensions ['ignore', 'ignore_ament_install']
+[0.153s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic) by extension 'ignore'
+[0.153s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic) by extension 'ignore_ament_install'
+[0.153s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic) by extensions ['colcon_pkg']
+[0.153s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic) by extension 'colcon_pkg'
+[0.153s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic) by extensions ['colcon_meta']
+[0.153s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic) by extension 'colcon_meta'
+[0.153s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic) by extensions ['ros']
+[0.153s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic) by extension 'ros'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic) by extensions ['cmake', 'python']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic) by extension 'cmake'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic) by extension 'python'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic) by extensions ['python_setup_py']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic) by extension 'python_setup_py'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/__pycache__) by extensions ['ignore', 'ignore_ament_install']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/__pycache__) by extension 'ignore'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/__pycache__) by extension 'ignore_ament_install'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/__pycache__) by extensions ['colcon_pkg']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/__pycache__) by extension 'colcon_pkg'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/__pycache__) by extensions ['colcon_meta']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/__pycache__) by extension 'colcon_meta'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/__pycache__) by extensions ['ros']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/__pycache__) by extension 'ros'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/__pycache__) by extensions ['cmake', 'python']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/__pycache__) by extension 'cmake'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/__pycache__) by extension 'python'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/__pycache__) by extensions ['python_setup_py']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/__pycache__) by extension 'python_setup_py'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config) by extensions ['ignore', 'ignore_ament_install']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config) by extension 'ignore'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config) by extension 'ignore_ament_install'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config) by extensions ['colcon_pkg']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config) by extension 'colcon_pkg'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config) by extensions ['colcon_meta']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config) by extension 'colcon_meta'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config) by extensions ['ros']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config) by extension 'ros'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config) by extensions ['cmake', 'python']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config) by extension 'cmake'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config) by extension 'python'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config) by extensions ['python_setup_py']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config) by extension 'python_setup_py'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config/token_remote) by extensions ['ignore', 'ignore_ament_install']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config/token_remote) by extension 'ignore'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config/token_remote) by extension 'ignore_ament_install'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config/token_remote) by extensions ['colcon_pkg']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config/token_remote) by extension 'colcon_pkg'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config/token_remote) by extensions ['colcon_meta']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config/token_remote) by extension 'colcon_meta'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config/token_remote) by extensions ['ros']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config/token_remote) by extension 'ros'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config/token_remote) by extensions ['cmake', 'python']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config/token_remote) by extension 'cmake'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config/token_remote) by extension 'python'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config/token_remote) by extensions ['python_setup_py']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/config/token_remote) by extension 'python_setup_py'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data) by extensions ['ignore', 'ignore_ament_install']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data) by extension 'ignore'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data) by extension 'ignore_ament_install'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data) by extensions ['colcon_pkg']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data) by extension 'colcon_pkg'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data) by extensions ['colcon_meta']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data) by extension 'colcon_meta'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data) by extensions ['ros']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data) by extension 'ros'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data) by extensions ['cmake', 'python']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data) by extension 'cmake'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data) by extension 'python'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data) by extensions ['python_setup_py']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data) by extension 'python_setup_py'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives) by extensions ['ignore', 'ignore_ament_install']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives) by extension 'ignore'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives) by extension 'ignore_ament_install'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives) by extensions ['colcon_pkg']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives) by extension 'colcon_pkg'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives) by extensions ['colcon_meta']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives) by extension 'colcon_meta'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives) by extensions ['ros']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives) by extension 'ros'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives) by extensions ['cmake', 'python']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives) by extension 'cmake'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives) by extension 'python'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives) by extensions ['python_setup_py']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives) by extension 'python_setup_py'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived) by extensions ['ignore', 'ignore_ament_install']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived) by extension 'ignore'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived) by extension 'ignore_ament_install'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived) by extensions ['colcon_pkg']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived) by extension 'colcon_pkg'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived) by extensions ['colcon_meta']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived) by extension 'colcon_meta'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived) by extensions ['ros']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived) by extension 'ros'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived) by extensions ['cmake', 'python']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived) by extension 'cmake'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived) by extension 'python'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived) by extensions ['python_setup_py']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived) by extension 'python_setup_py'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3) by extensions ['ignore', 'ignore_ament_install']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3) by extension 'ignore'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3) by extension 'ignore_ament_install'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3) by extensions ['colcon_pkg']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3) by extension 'colcon_pkg'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3) by extensions ['colcon_meta']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3) by extension 'colcon_meta'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3) by extensions ['ros']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3) by extension 'ros'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3) by extensions ['cmake', 'python']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3) by extension 'cmake'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3) by extension 'python'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3) by extensions ['python_setup_py']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3) by extension 'python_setup_py'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/backward_continuous_r01_20260805_165700) by extensions ['ignore', 'ignore_ament_install']
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/backward_continuous_r01_20260805_165700) by extension 'ignore'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/backward_continuous_r01_20260805_165700) by extension 'ignore_ament_install'
+[0.155s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/backward_continuous_r01_20260805_165700) by extensions ['colcon_pkg']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/backward_continuous_r01_20260805_165700) by extension 'colcon_pkg'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/backward_continuous_r01_20260805_165700) by extensions ['colcon_meta']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/backward_continuous_r01_20260805_165700) by extension 'colcon_meta'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/backward_continuous_r01_20260805_165700) by extensions ['ros']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/backward_continuous_r01_20260805_165700) by extension 'ros'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/backward_continuous_r01_20260805_165700) by extensions ['cmake', 'python']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/backward_continuous_r01_20260805_165700) by extension 'cmake'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/backward_continuous_r01_20260805_165700) by extension 'python'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/backward_continuous_r01_20260805_165700) by extensions ['python_setup_py']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/backward_continuous_r01_20260805_165700) by extension 'python_setup_py'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_normal_r02_20260806_105913) by extensions ['ignore', 'ignore_ament_install']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_normal_r02_20260806_105913) by extension 'ignore'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_normal_r02_20260806_105913) by extension 'ignore_ament_install'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_normal_r02_20260806_105913) by extensions ['colcon_pkg']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_normal_r02_20260806_105913) by extension 'colcon_pkg'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_normal_r02_20260806_105913) by extensions ['colcon_meta']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_normal_r02_20260806_105913) by extension 'colcon_meta'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_normal_r02_20260806_105913) by extensions ['ros']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_normal_r02_20260806_105913) by extension 'ros'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_normal_r02_20260806_105913) by extensions ['cmake', 'python']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_normal_r02_20260806_105913) by extension 'cmake'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_normal_r02_20260806_105913) by extension 'python'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_normal_r02_20260806_105913) by extensions ['python_setup_py']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_normal_r02_20260806_105913) by extension 'python_setup_py'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_run_r01_20260806_115351) by extensions ['ignore', 'ignore_ament_install']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_run_r01_20260806_115351) by extension 'ignore'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_run_r01_20260806_115351) by extension 'ignore_ament_install'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_run_r01_20260806_115351) by extensions ['colcon_pkg']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_run_r01_20260806_115351) by extension 'colcon_pkg'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_run_r01_20260806_115351) by extensions ['colcon_meta']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_run_r01_20260806_115351) by extension 'colcon_meta'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_run_r01_20260806_115351) by extensions ['ros']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_run_r01_20260806_115351) by extension 'ros'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_run_r01_20260806_115351) by extensions ['cmake', 'python']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_run_r01_20260806_115351) by extension 'cmake'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_run_r01_20260806_115351) by extension 'python'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_run_r01_20260806_115351) by extensions ['python_setup_py']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_run_r01_20260806_115351) by extension 'python_setup_py'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_slow_r01_20260806_103149) by extensions ['ignore', 'ignore_ament_install']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_slow_r01_20260806_103149) by extension 'ignore'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_slow_r01_20260806_103149) by extension 'ignore_ament_install'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_slow_r01_20260806_103149) by extensions ['colcon_pkg']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_slow_r01_20260806_103149) by extension 'colcon_pkg'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_slow_r01_20260806_103149) by extensions ['colcon_meta']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_slow_r01_20260806_103149) by extension 'colcon_meta'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_slow_r01_20260806_103149) by extensions ['ros']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_slow_r01_20260806_103149) by extension 'ros'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_slow_r01_20260806_103149) by extensions ['cmake', 'python']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_slow_r01_20260806_103149) by extension 'cmake'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_slow_r01_20260806_103149) by extension 'python'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_slow_r01_20260806_103149) by extensions ['python_setup_py']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/forward_slow_r01_20260806_103149) by extension 'python_setup_py'
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/stand_r01_20260805_165259) by extensions ['ignore', 'ignore_ament_install']
+[0.156s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/stand_r01_20260805_165259) by extension 'ignore'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/stand_r01_20260805_165259) by extension 'ignore_ament_install'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/stand_r01_20260805_165259) by extensions ['colcon_pkg']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/stand_r01_20260805_165259) by extension 'colcon_pkg'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/stand_r01_20260805_165259) by extensions ['colcon_meta']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/stand_r01_20260805_165259) by extension 'colcon_meta'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/stand_r01_20260805_165259) by extensions ['ros']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/stand_r01_20260805_165259) by extension 'ros'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/stand_r01_20260805_165259) by extensions ['cmake', 'python']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/stand_r01_20260805_165259) by extension 'cmake'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/stand_r01_20260805_165259) by extension 'python'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/stand_r01_20260805_165259) by extensions ['python_setup_py']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/stand_r01_20260805_165259) by extension 'python_setup_py'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_left_continuous_r03_20260805_170053) by extensions ['ignore', 'ignore_ament_install']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_left_continuous_r03_20260805_170053) by extension 'ignore'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_left_continuous_r03_20260805_170053) by extension 'ignore_ament_install'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_left_continuous_r03_20260805_170053) by extensions ['colcon_pkg']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_left_continuous_r03_20260805_170053) by extension 'colcon_pkg'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_left_continuous_r03_20260805_170053) by extensions ['colcon_meta']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_left_continuous_r03_20260805_170053) by extension 'colcon_meta'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_left_continuous_r03_20260805_170053) by extensions ['ros']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_left_continuous_r03_20260805_170053) by extension 'ros'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_left_continuous_r03_20260805_170053) by extensions ['cmake', 'python']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_left_continuous_r03_20260805_170053) by extension 'cmake'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_left_continuous_r03_20260805_170053) by extension 'python'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_left_continuous_r03_20260805_170053) by extensions ['python_setup_py']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_left_continuous_r03_20260805_170053) by extension 'python_setup_py'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_right_continuous_r01_20260805_170108) by extensions ['ignore', 'ignore_ament_install']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_right_continuous_r01_20260805_170108) by extension 'ignore'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_right_continuous_r01_20260805_170108) by extension 'ignore_ament_install'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_right_continuous_r01_20260805_170108) by extensions ['colcon_pkg']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_right_continuous_r01_20260805_170108) by extension 'colcon_pkg'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_right_continuous_r01_20260805_170108) by extensions ['colcon_meta']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_right_continuous_r01_20260805_170108) by extension 'colcon_meta'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_right_continuous_r01_20260805_170108) by extensions ['ros']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_right_continuous_r01_20260805_170108) by extension 'ros'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_right_continuous_r01_20260805_170108) by extensions ['cmake', 'python']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_right_continuous_r01_20260805_170108) by extension 'cmake'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_right_continuous_r01_20260805_170108) by extension 'python'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_right_continuous_r01_20260805_170108) by extensions ['python_setup_py']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/strafe_right_continuous_r01_20260805_170108) by extension 'python_setup_py'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_continuous_r01_20260806_110154) by extensions ['ignore', 'ignore_ament_install']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_continuous_r01_20260806_110154) by extension 'ignore'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_continuous_r01_20260806_110154) by extension 'ignore_ament_install'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_continuous_r01_20260806_110154) by extensions ['colcon_pkg']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_continuous_r01_20260806_110154) by extension 'colcon_pkg'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_continuous_r01_20260806_110154) by extensions ['colcon_meta']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_continuous_r01_20260806_110154) by extension 'colcon_meta'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_continuous_r01_20260806_110154) by extensions ['ros']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_continuous_r01_20260806_110154) by extension 'ros'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_continuous_r01_20260806_110154) by extensions ['cmake', 'python']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_continuous_r01_20260806_110154) by extension 'cmake'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_continuous_r01_20260806_110154) by extension 'python'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_continuous_r01_20260806_110154) by extensions ['python_setup_py']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_continuous_r01_20260806_110154) by extension 'python_setup_py'
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_normal_r03_20260806_115830) by extensions ['ignore', 'ignore_ament_install']
+[0.157s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_normal_r03_20260806_115830) by extension 'ignore'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_normal_r03_20260806_115830) by extension 'ignore_ament_install'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_normal_r03_20260806_115830) by extensions ['colcon_pkg']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_normal_r03_20260806_115830) by extension 'colcon_pkg'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_normal_r03_20260806_115830) by extensions ['colcon_meta']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_normal_r03_20260806_115830) by extension 'colcon_meta'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_normal_r03_20260806_115830) by extensions ['ros']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_normal_r03_20260806_115830) by extension 'ros'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_normal_r03_20260806_115830) by extensions ['cmake', 'python']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_normal_r03_20260806_115830) by extension 'cmake'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_normal_r03_20260806_115830) by extension 'python'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_normal_r03_20260806_115830) by extensions ['python_setup_py']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_left_normal_r03_20260806_115830) by extension 'python_setup_py'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_continuous_r02_20260806_110411) by extensions ['ignore', 'ignore_ament_install']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_continuous_r02_20260806_110411) by extension 'ignore'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_continuous_r02_20260806_110411) by extension 'ignore_ament_install'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_continuous_r02_20260806_110411) by extensions ['colcon_pkg']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_continuous_r02_20260806_110411) by extension 'colcon_pkg'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_continuous_r02_20260806_110411) by extensions ['colcon_meta']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_continuous_r02_20260806_110411) by extension 'colcon_meta'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_continuous_r02_20260806_110411) by extensions ['ros']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_continuous_r02_20260806_110411) by extension 'ros'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_continuous_r02_20260806_110411) by extensions ['cmake', 'python']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_continuous_r02_20260806_110411) by extension 'cmake'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_continuous_r02_20260806_110411) by extension 'python'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_continuous_r02_20260806_110411) by extensions ['python_setup_py']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_continuous_r02_20260806_110411) by extension 'python_setup_py'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_normal_r03_20260806_115908) by extensions ['ignore', 'ignore_ament_install']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_normal_r03_20260806_115908) by extension 'ignore'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_normal_r03_20260806_115908) by extension 'ignore_ament_install'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_normal_r03_20260806_115908) by extensions ['colcon_pkg']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_normal_r03_20260806_115908) by extension 'colcon_pkg'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_normal_r03_20260806_115908) by extensions ['colcon_meta']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_normal_r03_20260806_115908) by extension 'colcon_meta'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_normal_r03_20260806_115908) by extensions ['ros']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_normal_r03_20260806_115908) by extension 'ros'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_normal_r03_20260806_115908) by extensions ['cmake', 'python']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_normal_r03_20260806_115908) by extension 'cmake'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_normal_r03_20260806_115908) by extension 'python'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_normal_r03_20260806_115908) by extensions ['python_setup_py']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/data/pose_primitives/derived/sonic_v1_1_motion_control_v3/turn_right_normal_r03_20260806_115908) by extension 'python_setup_py'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation) by extensions ['ignore', 'ignore_ament_install']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation) by extension 'ignore'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation) by extension 'ignore_ament_install'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation) by extensions ['colcon_pkg']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation) by extension 'colcon_pkg'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation) by extensions ['colcon_meta']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation) by extension 'colcon_meta'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation) by extensions ['ros']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation) by extension 'ros'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation) by extensions ['cmake', 'python']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation) by extension 'cmake'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation) by extension 'python'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation) by extensions ['python_setup_py']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation) by extension 'python_setup_py'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation/__pycache__) by extensions ['ignore', 'ignore_ament_install']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation/__pycache__) by extension 'ignore'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation/__pycache__) by extension 'ignore_ament_install'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation/__pycache__) by extensions ['colcon_pkg']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation/__pycache__) by extension 'colcon_pkg'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation/__pycache__) by extensions ['colcon_meta']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation/__pycache__) by extension 'colcon_meta'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation/__pycache__) by extensions ['ros']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation/__pycache__) by extension 'ros'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation/__pycache__) by extensions ['cmake', 'python']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation/__pycache__) by extension 'cmake'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation/__pycache__) by extension 'python'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation/__pycache__) by extensions ['python_setup_py']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/navigation/__pycache__) by extension 'python_setup_py'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts) by extensions ['ignore', 'ignore_ament_install']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts) by extension 'ignore'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts) by extension 'ignore_ament_install'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts) by extensions ['colcon_pkg']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts) by extension 'colcon_pkg'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts) by extensions ['colcon_meta']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts) by extension 'colcon_meta'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts) by extensions ['ros']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts) by extension 'ros'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts) by extensions ['cmake', 'python']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts) by extension 'cmake'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts) by extension 'python'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts) by extensions ['python_setup_py']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts) by extension 'python_setup_py'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts/__pycache__) by extensions ['ignore', 'ignore_ament_install']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts/__pycache__) by extension 'ignore'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts/__pycache__) by extension 'ignore_ament_install'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts/__pycache__) by extensions ['colcon_pkg']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts/__pycache__) by extension 'colcon_pkg'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts/__pycache__) by extensions ['colcon_meta']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts/__pycache__) by extension 'colcon_meta'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts/__pycache__) by extensions ['ros']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts/__pycache__) by extension 'ros'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts/__pycache__) by extensions ['cmake', 'python']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts/__pycache__) by extension 'cmake'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts/__pycache__) by extension 'python'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts/__pycache__) by extensions ['python_setup_py']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/scripts/__pycache__) by extension 'python_setup_py'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils) by extensions ['ignore', 'ignore_ament_install']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils) by extension 'ignore'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils) by extension 'ignore_ament_install'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils) by extensions ['colcon_pkg']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils) by extension 'colcon_pkg'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils) by extensions ['colcon_meta']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils) by extension 'colcon_meta'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils) by extensions ['ros']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils) by extension 'ros'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils) by extensions ['cmake', 'python']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils) by extension 'cmake'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils) by extension 'python'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils) by extensions ['python_setup_py']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils) by extension 'python_setup_py'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/__pycache__) by extensions ['ignore', 'ignore_ament_install']
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/__pycache__) by extension 'ignore'
+[0.159s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/__pycache__) by extension 'ignore_ament_install'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/__pycache__) by extensions ['colcon_pkg']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/__pycache__) by extension 'colcon_pkg'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/__pycache__) by extensions ['colcon_meta']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/__pycache__) by extension 'colcon_meta'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/__pycache__) by extensions ['ros']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/__pycache__) by extension 'ros'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/__pycache__) by extensions ['cmake', 'python']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/__pycache__) by extension 'cmake'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/__pycache__) by extension 'python'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/__pycache__) by extensions ['python_setup_py']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/__pycache__) by extension 'python_setup_py'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop) by extensions ['ignore', 'ignore_ament_install']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop) by extension 'ignore'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop) by extension 'ignore_ament_install'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop) by extensions ['colcon_pkg']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop) by extension 'colcon_pkg'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop) by extensions ['colcon_meta']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop) by extension 'colcon_meta'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop) by extensions ['ros']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop) by extension 'ros'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop) by extensions ['cmake', 'python']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop) by extension 'cmake'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop) by extension 'python'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop) by extensions ['python_setup_py']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop) by extension 'python_setup_py'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq) by extensions ['ignore', 'ignore_ament_install']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq) by extension 'ignore'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq) by extension 'ignore_ament_install'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq) by extensions ['colcon_pkg']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq) by extension 'colcon_pkg'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq) by extensions ['colcon_meta']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq) by extension 'colcon_meta'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq) by extensions ['ros']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq) by extension 'ros'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq) by extensions ['cmake', 'python']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq) by extension 'cmake'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq) by extension 'python'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq) by extensions ['python_setup_py']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq) by extension 'python_setup_py'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq/__pycache__) by extensions ['ignore', 'ignore_ament_install']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq/__pycache__) by extension 'ignore'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq/__pycache__) by extension 'ignore_ament_install'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq/__pycache__) by extensions ['colcon_pkg']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq/__pycache__) by extension 'colcon_pkg'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq/__pycache__) by extensions ['colcon_meta']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq/__pycache__) by extension 'colcon_meta'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq/__pycache__) by extensions ['ros']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq/__pycache__) by extension 'ros'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq/__pycache__) by extensions ['cmake', 'python']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq/__pycache__) by extension 'cmake'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq/__pycache__) by extension 'python'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq/__pycache__) by extensions ['python_setup_py']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(gear_sonic/utils/teleop/zmq/__pycache__) by extension 'python_setup_py'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['ignore', 'ignore_ament_install']
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'ignore'
+[0.160s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'ignore_ament_install'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['colcon_pkg']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'colcon_pkg'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['colcon_meta']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'colcon_meta'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['ros']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'ros'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['cmake', 'python']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'cmake'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'python'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['python_setup_py']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'python_setup_py'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests) by extensions ['ignore', 'ignore_ament_install']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests) by extension 'ignore'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests) by extension 'ignore_ament_install'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests) by extensions ['colcon_pkg']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests) by extension 'colcon_pkg'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests) by extensions ['colcon_meta']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests) by extension 'colcon_meta'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests) by extensions ['ros']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests) by extension 'ros'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests) by extensions ['cmake', 'python']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests) by extension 'cmake'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests) by extension 'python'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests) by extensions ['python_setup_py']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests) by extension 'python_setup_py'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests/__pycache__) by extensions ['ignore', 'ignore_ament_install']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests/__pycache__) by extension 'ignore'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests/__pycache__) by extension 'ignore_ament_install'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests/__pycache__) by extensions ['colcon_pkg']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests/__pycache__) by extension 'colcon_pkg'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests/__pycache__) by extensions ['colcon_meta']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests/__pycache__) by extension 'colcon_meta'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests/__pycache__) by extensions ['ros']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests/__pycache__) by extension 'ros'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests/__pycache__) by extensions ['cmake', 'python']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests/__pycache__) by extension 'cmake'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests/__pycache__) by extension 'python'
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests/__pycache__) by extensions ['python_setup_py']
+[0.161s] Level 1:colcon.colcon_core.package_identification:_identify(tests/__pycache__) by extension 'python_setup_py'
+[0.161s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.161s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.161s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.161s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.161s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.162s] Level 5:colcon.colcon_core.verb:set package 'g1pilot' test argument 'ctest_args' from command line to 'None'
+[0.162s] Level 5:colcon.colcon_core.verb:set package 'g1pilot' test argument 'python_testing' from command line to 'None'
+[0.162s] Level 5:colcon.colcon_core.verb:set package 'g1pilot' test argument 'pytest_args' from command line to 'None'
+[0.162s] Level 5:colcon.colcon_core.verb:set package 'g1pilot' test argument 'pytest_with_coverage' from command line to 'False'
+[0.162s] Level 5:colcon.colcon_core.verb:set package 'g1pilot' test argument 'unittest_args' from command line to 'None'
+[0.162s] Level 5:colcon.colcon_core.verb:set package 'g1pilot' test argument 'retest_until_pass' from command line to '0'
+[0.162s] Level 5:colcon.colcon_core.verb:set package 'g1pilot' test argument 'retest_until_fail' from command line to '0'
+[0.162s] DEBUG:colcon.colcon_core.verb.test:Testing package 'g1pilot' with the following arguments: {'build_base': '/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros/build-humble/g1pilot', 'ctest_args': None, 'install_base': '/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros/install-humble/g1pilot', 'path': '/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros', 'pytest_args': None, 'pytest_with_coverage': False, 'python_testing': None, 'retest_until_fail': 0, 'retest_until_pass': 0, 'test_result_base': None, 'unittest_args': None}
+[0.162s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.163s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.163s] INFO:colcon.colcon_ros.task.ament_python.test:Testing ROS package in '/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros' with build type'ament_python'
+[0.163s] INFO:colcon.colcon_core.task.python.test:Testing Python package in '/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros'
+[0.164s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.164s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.164s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.273s] Level 1:colcon.colcon_core.task.python.test:test() by extension 'pytest'
+[0.274s] Level 1:colcon.colcon_core.task.python.test:test.step() by extension 'pytest'
+[0.275s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros': CONDA_PROMPT_MODIFIER=(base) PYTEST_ADDOPTS=--tb=short --junit-xml=/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros/build-humble/g1pilot/pytest.xml --junit-prefix=g1pilot -o cache_dir=/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros/build-humble/g1pilot/.pytest_cache PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros/build-humble/g1pilot:/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros/install-humble/g1pilot/lib/python3.10/site-packages:/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros:/opt/ros/humble/lib/python3.10/site-packages:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages /usr/bin/python3 -m pytest
+[1.034s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[1.034s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[1.034s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros' returned '0': CONDA_PROMPT_MODIFIER=(base) PYTEST_ADDOPTS=--tb=short --junit-xml=/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros/build-humble/g1pilot/pytest.xml --junit-prefix=g1pilot -o cache_dir=/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros/build-humble/g1pilot/.pytest_cache PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros/build-humble/g1pilot:/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros/install-humble/g1pilot/lib/python3.10/site-packages:/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros:/opt/ros/humble/lib/python3.10/site-packages:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages /usr/bin/python3 -m pytest
+[1.034s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[1.034s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[1.039s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[1.039s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[1.039s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[1.051s] DEBUG:colcon.colcon_core.event_reactor:joined thread

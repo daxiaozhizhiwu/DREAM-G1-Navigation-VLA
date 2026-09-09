@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -eo pipefail
 
-ROOT=/opt/DREAM
+ROOT=/home/fq/BJHYZJ_FQ/DREAM
 set +u
-source /home/dream/miniforge3/etc/profile.d/conda.sh
+source /home/fq/miniforge3/etc/profile.d/conda.sh
 conda activate dream_det
 if [[ ( -z "${OUT:-}" || -z "${REL:-}" ) && -f /tmp/g1_dream_last_run.env ]]; then
   source /tmp/g1_dream_last_run.env
@@ -272,7 +272,7 @@ python tools/run_g1_local_inspection.py \
   --evidence-semantic-source-frames "$G1_EVIDENCE_SEMANTIC_SOURCE_FRAMES" \
   --evidence-vlm-context-frames "$G1_EVIDENCE_VLM_CONTEXT_FRAMES" \
   --backend qwen_grounded_sam2 \
-  --dovsg-root /opt/dream-workspace/dovsg/DovSG \
+  --dovsg-root /home/fq/BJHYZJ_FQ/dovsg/DovSG \
   --local-classes "$G1_FINE_CLASS_FILE" \
   --local-taxonomy "$G1_FINE_TAXONOMY" \
   --box-threshold 0.12 \

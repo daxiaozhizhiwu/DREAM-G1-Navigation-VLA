@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="${S2_DREAM_ROOT:-/opt/DREAM}"
-WS="${S2_NAV2_WS:-/opt/dream-workspace/nav2_ws}"
+ROOT="${S2_DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
+WS="${S2_NAV2_WS:-/home/fq/BJHYZJ_FQ/nav2_ws}"
 
 set +u
 source "${ROOT}/tools/s2_nav2_source_env.sh"

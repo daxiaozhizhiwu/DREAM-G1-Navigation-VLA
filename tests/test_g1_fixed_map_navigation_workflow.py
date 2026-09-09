@@ -12,7 +12,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 HANDOFF = Path(
-    "/opt/dream-workspace/navigation_handoff_packages/"
+    "/home/fq/BJHYZJ_FQ/navigation_handoff_packages/"
     "G1建图导航交接包_20260813"
 )
 
@@ -52,6 +52,7 @@ def test_workflow_preserves_human_gates_before_real_goal():
     assert 'payload.get("worker_ready") is True' in source
     assert "POSE_TF_READY_ATTEMPTS=1200" in source
     assert "--auto-relocalization-recovery" in source
+    assert "--localization-input-freshness-sec 0.85" in source
     assert "--recovery-maximum-attempts 3" in source
     assert "run_g1_reviewed_relation_rerun.py" in source
     assert "http://127.0.0.1:9876" in source
@@ -64,7 +65,8 @@ def test_workflow_preserves_human_gates_before_real_goal():
     assert "1 0 0 0 0 1 0 0 0 0 1 0.8" in source
     assert "-1 0 0 0 0 -1 0 0 0 0 1 0.8" not in source
     assert "--enable-reviewed-queue" in source
-    assert "--reviewed-queue-order table_2,relay_1,relay_2,relay_3,table_1" in source
+    assert 'local reviewed_queue_order="table_2,relay_1,relay_2,relay_3,table_1"' in source
+    assert "--reviewed-queue-order $reviewed_queue_order" in source
     assert "G1_REVIEWED_QUEUE_START_AT" in source
     assert "--reviewed-queue-start-at" in source
     assert "--require-inspection-completion" in source
@@ -87,12 +89,23 @@ def test_workflow_preserves_human_gates_before_real_goal():
     ).read_text()
     assert 'TOKEN_NAV_ODOM_TOPIC="${TOKEN_NAV_ODOM_TOPIC:-/g1pilot/navigation_odom}"' in token_adapter
     assert '--odom-topic "$TOKEN_NAV_ODOM_TOPIC"' in token_adapter
+    gateway_config = yaml.safe_load(
+        (ROOT / "configs/navigation/g1_fixed_map_navigation_gateway.yaml").read_text(
+            encoding="utf-8"
+        )
+    )["g1_map_localization_gateway"]["ros__parameters"]
+    assert gateway_config["pose_timeout"] == pytest.approx(0.85)
+    assert "self.declare_parameter('odom_timeout', 0.50)" in (
+        HANDOFF
+        / "runtime/g1pilot_ros/g1pilot/navigation/nav2point.py"
+    ).read_text(encoding="utf-8")
+    assert "--odom-timeout 0.5" in token_adapter
     exporter = (ROOT / "tools/export_g1_reviewed_scene_preview.py").read_text()
     twin = (ROOT / "tools/run_g1_live_twin_display.sh").read_text()
     full_twin = (ROOT / "tools/run_g1_full_twin_p4_p7.sh").read_text()
     assert "points_m=points" in exporter
     assert "colors_rgb=colors" in exporter
-    assert 'CONDA_BIN="${CONDA_BIN:-/home/dream/miniforge3/bin/conda}"' in twin
+    assert 'CONDA_BIN="${CONDA_BIN:-/home/fq/miniforge3/bin/conda}"' in twin
     assert 'USE_POINTCLOUD_FALLBACK="${USE_POINTCLOUD_FALLBACK:-0}"' in full_twin
 
 
@@ -188,8 +201,15 @@ def test_sequential_vla_mode_disables_camera_and_requires_remote_port_return():
     assert "--vla-navigation-port-ready-topic" in source
     assert "--vla-port-ready-timeout-sec" in source
     assert "run_g1_active_scene_twin.sh" in source
-    assert "disabled_for_sequential_vla_camera_handoff" in source
+    assert "disabled_external_camera_owner" in source
     assert "D435i/fine inspection/FoundationPose/6D disabled" in source
+    assert "g1_vla_place_replay_handoff.py" in source
+    assert "table_2,relay_1,relay_2,relay_3,relay_4" in source
+    assert "g1_vla_place_replay" in source
+    assert "G1_VLA_PERIPHERAL_TMUX_SOCKET" in source
+    assert "VLA peripheral post-cleanup gate PASS" in source
+    assert "Managed VLA peripheral session disappeared during DREAM cleanup" in source
+    assert "VLA camera/LinkerHand failed the post-cleanup liveness gate" in source
 
 
 def test_vla_wrapper_is_topic_only_and_never_fabricates_failure_success():
@@ -218,7 +238,7 @@ def test_reviewed_queue_is_bound_to_active_map_and_orders_small_then_big_table()
     assert digest == active["pgm_sha256"]
     assert [item["object_id"] for item in tasks] == ["table_2", "table_1"]
     assert tasks[0]["goal_xyt"] == pytest.approx(
-        (0.9948137550501258, 1.402057782965935, -0.3193204258080712)
+        (0.9083733639083396, 1.1619836672443717, -0.3050338025357986)
     )
     assert tasks[1]["goal_xyt"] == pytest.approx(
         (3.0873798986272165, 8.279995338440145, 1.175238157458919)
@@ -259,6 +279,27 @@ def test_reviewed_queue_loads_three_noninspection_relays_between_tables():
     assert tasks[2]["final_orientation_required"] is True
     assert tasks[3]["motion_mode"] == "lateral_path_aligned"
     assert tasks[3]["final_orientation_required"] is True
+
+
+def test_vla_demo_queue_ends_at_reviewed_relay4_place_point():
+    module = _load_tool("g1_hybrid_localization_web_view.py")
+    tasks, digest = module.load_reviewed_queue(
+        ROOT / "configs/navigation/g1_reviewed_inspection_viewpoints.yaml",
+        ["table_2", "relay_1", "relay_2", "relay_3", "relay_4"],
+        ROOT / "configs/navigation/g1_reviewed_navigation_relays.yaml",
+    )
+    assert len(digest) == 64
+    assert [item["object_id"] for item in tasks] == [
+        "table_2", "relay_1", "relay_2", "relay_3", "relay_4"
+    ]
+    relay4 = tasks[-1]
+    assert relay4["goal_xyt"] == pytest.approx(
+        (3.1242255773308782, 8.327325602559178, 1.3364259177806999)
+    )
+    assert relay4["task_type"] == "relay"
+    assert relay4["inspection_required"] is False
+    assert relay4["final_orientation_required"] is True
+    assert relay4["motion_mode"] == "forward_path"
 
 
 def test_reviewed_relays_are_position_only_while_tables_keep_final_yaw():
@@ -595,6 +636,17 @@ def test_inspection_pose_latches_position_before_bounded_final_yaw():
 
     assert "'goal_trigger_tolerance': 0.20" in launch
     assert "'goal_tolerance': 0.30" in launch
+    assert "'position_only_goal_trigger_tolerance': 0.20" in launch
+    assert "'position_only_goal_tolerance': 0.35" in launch
+    assert "'goal_yaw_trigger_tolerance': 0.1396263402" in launch
+    assert "'goal_yaw_tolerance': 0.2617993878" in launch
+    assert "'precision_goal_trigger_tolerance': 0.15" in launch
+    assert "'precision_goal_tolerance': 0.20" in launch
+    assert "'precision_goal_yaw_trigger_tolerance': 0.0872664626" in launch
+    assert "'precision_goal_yaw_tolerance': 0.1396263402" in launch
+    assert "navigation_arrival_profile_topic" in nav2point
+    assert "def cb_arrival_profile" in nav2point
+    assert "precision_table2" in nav2point
     assert "'final_yaw_minimum_turn_time': 0.35" in launch
     assert "'final_yaw_reversal_settle_time': 0.60" in launch
     assert "self.final_yaw_turn_gate.update" in nav2point
@@ -614,13 +666,13 @@ def test_gateway_keeps_independent_freshness_and_map_gates():
     assert config["allow_unknown_goal"] is False
     assert config["input_global_pose_topic"] == "/localization/global_pose"
     localizer_source = Path(
-        "/opt/dream-workspace/navigation_handoff_packages/"
+        "/home/fq/BJHYZJ_FQ/navigation_handoff_packages/"
         "g1_hybrid_localization_handoff_20260814/src/"
         "g1_hybrid_localization/g1_hybrid_localization/hybrid_localizer.py"
     ).read_text(encoding="utf-8")
     localizer_config = yaml.safe_load(
         Path(
-            "/opt/dream-workspace/navigation_handoff_packages/"
+            "/home/fq/BJHYZJ_FQ/navigation_handoff_packages/"
             "g1_hybrid_localization_handoff_20260814/src/"
             "g1_hybrid_localization/config/hybrid_2d_localization.yaml"
         ).read_text(encoding="utf-8")
@@ -655,6 +707,9 @@ def test_nx_perception_has_explicit_navigation_pose_preserve_mode():
     assert "NAVIGATION_POSE_STABLE" in source
     assert "[s]onic_token_navigation_controller.py.*--real" in source
     assert "/cloud_registered_world_nav" in source
+    workflow = (ROOT / "tools/g1_fixed_map_relocalize_navigation_workflow.sh").read_text()
+    assert "NX_PERCEPTION_MODE=navigation NX_PERCEPTION_PRESERVE_CONTROL=NAVIGATION_POSE_STABLE" in workflow
+    assert "NX_PERCEPTION_MODE=mapping NX_PERCEPTION_PRESERVE_CONTROL=NAVIGATION_POSE_STABLE" not in workflow
 
 
 def test_pose_feedback_is_required_after_stage2_before_strap_check():

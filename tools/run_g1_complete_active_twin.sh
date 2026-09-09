@@ -15,7 +15,7 @@ STAMP="$(date +%Y%m%d_%H%M%S)"
 /usr/bin/python3 "${ROOT}/tools/check_g1_teleop_isolation.py" \
   --nav-host "${NAV_HOST:-192.168.0.194}" \
   --nav-user "${NAV_USER:-lgj_4090}" \
-  --nav-ssh-key "${NAV_SSH_KEY:-/home/dream/.ssh/id_ed25519}" \
+  --nav-ssh-key "${NAV_SSH_KEY:-/home/fq/.ssh/id_ed25519}" \
   --g1-ssh "${G1_SSH:-g1-dream}"
 
 if [[ "${ENABLE_FINE_INSPECTION:-1}" == 1 && -z "${DASHSCOPE_API_KEY:-}" ]]; then

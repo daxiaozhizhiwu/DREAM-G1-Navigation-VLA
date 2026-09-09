@@ -4519,12 +4519,12 @@ def write_control_state(
         "stop_file": str(stop_file),
         "processed_keyframes": int(processed_keyframes),
         "commands": {
-            "pause": "python /opt/DREAM/tools/g1_live_mapping_control.py pause",
-            "resume": "python /opt/DREAM/tools/g1_live_mapping_control.py resume",
-            "snapshot": "python /opt/DREAM/tools/g1_live_mapping_control.py snapshot",
-            "navigation_handoff": "python /opt/DREAM/tools/g1_live_mapping_control.py navigation-handoff",
-            "stop": "python /opt/DREAM/tools/g1_live_mapping_control.py stop",
-            "status": "python /opt/DREAM/tools/g1_live_mapping_control.py status",
+            "pause": "python /home/fq/BJHYZJ_FQ/DREAM/tools/g1_live_mapping_control.py pause",
+            "resume": "python /home/fq/BJHYZJ_FQ/DREAM/tools/g1_live_mapping_control.py resume",
+            "snapshot": "python /home/fq/BJHYZJ_FQ/DREAM/tools/g1_live_mapping_control.py snapshot",
+            "navigation_handoff": "python /home/fq/BJHYZJ_FQ/DREAM/tools/g1_live_mapping_control.py navigation-handoff",
+            "stop": "python /home/fq/BJHYZJ_FQ/DREAM/tools/g1_live_mapping_control.py stop",
+            "status": "python /home/fq/BJHYZJ_FQ/DREAM/tools/g1_live_mapping_control.py status",
         },
     }
     (control_dir / "current_run.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -5543,7 +5543,7 @@ def main() -> None:
     print("[g1-map] topics:", json.dumps(topics, ensure_ascii=False))
     print(f"[g1-map] graceful stop file: {stop_file}")
     print(f"[g1-map] control dir: {control_dir}")
-    print("[g1-map] control commands: python /opt/DREAM/tools/g1_live_mapping_control.py pause|resume|snapshot|navigation-handoff|stop|status")
+    print("[g1-map] control commands: python /home/fq/BJHYZJ_FQ/DREAM/tools/g1_live_mapping_control.py pause|resume|snapshot|navigation-handoff|stop|status")
     startup = time.time()
     obs_id = int(resume_next_obs_id)
     new_keyframes = 0

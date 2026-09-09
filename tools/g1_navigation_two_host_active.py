@@ -39,7 +39,7 @@ from g1_navigation_two_host_shadow import (  # noqa: E402
 TOKEN_READY_REMOTE = "/tmp/sonic_token_navigation_real_ready_{uid}"
 REAL_CONTROL_ACK = "PHYSICAL_ESTOP_READY"
 DIRECTION_ATTESTATION = "DIRECTION_OK_ESTOP_LOCKED"
-DEFAULT_NAV_PYTHON = "/home/vla/miniforge3/envs/groot_g1/bin/python"
+DEFAULT_NAV_PYTHON = "/home/lgj_4090/miniforge3/envs/groot_g1/bin/python"
 
 
 def parse_args() -> argparse.Namespace:
@@ -48,7 +48,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output-dir", default="")
     parser.add_argument("--nav-host", default="192.168.0.194")
     parser.add_argument("--nav-user", default="lgj_4090")
-    parser.add_argument("--nav-ssh-key", default="/home/dream/.ssh/id_ed25519")
+    parser.add_argument("--nav-ssh-key", default="/home/fq/.ssh/id_ed25519")
     parser.add_argument("--nx-host", default="192.168.0.240")
     parser.add_argument("--nx-user", default="dev")
     parser.add_argument("--remote-root", default=DEFAULT_REMOTE_ROOT)

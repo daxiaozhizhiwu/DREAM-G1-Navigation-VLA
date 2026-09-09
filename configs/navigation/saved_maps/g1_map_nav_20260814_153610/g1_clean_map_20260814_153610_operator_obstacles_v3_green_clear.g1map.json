@@ -7,10 +7,10 @@
     0.9844157792435737
   ],
   "anchor_semantics": "authoritative_final_map_nav_pose_at_snapshot_save; metadata_reference_only_for_fixed-map auto-relocalization",
-  "source_run": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_153610",
+  "source_run": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610",
   "operator_reviewed": false,
   "operator_reviewed_regions": true,
-  "source_map_yaml": "/opt/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_obstacles_v2.yaml",
+  "source_map_yaml": "/home/fq/BJHYZJ_FQ/DREAM/configs/navigation/saved_maps/g1_map_nav_20260814_153610/g1_clean_map_20260814_153610_operator_obstacles_v2.yaml",
   "source_map_pgm_sha256": "796477878ed00c68a4c3c4b3543078ce25be01dc60c344d2a7c3c1dcc15994fe",
   "operator_edits": [
     {

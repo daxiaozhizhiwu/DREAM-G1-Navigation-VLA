@@ -2,7 +2,7 @@ extends: restaurant_brunch_full_pipeline.yaml
 
 experiment:
   name: restaurant_brunch_fine_inspection_smoke
-  output_root: /opt/DREAM/debug/simulated_fine_inspection_validation
+  output_root: /home/fq/BJHYZJ_FQ/DREAM/debug/simulated_fine_inspection_validation
 
 simulation:
   # Bounded integration test only; never use this profile for paper metrics.

@@ -3,7 +3,7 @@ frame_id: map
 navigation_map:
   map_id: sha256:96060426d32d
   content_sha256: 96060426d32d4dab4c18495b43e2b72a12306dd1c0ee6eafd6b5ca22eb422fbc
-  yaml: /opt/DREAM/configs/navigation/active_fixed_map/active_map.yaml
+  yaml: /home/fq/BJHYZJ_FQ/DREAM/configs/navigation/active_fixed_map/active_map.yaml
   resolution_m: 0.05000000074505806
 route_contract:
   order:
@@ -12,14 +12,32 @@ route_contract:
   - relay_2
   - relay_3
   - table_1
+  vla_demo_order:
+  - table_2
+  - relay_1
+  - relay_2
+  - relay_3
+  - relay_4
+  vla_place_trigger:
+    waypoint_id: relay_4
+    action: vla_place_coke_replay
+    operator_confirmation_count: 4
   each_leg_requires_fresh_arm_and_execute: false
   manual_arm_execute_required_for_entry_to_relay_chain: false
   entry_to_relay_chain_requires_one_of:
   - matching_vla_grasp_done_after_nav_done
   - operator_manual_confirmation
   relay_final_orientation_required: false
-  relay_position_trigger_tolerance_m: 0.2
+  default_goal_trigger_tolerance_m: 0.20
+  default_goal_final_tolerance_m: 0.30
+  relay_position_trigger_tolerance_m: 0.20
   relay_position_final_tolerance_m: 0.35
+  default_final_yaw_trigger_tolerance_deg: 8.0
+  default_final_yaw_tolerance_deg: 15.0
+  table2_precision_goal_trigger_tolerance_m: 0.10
+  table2_precision_goal_final_tolerance_m: 0.15
+  table2_precision_yaw_trigger_tolerance_deg: 5.0
+  table2_precision_yaw_tolerance_deg: 8.0
   automatic_motion_between_legs: true
   automatic_transition_after:
   - relay_1
@@ -33,7 +51,7 @@ route_contract:
   - no_inspection_hold
   - emergency_stop_interlock_healthy
 operator_reviewed: true
-updated_at: '2026-08-19T14:34:23.183+08:00'
+updated_at: '2026-08-27T17:50:00+08:00'
 waypoints:
   relay_1:
     status: operator_recorded
@@ -56,43 +74,73 @@ waypoints:
   relay_2:
     status: operator_recorded
     navigation_goal_xyt:
-    - 3.653832809989912
-    - 6.334157606471382
-    - 1.1738736121404576
-    yaw_deg: 67.258006
+    - 3.733075988421528
+    - 6.215369909530748
+    - 2.718279944258407
+    yaw_deg: 155.745968
     fixed_orientation: true
-    source: operator_requested_current_accepted_fixed_map_pose
-    recorded_at: '2026-08-19T14:31:37.338+08:00'
+    source: operator_recorded_from_live_accepted_localization
+    recorded_at: '2026-08-26T11:58:11+08:00'
     recorded_map_sha256: 96060426d32d4dab4c18495b43e2b72a12306dd1c0ee6eafd6b5ca22eb422fbc
     recorded_localization:
-      score: 0.7978686252488834
-      inlier_ratio: 0.9125
-      coverage: 0.9625
+      score: 0.7382212059194534
+      inlier_ratio: 0.8666666666666667
+      coverage: 0.9666666666666667
       failed_gates: []
     navigation_locked: true
     motion_command_published: false
     arrival_orientation_required: true
-    arrival_yaw_rad: 2.7083544235256447
-    arrival_yaw_deg: 155.177278
+    arrival_yaw_rad: 2.718279944258407
+    arrival_yaw_deg: 155.745968
     next_leg_motion_mode: lateral_path_aligned
     narrow_door_contract: rotate_to_sideways_path_heading_before_translation
   relay_3:
     status: operator_recorded
     navigation_goal_xyt:
-    - 4.18386295816721
-    - 7.799881831115017
-    - 2.7083544235256447
-    yaw_deg: 155.177278
+    - 4.185939449618811
+    - 7.560143924693016
+    - 2.7689146673931306
+    yaw_deg: 158.647124
     fixed_orientation: true
     arrival_orientation_required: true
     motion_mode: lateral_path_aligned
-    source: operator_requested_current_accepted_fixed_map_pose
-    recorded_at: '2026-08-20T10:19:00+08:00'
+    source: operator_recorded_from_live_accepted_localization
+    recorded_at: '2026-08-26T12:32:27+08:00'
     recorded_map_sha256: 96060426d32d4dab4c18495b43e2b72a12306dd1c0ee6eafd6b5ca22eb422fbc
     recorded_localization:
-      score: 0.7184216516499
-      inlier_ratio: 0.875
-      coverage: 1.0
+      score: 0.7758305443469914
+      inlier_ratio: 0.9458333333333333
+      coverage: 0.9916666666666667
       failed_gates: []
     navigation_locked: true
     motion_command_published: false
+  relay_4:
+    status: operator_recorded
+    navigation_goal_xyt:
+    - 3.1242255773308782
+    - 8.327325602559178
+    - 1.3364259177806999
+    yaw_deg: 76.571565
+    fixed_orientation: true
+    arrival_orientation_required: true
+    motion_mode: forward_path
+    semantic_role: coke_place_replay_point
+    source: operator_recorded_from_live_accepted_localization
+    recorded_at: '2026-08-27T17:50:00+08:00'
+    recorded_map_sha256: 96060426d32d4dab4c18495b43e2b72a12306dd1c0ee6eafd6b5ca22eb422fbc
+    recorded_localization:
+      score: 0.7574551135613048
+      inlier_ratio: 0.9791666666666666
+      coverage: 0.9791666666666666
+      failed_gates: []
+      stable_sample_count: 20
+      x_spread_m: 0.002165262191922146
+      y_spread_m: 0.0031652175210652445
+      yaw_spread_deg: 0.07869966319884604
+    navigation_locked: true
+    motion_command_published: false
+    arrival_action: vla_place_coke_replay
+    placement_validation:
+      result: operator_confirmed_success_after_forward_adjustment
+      source_contract: g1/navigation-place-coke/v1
+      recorded_after_release: true

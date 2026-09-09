@@ -1,0 +1,5 @@
+[console_scripts]
+external_navigation_gateway = g1_external_navigation.gateway:main
+map_localization_gateway = g1_external_navigation.gateway:main
+perception_navigation_gateway = g1_external_navigation.perception_gateway:main
+

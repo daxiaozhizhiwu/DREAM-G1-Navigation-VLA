@@ -1,0 +1,134 @@
+/**:
+  ros__parameters:
+    map_frame: map
+    odom_frame: odom
+    base_frame: base_footprint
+
+    # Static map and local FAST-LIO products are deliberately separate from
+    # the dynamic map used for near-field planning updates.
+    map_topic: /g1pilot/operator_navigation_map
+    odom_topic: /g1pilot/local/pose_fixed
+    scan_topic: /scan
+    cloud_topic: /g1pilot/local/cloud_body
+    matching_cloud_topic: /localization/matching_cloud
+    initial_pose_topic: /initialpose
+    output_pose_topic: /localization/global_pose
+    output_confidence_topic: /localization/confidence
+    status_topic: /localization/hybrid_2d_status
+
+    occupancy_threshold: 50
+    # On the deployed G1, torso_link +X points opposite the visually and
+    # operationally defined chest-forward direction. Keep this correction
+    # coupled to world-cloud inversion, not as a presentation-only arrow flip.
+    odom_yaw_offset_deg: 180.0
+    maximum_scan_points: 240
+    minimum_scan_points: 35
+    scan_range_min: 0.35
+    scan_range_max: 8.0
+    # Localization uses the same union height range as the saved map's base
+    # obstacle (0.10--0.80 m) and overhang (0.35--1.60 m) layers.  Incoming
+    # cloud z is MID-360-relative, so first convert it to the floor-aligned
+    # height convention with the surveyed torso<-lidar transform:
+    # The deployed Unitree torso +X is opposite the physical chest-forward
+    # navigation convention. The bridge adds 180 degrees to odometry while
+    # the MID-360 cloud already uses the physical-forward planar convention:
+    #   h = -sin(2.30deg)*x_lidar + cos(2.30deg)*z + 0.40618.
+    # The broader /scan remains unchanged for near-field safety stopping.
+    use_pointcloud: true
+    cloud_coordinates: odom_world
+    cloud_min_height: 0.10
+    cloud_max_height: 1.60
+    cloud_height_x_coefficient: -0.0401317925
+    cloud_height_z_coefficient: 0.9991943927
+    cloud_height_offset: 0.40618
+    # Odom receives the physical-forward 180-degree correction. Apply only
+    # the remaining pitch coupling/translation to the physical-frame cloud.
+    cloud_planar_x_x_coefficient: 0.9991943927
+    cloud_planar_x_z_coefficient: 0.0401317925
+    cloud_planar_x_offset: -0.0002835
+    # The sensor bridge has already transformed this cloud into base_scan.
+    # Applying another yaw correction here would rotate it twice.
+    cloud_yaw_offset_deg: 0.0
+    # Livox non-repetitive pattern: accumulate about one second in odom and
+    # de-skew each frame through FAST-LIO before 2-D matching.
+    cloud_accumulation_frames: 10
+    stationary_cloud_accumulation_frames: 1
+    stationary_max_translation: 0.015
+    stationary_max_yaw_deg: 1.0
+    stationary_min_bin_observations: 1
+    stationary_range_quantile: 0.20
+    # Corrected cloud and odometry are emitted from the same bridge clock.
+    # Reject rather than smear a scan when transport timing is inconsistent.
+    maximum_cloud_odom_skew: 0.15
+    match_rate: 3.0
+    confidence_timeout: 0.75
+
+    # Conservative gates. Tune from recorded bags before changing these on
+    # the robot; the downstream gateway applies a second independent gate.
+    minimum_match_score: 0.50
+    # Keep initial map commitment strict, but tolerate the known loss of
+    # glass-door returns after a human-reviewed fixed-map pose is committed.
+    tracking_minimum_match_score: 0.30
+    minimum_inlier_ratio: 0.45
+    minimum_coverage: 0.65
+    # Reject repeated-wall hypotheses unless the best coarse candidate is
+    # clearly better than a geometrically distinct alternative.
+    minimum_initial_objective_margin: 0.025
+    initial_confirmation_matches: 3
+    initial_max_translation_spread: 0.20
+    initial_max_yaw_spread_deg: 4.0
+    initial_max_translation_from_prior: 0.0
+    initial_max_yaw_from_prior_deg: 0.0
+    use_initial_pose_covariance: true
+    initial_covariance_window_sigma: 2.5
+    initial_covariance_max_linear_window: 4.0
+    initial_covariance_max_angular_window_deg: 120.0
+    rough_translation_prior_weight: 0.01
+    rough_yaw_prior_weight: 0.02
+    initial_min_odom_translation_span: 0.0
+    initial_min_odom_yaw_span_deg: 0.0
+    initial_candidate_history_size: 60
+    initial_consensus_window: 30
+    initial_min_consensus_ratio: 0.70
+    semantic_support_gate_enabled: false
+    support_object_x: 0.0
+    support_object_y: 0.0
+    support_min_distance: 0.0
+    support_max_distance: 0.0
+    support_max_heading_error_deg: 180.0
+    hit_sigma: 0.15
+    inlier_distance: 0.25
+    free_space_weight: 0.50
+    # Keep an operator/global-search seed from jumping to a visually similar
+    # parallel wall during the first scan, while still allowing refinement.
+    initial_translation_prior_weight: 0.03
+    initial_yaw_prior_weight: 0.04
+    # Prevent repeated-wall scan noise from walking map->odom away from the
+    # high-rate FAST-LIO prediction. Units are score/m and score/radian.
+    tracking_translation_prior_weight: 0.25
+    tracking_yaw_prior_weight: 0.50
+
+    # FAST-LIO bounds the recurring search. /initialpose may be less precise,
+    # so initial acquisition intentionally has a larger window.
+    tracking_linear_window: 0.35
+    tracking_angular_window_deg: 8.0
+    initial_linear_window: 3.0
+    initial_angular_window_deg: 60.0
+    initial_coarse_linear_step: 0.20
+    initial_coarse_angular_step_deg: 4.0
+    coarse_linear_step: 0.10
+    coarse_angular_step_deg: 2.0
+    fine_linear_window: 0.10
+    fine_angular_window_deg: 2.0
+    fine_linear_step: 0.025
+    fine_angular_step_deg: 0.5
+    # map->odom corrects slow LIO drift, not frame-to-frame scan noise.
+    correction_alpha: 0.02
+    correction_history_size: 9
+    maximum_correction_translation: 0.20
+    maximum_correction_yaw_deg: 3.0
+
+    # False is fail-closed: after a restart the operator must provide an
+    # approximate pose in the unchanged static map.
+    assume_identity_initial_pose: false
+    reset_on_map_change: true

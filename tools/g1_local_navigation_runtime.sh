@@ -1,20 +1,28 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-HANDOFF_ROOT="${G1_NAV_HANDOFF_ROOT:-/opt/dream-workspace/navigation_handoff_packages/G1建图导航交接包_20260813}"
+HANDOFF_ROOT="${G1_NAV_HANDOFF_ROOT:-/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813}"
 RUNTIME="$HANDOFF_ROOT/runtime"
 G1PILOT="$RUNTIME/g1pilot_ros"
 EXTERNAL_API="${G1_EXTERNAL_NAV_API_ROOT:-$HANDOFF_ROOT/supplements/external_navigation_interface_from_194_20260813}"
-LOCAL_DEPS="${G1_LOCAL_NAV_DEPS_ROOT:-/opt/dream-workspace/navigation_handoff_packages/local_runtime_deps_20260813}"
-LOCAL_DEBS="${G1_LOCAL_NAV_DEBS_ROOT:-/opt/dream-workspace/navigation_handoff_packages/local_apt_debs_20260813}"
+LOCAL_DEPS="${G1_LOCAL_NAV_DEPS_ROOT:-/home/fq/BJHYZJ_FQ/navigation_handoff_packages/local_runtime_deps_20260813}"
+LOCAL_DEBS="${G1_LOCAL_NAV_DEBS_ROOT:-/home/fq/BJHYZJ_FQ/navigation_handoff_packages/local_apt_debs_20260813}"
 DREAM_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+G1_RECEPTION_NETWORK_CONFIG="${G1_RECEPTION_NETWORK_CONFIG:-$DREAM_ROOT/configs/network/g1_reception_network.env}"
+[[ -r "$G1_RECEPTION_NETWORK_CONFIG" ]] || {
+  echo "Missing reception network config: $G1_RECEPTION_NETWORK_CONFIG" >&2
+  exit 2
+}
+source "$G1_RECEPTION_NETWORK_CONFIG"
+export PYTHONPATH="$DREAM_ROOT/tools:${PYTHONPATH:-}"
+export G1_SOURCE_TIMING_REQUIRED="${G1_SOURCE_TIMING_REQUIRED:-0}"
 
 export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-50}"
 export ROS_LOCALHOST_ONLY="${ROS_LOCALHOST_ONLY:-0}"
 export RMW_IMPLEMENTATION="${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}"
-export NX_HOST="${NX_HOST:-192.168.0.240}"
+export NX_HOST="${NX_HOST:-$G1_NX_HOST}"
 export NX_USER="${NX_USER:-dev}"
-export WORKSTATION_HOST="${WORKSTATION_HOST:-${DREAM_HOST_IP:-192.168.0.185}}"
+export WORKSTATION_HOST="${WORKSTATION_HOST:-${DREAM_HOST_IP:-$G1_DREAM_HOST}}"
 export G1PILOT_SAVED_MAP_DIR="${G1PILOT_SAVED_MAP_DIR:-$DREAM_ROOT/configs/navigation/active_fixed_map}"
 LOCAL_PATCH_MANIFEST="${G1_LOCAL_NAV_PATCH_MANIFEST:-$DREAM_ROOT/configs/navigation/g1_local_navigation_runtime_patch_manifest.json}"
 
@@ -144,6 +152,7 @@ preflight() {
     echo "using checked user-local runtime dependencies for: ${missing[*]}"
   fi
   verify_handoff_integrity
+  /usr/bin/python3 "$DREAM_ROOT/tools/verify_g1_latency_runtime.py"
   (
     cd "$EXTERNAL_API"
     sha256sum -c SOURCE_FILES.sha256 >/dev/null

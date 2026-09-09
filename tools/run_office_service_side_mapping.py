@@ -32,10 +32,10 @@ from dream.perception.encoders.siglip_encoder import MaskSiglipEncoder
 
 
 DEFAULT_DATASET_DIR = (
-    "/opt/DREAM/debug/service_side/office_colmap_retry_converted"
+    "/home/fq/BJHYZJ_FQ/DREAM/debug/service_side/office_colmap_retry_converted"
 )
 DEFAULT_OUTPUT_DIR = (
-    "/opt/DREAM/debug/service_side/office_colmap_retry_mapping"
+    "/home/fq/BJHYZJ_FQ/DREAM/debug/service_side/office_colmap_retry_mapping"
 )
 
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -eo pipefail
 
-ROOT="${DREAM_ROOT:-/opt/DREAM}"
-DREAM_PYTHON="${DREAM_PYTHON:-/home/dream/miniforge3/envs/dream/bin/python}"
+ROOT="${DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
+DREAM_PYTHON="${DREAM_PYTHON:-/home/fq/miniforge3/envs/dream/bin/python}"
 PREPARED_MAP="$ROOT/assets/twin/scene_evidence/new_point_20260806/map_evidence_voxel_0100mm.npz"
 if [[ -f "$PREPARED_MAP" ]]; then
   DEFAULT_MAP="$PREPARED_MAP"
 else
-  DEFAULT_MAP="/home/dream/point_mesh/data/new_point.pcd"
+  DEFAULT_MAP="/home/fq/point_mesh/data/new_point.pcd"
 fi
 USE_POINTCLOUD_FALLBACK="${USE_POINTCLOUD_FALLBACK:-}"
 if [[ -z "$USE_POINTCLOUD_FALLBACK" ]]; then

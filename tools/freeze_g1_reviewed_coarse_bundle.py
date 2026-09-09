@@ -95,7 +95,7 @@ def main() -> int:
         mesh_report = mesh_dir / "nvblox_mesh_reviewed.json"
         completed = subprocess.run(
             [
-                "/home/dream/miniforge3/envs/dream/bin/python",
+                "/home/fq/miniforge3/envs/dream/bin/python",
                 str(ROOT / "tools/extract_nvblox_mesh_from_rerun.py"),
                 "--recording", str(recording),
                 "--output", str(mesh),

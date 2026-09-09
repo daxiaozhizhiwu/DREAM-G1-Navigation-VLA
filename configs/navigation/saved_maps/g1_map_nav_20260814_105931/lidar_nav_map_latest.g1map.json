@@ -7,6 +7,6 @@
     2.2573946114355783
   ],
   "anchor_semantics": "authoritative_final_map_nav_pose_at_snapshot_save; metadata_reference_only_for_fixed-map auto-relocalization",
-  "source_run": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_105931",
+  "source_run": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_105931",
   "operator_reviewed": false
 }

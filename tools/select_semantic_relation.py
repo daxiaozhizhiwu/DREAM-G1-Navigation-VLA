@@ -35,14 +35,14 @@ from dream.perception.encoders.siglip_encoder import MaskSiglipEncoder
 
 
 DEFAULT_MAP = (
-    "/opt/DREAM/debug/service_side/"
+    "/home/fq/BJHYZJ_FQ/DREAM/debug/service_side/"
     "office_colmap_retry_mapping_full/semantic_map.pkl"
 )
 DEFAULT_OUTPUT_DIR = (
-    "/opt/DREAM/debug/service_side/"
+    "/home/fq/BJHYZJ_FQ/DREAM/debug/service_side/"
     "office_colmap_retry_mapping_full/visualization/relation_selection"
 )
-DEFAULT_API_KEY_FILE = "/opt/DREAM/.secrets/llm_api_key"
+DEFAULT_API_KEY_FILE = "/home/fq/BJHYZJ_FQ/DREAM/.secrets/llm_api_key"
 HARDCODED_LLM_API_KEY = ""
 
 

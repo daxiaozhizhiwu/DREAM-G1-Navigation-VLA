@@ -331,7 +331,7 @@ def main() -> int:
         raise RuntimeError("conda executable not found")
     base_environment = dict(os.environ)
     base_environment["OMNI_KIT_ACCEPT_EULA"] = "YES"
-    base_environment.setdefault("OMNIGIBSON_DATA_PATH", "/home/dream/omnigibson_data")
+    base_environment.setdefault("OMNIGIBSON_DATA_PATH", "/home/fq/omnigibson_data")
     dream_environment = conda_environment(conda, "dream", base_environment)
     isaac_environment = conda_environment(conda, "isaacsim51", base_environment)
     fp_environment = conda_environment(conda, "foundationpose", base_environment)
@@ -357,9 +357,9 @@ def main() -> int:
     if not rerun_exe.is_file():
         raise FileNotFoundError(rerun_exe)
 
-    source_appdata = Path("/home/dream/.cache/dream_pose_validation/omnigibson_source_appdata")
+    source_appdata = Path("/home/fq/.cache/dream_pose_validation/omnigibson_source_appdata")
     source_appdata.mkdir(parents=True, exist_ok=True)
-    shared_global = Path("/home/dream/BEHAVIOR-1K/OmniGibson/appdata/global")
+    shared_global = Path("/home/fq/BEHAVIOR-1K/OmniGibson/appdata/global")
     source_global = source_appdata / "global"
     if not source_global.exists():
         source_global.symlink_to(shared_global, target_is_directory=True)

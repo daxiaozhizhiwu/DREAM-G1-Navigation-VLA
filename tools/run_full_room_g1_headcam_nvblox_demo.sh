@@ -8,10 +8,10 @@ BASE_PORT="${DREAM_TWIN_BASE_PORT:-62000}"
 RERUN_PORT="${DREAM_TWIN_RERUN_PORT:-9906}"
 
 export OMNI_KIT_ACCEPT_EULA="${OMNI_KIT_ACCEPT_EULA:-YES}"
-export OMNIGIBSON_DATA_PATH="${OMNIGIBSON_DATA_PATH:-/home/dream/omnigibson_data}"
+export OMNIGIBSON_DATA_PATH="${OMNIGIBSON_DATA_PATH:-/home/fq/omnigibson_data}"
 
 cd "${PROJECT_ROOT}"
-exec /home/dream/miniforge3/envs/dream/bin/python \
+exec /home/fq/miniforge3/envs/dream/bin/python \
   tools/run_full_scene_object_twin_demo.py \
   --scene-profile room_scan \
   --environment-mode online_nvblox \

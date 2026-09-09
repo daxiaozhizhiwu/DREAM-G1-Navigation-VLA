@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: build-humble/g1pilot/.pytest_cache
+rootdir: /home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros
+plugins: ament-pep257-0.12.15, launch-testing-ros-0.19.13, ament-xmllint-0.12.15, ament-copyright-0.12.15, ament-lint-0.12.15, launch-testing-1.0.14, ament-flake8-0.12.15, cov-3.0.0, colcon-core-0.21.0
+collected 119 items
+
+test/test_arrival_gate.py ............                                   [ 10%]
+test/test_dijkstra_start_recovery.py ...........                         [ 19%]
+test/test_dynamic_occupancy.py ......                                    [ 24%]
+test/test_editable_map.py .....                                          [ 28%]
+test/test_frame_utils.py ........                                        [ 35%]
+test/test_g1_sensor_bridge_frames.py ..                                  [ 36%]
+test/test_map_filters.py .......                                         [ 42%]
+test/test_nav2point_safety.py ..............                             [ 54%]
+test/test_operator_console.py .................................          [ 82%]
+test/test_operator_interlock.py ......                                   [ 87%]
+test/test_pointcloud_to_occupancy.py ...                                 [ 89%]
+test/test_runtime_isolation.py ......                                    [ 94%]
+test/test_turn_execution_gate.py ......                                  [100%]
+
+- generated xml file: /home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813/runtime/g1pilot_ros/build-humble/g1pilot/pytest.xml -
+============================= 119 passed in 0.47s ==============================

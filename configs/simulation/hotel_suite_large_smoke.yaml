@@ -3,7 +3,7 @@ experiment:
   # intentionally omits furniture; use hotel_suite_large_algorithm_smoke.yaml
   # when semantic objects and scene-graph metrics must also be exercised.
   name: hotel_suite_large_adapter_smoke
-  output_root: /opt/DREAM/debug/simulated_experiment_smoke
+  output_root: /home/fq/BJHYZJ_FQ/DREAM/debug/simulated_experiment_smoke
 simulation:
   scene: hotel_suite_large
   robot_model: fetch

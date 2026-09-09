@@ -97,7 +97,7 @@ from dream.navigation.viewpoint import (
 
 
 DEFAULT_OUTPUT_DIR = (
-    "/opt/DREAM/debug/service_side/"
+    "/home/fq/BJHYZJ_FQ/DREAM/debug/service_side/"
     "behavior_hotel_suite_large_capture"
 )
 

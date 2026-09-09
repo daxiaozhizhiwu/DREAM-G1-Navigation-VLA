@@ -54,7 +54,7 @@ HISTORY_PATH="$SEMANTIC_DIR/fine_grained_inspection_history.jsonl"
 STATUS_PATH="$OUTPUT_DIR/fixed_map_navigation_bridge_status.json"
 SESSION_ID="fixed-map-localization-$STAMP"
 FIXED_MAP_PGM="$(
-  /home/dream/miniforge3/envs/dream/bin/python - "$G1_FIXED_NAVIGATION_MAP_YAML" <<'PY'
+  /home/fq/miniforge3/envs/dream/bin/python - "$G1_FIXED_NAVIGATION_MAP_YAML" <<'PY'
 from pathlib import Path
 import sys, yaml
 p=Path(sys.argv[1]).expanduser().resolve()
@@ -140,7 +140,7 @@ while (( SECONDS < READY_DEADLINE )); do
     wait "$COMPLETE_PID"
     exit $?
   fi
-  if /home/dream/miniforge3/envs/dream/bin/python - "$SEMANTIC_DIR" <<'PY'
+  if /home/fq/miniforge3/envs/dream/bin/python - "$SEMANTIC_DIR" <<'PY'
 import json, sys
 from pathlib import Path
 p=Path(sys.argv[1])

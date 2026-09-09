@@ -9,9 +9,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
-DEFAULT_S2 = Path("/opt/dream-workspace/S2_3DURDF/urdf/S2_3DURDF.urdf")
+DEFAULT_S2 = Path("/home/fq/BJHYZJ_FQ/S2_3DURDF/urdf/S2_3DURDF.urdf")
 DEFAULT_LANSI = Path(
-    "/opt/dream-workspace/LANSI_urdf/蓝思/URDF/urdf/lens_dual_arm_description.urdf"
+    "/home/fq/BJHYZJ_FQ/LANSI_urdf/蓝思/URDF/urdf/lens_dual_arm_description.urdf"
 )
 
 

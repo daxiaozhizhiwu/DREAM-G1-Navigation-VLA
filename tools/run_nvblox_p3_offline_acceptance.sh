@@ -4,8 +4,8 @@ set -eo pipefail
 # Deterministic P3 acceptance: audited sensor rosbag -> official nvblox Mesh ->
 # OmniGibson. This is deliberately labelled offline and never claims live G1.
 
-ROOT="${DREAM_ROOT:-/opt/DREAM}"
-DREAM_PYTHON="${DREAM_PYTHON:-/home/dream/miniforge3/envs/dream/bin/python}"
+ROOT="${DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
+DREAM_PYTHON="${DREAM_PYTHON:-/home/fq/miniforge3/envs/dream/bin/python}"
 CONTAINER="${NVBLOX_CONTAINER:-dream_nvblox_runtime}"
 BAG="${NVBLOX_BAG:-$ROOT/debug/g1_nvblox_p2_fused_simultaneous_20260806_190200/fused_overlap_mcap}"
 AUDIT="${NVBLOX_INPUT_AUDIT:-$ROOT/debug/g1_nvblox_p2_fused_simultaneous_20260806_190200/rgbd_from_fused_window_input_audit.json}"

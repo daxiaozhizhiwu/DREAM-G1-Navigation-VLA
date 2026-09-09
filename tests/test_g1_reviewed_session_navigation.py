@@ -26,7 +26,7 @@ BUNDLE = ROOT / "configs/demo/g1_reviewed_coarse_20260812_rev0002.json"
 def prepare_fixture(tmp_path: Path) -> Path:
     subprocess.run(
         [
-            "/home/dream/miniforge3/envs/dream/bin/python",
+            "/home/fq/miniforge3/envs/dream/bin/python",
             str(ROOT / "tools/prepare_g1_session_navigation_fixture.py"),
             "--output-dir",
             str(tmp_path),
@@ -443,7 +443,7 @@ def test_consumer_goal_advances_from_big_table_to_small_table(tmp_path: Path) ->
     output = tmp_path / "output"
     consumer = tmp_path / "consumer"
     command = [
-        "/home/dream/miniforge3/envs/dream/bin/python",
+        "/home/fq/miniforge3/envs/dream/bin/python",
         str(ROOT / "tools/g1_reviewed_session_navigation_bridge.py"),
         "--bundle", str(BUNDLE),
         "--lidar-map-yaml", str(fixture / "lidar_nav_map_latest.yaml"),
@@ -485,7 +485,7 @@ def test_watch_keeps_one_immutable_mission_map_while_queue_advances(
     output = tmp_path / "output"
     consumer = tmp_path / "consumer"
     command = [
-        "/home/dream/miniforge3/envs/dream/bin/python",
+        "/home/fq/miniforge3/envs/dream/bin/python",
         str(ROOT / "tools/g1_reviewed_session_navigation_bridge.py"),
         "--bundle", str(BUNDLE),
         "--lidar-map-yaml", str(fixture / "lidar_nav_map_latest.yaml"),

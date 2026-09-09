@@ -36,7 +36,7 @@ if [[ "$G1_TWO_COKE_POSE_MODE" == fixed_map ]]; then
     exit 4
   fi
   LIVE_SESSION_CONTRACT="$OUT/live_map_session.json"
-  "${DREAM_PYTHON:-/home/dream/miniforge3/envs/dream/bin/python}" \
+  "${DREAM_PYTHON:-/home/fq/miniforge3/envs/dream/bin/python}" \
     "$ROOT/tools/create_g1_live_map_session.py" \
     --output "$LIVE_SESSION_CONTRACT" \
     --session-id "g1_two_coke_$(basename "$OUT")" \

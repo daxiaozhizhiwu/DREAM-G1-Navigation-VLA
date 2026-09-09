@@ -3611,7 +3611,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--cross-class-nms-iou", type=float, default=0.85)
     parser.add_argument("--owl-model", default="google/owlv2-base-patch16-ensemble")
     parser.add_argument("--threshold", type=float, default=0.12)
-    parser.add_argument("--dovsg-root", default="/opt/dream-workspace/dovsg/DovSG")
+    parser.add_argument("--dovsg-root", default="/home/fq/BJHYZJ_FQ/dovsg/DovSG")
     parser.add_argument("--box-threshold", type=float, default=0.30)
     parser.add_argument("--text-threshold", type=float, default=0.30)
     parser.add_argument("--ram-checkpoint", default="checkpoints/recognize_anything/ram_swin_large_14m.pth")

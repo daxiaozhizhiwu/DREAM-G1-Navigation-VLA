@@ -126,13 +126,13 @@ class S2LidarMigrationTest(unittest.TestCase):
 
     def test_supplied_s2_urdf_resolves_all_meshes_for_rviz(self) -> None:
         source = Path(
-            "/opt/dream-workspace/S2_3DURDF/S2_3DURDF_gazebo_clean.urdf"
+            "/home/fq/BJHYZJ_FQ/S2_3DURDF/S2_3DURDF_gazebo_clean.urdf"
         )
         if not source.is_file():
             self.skipTest(f"S2 URDF is not present: {source}")
         description = ROBOT_MODEL.load_rviz_robot_description(source)
         self.assertIn('<link name="base_link">', description)
-        self.assertIn("file:///opt/dream-workspace/S2_3DURDF/meshes/YD_link.STL", description)
+        self.assertIn("file:///home/fq/BJHYZJ_FQ/S2_3DURDF/meshes/YD_link.STL", description)
         self.assertNotIn("package://fqplanner_gazebo_nav", description)
         self.assertNotIn("<gazebo", description)
         self.assertNotIn("<ros2_control", description)

@@ -328,7 +328,7 @@ def run(args: argparse.Namespace) -> None:
     except ImportError as exc:
         raise SystemExit(
             "ROS 2 Humble Python packages are required. Source /opt/ros/humble/"
-            "setup.bash and /home/dream/nav2 workspaces before starting this sender."
+            "setup.bash and /home/fq/nav2 workspaces before starting this sender."
         ) from exc
 
     session_id = validate_session_id(args.session_id or _new_boot_session_id())

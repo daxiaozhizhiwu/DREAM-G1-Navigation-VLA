@@ -1,0 +1,208 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 35; 38; 42
+    Fixed Frame: map
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Alpha: 0.35
+      Cell Size: 1
+      Plane Cell Count: 20
+      Color: 100; 100; 105
+    - Class: rviz_default_plugins/Map
+      Name: Operator Approved Navigation Map
+      Enabled: true
+      Alpha: 1
+      Color Scheme: map
+      Topic:
+        Value: /g1pilot/navigation_map
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 5
+    - Class: rviz_default_plugins/Map
+      Name: Inflated Costmap
+      Enabled: false
+      Alpha: 0.32
+      Color Scheme: costmap
+      Topic:
+        Value: /map_inflated
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 5
+    - Class: rviz_default_plugins/Axes
+      Name: Map Coordinate Axes
+      Enabled: true
+      Reference Frame: map
+      Length: 1
+      Radius: 0.025
+    - Class: rviz_default_plugins/Axes
+      Name: Robot Coordinate Axes
+      Enabled: true
+      Reference Frame: base_footprint
+      Length: 0.6
+      Radius: 0.02
+    - Class: rviz_default_plugins/LaserScan
+      Name: Navigation LiDAR
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 5
+      Style: Points
+      Size (Pixels): 3
+      Color: 255; 40; 40
+      Decay Time: 0.2
+      Queue Size: 10
+    - Class: rviz_default_plugins/PointCloud2
+      Name: FAST-LIO Accumulated 3D Map
+      Enabled: false
+      Topic:
+        Value: /fastlio/map_cloud_nav
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: RGB
+      Decay Time: 0
+      Queue Size: 1
+    - Class: rviz_default_plugins/PointCloud2
+      Name: MuJoCo 3D LiDAR
+      Enabled: false
+      Topic:
+        Value: /sim/lidar/points
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 2
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: AxisColor
+      Axis: Z
+      Min Color: 0; 60; 255
+      Max Color: 255; 220; 0
+      Decay Time: 0.3
+      Queue Size: 3
+    - Class: rviz_default_plugins/PointCloud2
+      Name: FAST-LIO Body Cloud
+      Enabled: false
+      Topic:
+        Value: /cloud_registered_body_1
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 2
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: AxisColor
+      Axis: Z
+      Min Color: 0; 255; 80
+      Max Color: 255; 80; 0
+      Decay Time: 0.3
+      Queue Size: 3
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Open3D Offline Map
+      Enabled: false
+      Topic:
+        Value: /open3d/map_points
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+      Style: Points
+      Size (Pixels): 1
+      Color Transformer: AxisColor
+      Axis: Z
+      Min Color: 80; 80; 255
+      Max Color: 255; 255; 255
+      Decay Time: 0
+      Queue Size: 1
+    - Class: rviz_default_plugins/Image
+      Name: Head Camera
+      Enabled: true
+      Topic:
+        Value: /camera/head/image_raw
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 2
+      Normalize Range: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: Unitree G1
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 5
+      Visual Enabled: true
+      Collision Enabled: false
+      Alpha: 1
+    - Class: rviz_default_plugins/Path
+      Name: Planned Path
+      Enabled: true
+      Topic:
+        Value: /g1pilot/path
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 5
+      Line Style: Lines
+      Line Width: 0.05
+      Color: 0; 255; 70
+    - Class: rviz_default_plugins/Marker
+      Name: Goal
+      Enabled: true
+      Topic:
+        Value: /g1pilot/goal_marker
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 5
+    - Class: rviz_default_plugins/Marker
+      Name: Current Waypoint
+      Enabled: true
+      Topic:
+        Value: /g1pilot/waypoint_marker
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 5
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Frame Timeout: 15
+      Show Axes: true
+      Show Names: false
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Value: /g1pilot/goal
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Top Down
+      Angle: 0
+      Scale: 45
+      X: 0
+      Y: 0

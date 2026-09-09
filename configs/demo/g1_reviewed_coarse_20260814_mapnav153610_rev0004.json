@@ -3,52 +3,52 @@
   "bundle_id": "g1_reviewed_coarse_20260814_mapnav153610_rev0004",
   "created_at": "2026-08-19T13:59:17+08:00",
   "created_from_review_revision": 4,
-  "source_run_dir": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_153610",
+  "source_run_dir": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610",
   "coarse_mapping_policy": "frozen_read_only_no_online_coarse_rebuild",
   "frame_id": "map",
   "artifacts": {
     "semantic_map": {
-      "path": "/opt/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/semantic_map_reviewed.pkl",
+      "path": "/home/fq/BJHYZJ_FQ/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/semantic_map_reviewed.pkl",
       "sha256": "10dd6780ad1c465f159e0f88df44ceacfcb43a81440b43ed3682e9033ea2f20f"
     },
     "scene_graph_json": {
-      "path": "/opt/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/scene_graph.json",
+      "path": "/home/fq/BJHYZJ_FQ/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/scene_graph.json",
       "sha256": "4430c709f21be70323241eed0379eca1c5026ac85318baf566036d46b9da4133"
     },
     "scene_graph_pkl": {
-      "path": "/opt/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/scene_graph.pkl",
+      "path": "/home/fq/BJHYZJ_FQ/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/scene_graph.pkl",
       "sha256": "167e5b4197e9f415314492c09ab35ec665b7787fce087e274d8d7d3a5dda799f"
     },
     "scene_objects_json": {
-      "path": "/opt/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/scene_objects.json",
+      "path": "/home/fq/BJHYZJ_FQ/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/scene_objects.json",
       "sha256": "48661960234715abce454d067575b3fb077411169166648c5cba0e86bfbcec59"
     },
     "scene_objects_pkl": {
-      "path": "/opt/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/scene_objects.pkl",
+      "path": "/home/fq/BJHYZJ_FQ/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/scene_objects.pkl",
       "sha256": "1bc984c72baf3fe48802fe933bb3da75468ca355ea121fb71744347739d14e71"
     },
     "review_bundle": {
-      "path": "/opt/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/review_bundle.json",
+      "path": "/home/fq/BJHYZJ_FQ/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/review_bundle.json",
       "sha256": "79fb8f1bcc4e2e4eb98a1738ce0084514d82b035383de37fea1be3cb54690964"
     },
     "reviewed_nav_map_yaml": {
-      "path": "/opt/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/nav_map_reviewed.yaml",
+      "path": "/home/fq/BJHYZJ_FQ/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/nav_map_reviewed.yaml",
       "sha256": "717296b3515629440ef3bc009ebffe9877b7e95f5798a5b221f6093c51d0da13"
     },
     "reviewed_nav_map_pgm": {
-      "path": "/opt/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/nav_map_reviewed.pgm",
+      "path": "/home/fq/BJHYZJ_FQ/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/nav_map_reviewed.pgm",
       "sha256": "d0a731a4b658f37f84dd7f8ce9f89503c0ed703d02d50ce7bf28629e030d2d09"
     },
     "reviewed_nvblox_mesh": {
-      "path": "/opt/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/scene_mesh/nvblox_mesh_reviewed.npz",
+      "path": "/home/fq/BJHYZJ_FQ/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/scene_mesh/nvblox_mesh_reviewed.npz",
       "sha256": "8e8d5f67e33bd87994b0993b463e8de0b04d260cc26cad93a133afd3f56de3a7"
     }
   },
   "reviewed_scene_mesh": {
     "frame_id": "map",
-    "source": "/opt/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/twin/active_object/twin/live/rerun/g1_live_fk.rrd",
+    "source": "/home/fq/BJHYZJ_FQ/DREAM/debug/g1_map_nav_active_mapping_20260814_153610/twin/active_object/twin/live/rerun/g1_live_fk.rrd",
     "rendering_contract": "triangle_mesh_visual_only_no_collision",
-    "extraction_report": "/opt/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/scene_mesh/nvblox_mesh_reviewed.json"
+    "extraction_report": "/home/fq/BJHYZJ_FQ/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/scene_mesh/nvblox_mesh_reviewed.json"
   },
   "reviewed_inventory": {
     "active_object_count": 7,
@@ -98,8 +98,8 @@
     "gate_passed": true
   },
   "reviewed_semantic_occupancy_map": {
-    "yaml": "/opt/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/nav_map_reviewed.yaml",
-    "pgm": "/opt/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/nav_map_reviewed.pgm",
+    "yaml": "/home/fq/BJHYZJ_FQ/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/nav_map_reviewed.yaml",
+    "pgm": "/home/fq/BJHYZJ_FQ/DREAM/demo_assets/g1_reviewed_coarse_20260814_mapnav153610_rev0004/coarse/nav_map_reviewed.pgm",
     "frame_id": "map",
     "is_lidar_map": false,
     "purpose": "immutable reviewed semantic context; never used as the fixed LiDAR navigation map"
@@ -112,7 +112,7 @@
   },
   "operator_table2_correction": {
     "schema_version": "dream/operator-table-geometry-correction/v1",
-    "source_annotation": "/home/dream/.codex/attachments/705c3667-939f-4432-a770-fa0efa379f42/codex-clipboard-59d54048-28b7-484a-a78e-55c9ced1f75e.png",
+    "source_annotation": "/home/fq/.codex/attachments/705c3667-939f-4432-a770-fa0efa379f42/codex-clipboard-59d54048-28b7-484a-a78e-55c9ced1f75e.png",
     "center_xy_m": [
       1.6,
       1.2

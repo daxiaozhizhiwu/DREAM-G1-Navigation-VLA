@@ -125,7 +125,7 @@
   "schema_version": "dream/coke-can-asset-build/v1",
   "semantic_class": "cola_can",
   "source": {
-    "archive": "/opt/dream-workspace/\u7269\u4f53\u6a21\u578b\u548c\u56fe\u7247/\u53ef\u4e50\u7f50/411d90f95077a3638d66f1262dea0c4c.zip",
+    "archive": "/home/fq/BJHYZJ_FQ/\u7269\u4f53\u6a21\u578b\u548c\u56fe\u7247/\u53ef\u4e50\u7f50/411d90f95077a3638d66f1262dea0c4c.zip",
     "archive_sha256": "767281ad4b1b0d2552fc98e60612110d8efdf69b33103cf48f1dcbd2f666b5dd",
     "decimated_obj_bounds_before_metric_scale": {
       "max": [

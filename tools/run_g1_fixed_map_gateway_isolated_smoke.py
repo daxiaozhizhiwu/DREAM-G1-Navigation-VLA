@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HANDOFF_ROOT = Path(
     os.environ.get(
         "G1_NAV_HANDOFF_ROOT",
-        "/opt/dream-workspace/navigation_handoff_packages/G1建图导航交接包_20260813",
+        "/home/fq/BJHYZJ_FQ/navigation_handoff_packages/G1建图导航交接包_20260813",
     )
 )
 G1PILOT_SETUP = HANDOFF_ROOT / "runtime/g1pilot_ros/install-humble/setup.bash"

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="${DREAM_ROOT:-/opt/DREAM}"
-DREAM_PYTHON="${DREAM_PYTHON:-/home/dream/miniforge3/envs/dream/bin/python}"
-DREAM_DET_PYTHON="${DREAM_DET_PYTHON:-/home/dream/miniforge3/envs/dream_det/bin/python}"
-ISAACSIM_PYTHON="${ISAACSIM_PYTHON:-/home/dream/miniforge3/envs/isaacsim51/bin/python}"
+ROOT="${DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
+DREAM_PYTHON="${DREAM_PYTHON:-/home/fq/miniforge3/envs/dream/bin/python}"
+DREAM_DET_PYTHON="${DREAM_DET_PYTHON:-/home/fq/miniforge3/envs/dream_det/bin/python}"
+ISAACSIM_PYTHON="${ISAACSIM_PYTHON:-/home/fq/miniforge3/envs/isaacsim51/bin/python}"
 RUN_ID="$(date +%Y%m%d_%H%M%S)"
 OUTPUT_ROOT="$ROOT/debug/g1_offline_mainline_acceptance_${RUN_ID}"
 SEMANTIC_CONFIG="$ROOT/configs/simulation/restaurant_brunch_full_pipeline.yaml"
@@ -75,7 +75,7 @@ export OMNI_KIT_ACCEPT_EULA="${OMNI_KIT_ACCEPT_EULA:-YES}"
 # activation hooks.  Make the OmniGibson asset root explicit for every Isaac
 # subprocess in this multi-stage runner; otherwise the second simulator launch
 # falls back to BEHAVIOR-1K/datasets and reports robot asset version `None`.
-export OMNIGIBSON_DATA_PATH="${OMNIGIBSON_DATA_PATH:-/home/dream/omnigibson_data}"
+export OMNIGIBSON_DATA_PATH="${OMNIGIBSON_DATA_PATH:-/home/fq/omnigibson_data}"
 OG_ROBOT_ASSET_VERSION="$OMNIGIBSON_DATA_PATH/omnigibson-robot-assets/VERSION"
 if [[ ! -s "$OG_ROBOT_ASSET_VERSION" ]]; then
   echo "[offline-mainline] missing OmniGibson robot asset version: $OG_ROBOT_ASSET_VERSION" >&2

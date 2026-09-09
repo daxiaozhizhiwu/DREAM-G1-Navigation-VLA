@@ -2,7 +2,7 @@
   "schema_version": "dream/operator-navigation-map-edits/v2",
   "source_map_pgm_sha256": "796477878ed00c68a4c3c4b3543078ce25be01dc60c344d2a7c3c1dcc15994fe",
   "source_raster_size": [338, 374],
-  "source_annotation": "/home/dream/.codex/attachments/95941b1d-e52f-413a-b17b-60c43b528263/codex-clipboard-9468ee0a-d1d3-4f00-8e1e-a797c7249ba6.png",
+  "source_annotation": "/home/fq/.codex/attachments/95941b1d-e52f-413a-b17b-60c43b528263/codex-clipboard-9468ee0a-d1d3-4f00-8e1e-a797c7249ba6.png",
   "display_registration": {
     "annotation_map_origin_xy": [13, 13],
     "annotation_scale_from_pgm": 1.0,

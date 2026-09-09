@@ -19,7 +19,7 @@ fi
 
 OUTPUT_DIR="${OUTPUT_DIR:-$DREAM_ROOT/debug/large_rect_table_active_inspection_${VLM_MODE}_${STAMP}}"
 
-exec /opt/miniforge3/envs/dream/bin/python \
+exec /home/fq/miniforge3/envs/dream/bin/python \
   "$BRANCH_ROOT/run_demo.py" \
   --vlm-mode "$VLM_MODE" \
   --output-dir "$OUTPUT_DIR" \

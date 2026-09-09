@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PYTHON="${DREAM_PYTHON:-/home/dream/miniforge3/envs/dream/bin/python}"
+PYTHON="${DREAM_PYTHON:-/home/fq/miniforge3/envs/dream/bin/python}"
 BUNDLE="${G1_FIXED_COARSE_BUNDLE:-$ROOT/configs/demo/g1_reviewed_coarse_active.json}"
 MAP_YAML="${G1_FIXED_NAVIGATION_MAP_YAML:-$ROOT/configs/navigation/active_fixed_map/active_map.yaml}"
 CONTROL_POINTS="${G1_REVIEWED_NAVIGATION_CONTROL_POINTS:-$ROOT/configs/navigation/g1_reviewed_navigation_alignment_control_points.json}"

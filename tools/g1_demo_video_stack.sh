@@ -31,7 +31,7 @@ export G1_DEMO_FIXED_TABLE_BBOX_MAX="-0.674612,2.749817,0.682014"
 
 # Scripted supplementary-video input.  Save the user-approved inspection
 # photograph at this path before starting the demo stack.
-export G1_DEMO_FIXED_FINE_IMAGE="${G1_DEMO_FIXED_FINE_IMAGE:-/opt/dream-workspace/VLM识别图.jpg}"
+export G1_DEMO_FIXED_FINE_IMAGE="${G1_DEMO_FIXED_FINE_IMAGE:-/home/fq/BJHYZJ_FQ/VLM识别图.jpg}"
 
 # Manual teleoperation: reaching the approximate inspection pose and stopping
 # is sufficient.  Yaw is deliberately not a hard arrival gate for this take.

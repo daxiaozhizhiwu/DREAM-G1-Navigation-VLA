@@ -1,0 +1,9 @@
+source;share/g1_external_navigation/hook/pythonpath.ps1
+source;share/g1_external_navigation/hook/pythonpath.dsv
+source;share/g1_external_navigation/hook/pythonpath.sh
+source;share/g1_external_navigation/hook/ament_prefix_path.ps1
+source;share/g1_external_navigation/hook/ament_prefix_path.dsv
+source;share/g1_external_navigation/hook/ament_prefix_path.sh
+source;../../build-humble/g1_external_navigation/share/g1_external_navigation/hook/pythonpath_develop.ps1
+source;../../build-humble/g1_external_navigation/share/g1_external_navigation/hook/pythonpath_develop.dsv
+source;../../build-humble/g1_external_navigation/share/g1_external_navigation/hook/pythonpath_develop.sh

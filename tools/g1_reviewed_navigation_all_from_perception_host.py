@@ -85,13 +85,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--allow-stale-terminal1-restart-test", action="store_true")
     parser.add_argument("--nav-host", default="192.168.0.194")
     parser.add_argument("--nav-user", default="lgj_4090")
-    parser.add_argument("--nav-ssh-key", default="/home/dream/.ssh/id_ed25519")
+    parser.add_argument("--nav-ssh-key", default="/home/fq/.ssh/id_ed25519")
     parser.add_argument("--nx-host", default="192.168.0.240")
     parser.add_argument("--nx-user", default="dev")
     parser.add_argument("--remote-root", default=DEFAULT_REMOTE_ROOT)
     parser.add_argument(
         "--navigation-project-root",
-        default="/opt/sonic_wbc/GR00T-WholeBodyControl",
+        default="/home/lgj_4090/文档/sonic_wbc/GR00T-WholeBodyControl",
     )
     parser.add_argument("--nav-python", default=DEFAULT_NAV_PYTHON)
     parser.add_argument("--real-control-ack", default="")
@@ -710,7 +710,7 @@ echo __TERMINAL1_STREAMS_READY__"""
         ]
         print(
             "[reviewed-all] 旧地图已备份；即将从本机弹出新的终端 1。"
-            "如提示，请由现场操作者安全输入 NX sudo 密码；不要写入脚本或日志。",
+            "如提示，请输入 NX sudo 密码 dev。",
             flush=True,
         )
 

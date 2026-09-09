@@ -22,8 +22,8 @@ calibration:
   status: field_validated_charuco_handeye_plus_ground_candidate
   application_scope: fresh_empty_map_no_motion_smoke_then_manual_teleop_mapping
   source_run: g1_charuco_extrinsic_calibration_20260812_094810
-  source_data: /opt/DREAM/debug/g1_charuco_extrinsic_calibration_20260812_094810/capture
-  audit: /opt/DREAM/debug/g1_charuco_extrinsic_calibration_20260812_094810/capture/solution/charuco_ground_extrinsic_audit.json
+  source_data: /home/fq/BJHYZJ_FQ/DREAM/debug/g1_charuco_extrinsic_calibration_20260812_094810/capture
+  audit: /home/fq/BJHYZJ_FQ/DREAM/debug/g1_charuco_extrinsic_calibration_20260812_094810/capture/solution/charuco_ground_extrinsic_audit.json
   board:
     squares_x: 6
     squares_y: 4
@@ -45,7 +45,7 @@ calibration:
     leave_one_out_y_std_m: 0.021897299325275992
     leave_one_out_yaw_std_deg: 2.774038726414759
   ground_validation:
-    audit: /opt/DREAM/debug/g1_charuco_extrinsic_calibration_20260812_094810/capture/solution/ground_refinement/g1_ground_extrinsic_audit.json
+    audit: /home/fq/BJHYZJ_FQ/DREAM/debug/g1_charuco_extrinsic_calibration_20260812_094810/capture/solution/ground_refinement/g1_ground_extrinsic_audit.json
     audit_sha256: 0abfca0c31866bbfe7cd654a898f97f94d069dc13062efc5b26b0dccaebfc7cf
     decision: offline_validated_candidate_not_applied
     training_robust_frames: 3

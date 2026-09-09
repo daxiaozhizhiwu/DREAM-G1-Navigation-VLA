@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="${S2_DREAM_ROOT:-/opt/DREAM}"
+ROOT="${S2_DREAM_ROOT:-/home/fq/BJHYZJ_FQ/DREAM}"
 CONFIG="${S2_RVIZ_CONFIG:-${ROOT}/configs/rviz/s2_lidar_mapping.rviz}"
 CYCLONEDDS_CONFIG="${S2_CYCLONEDDS_CONFIG:-${ROOT}/configs/robots/s2_cyclonedds.xml}"
 BRIDGE_LOG="${S2_RVIZ_BRIDGE_LOG:-/tmp/s2_lidar_rviz_bridge.log}"
 MODEL_LOG="${S2_RVIZ_MODEL_LOG:-/tmp/s2_robot_model.log}"
-URDF_FILE="${S2_URDF_FILE:-/opt/dream-workspace/S2_3DURDF/S2_3DURDF_gazebo_clean.urdf}"
-NAV2_WS="${S2_NAV2_WS:-/opt/dream-workspace/nav2_ws}"
+URDF_FILE="${S2_URDF_FILE:-/home/fq/BJHYZJ_FQ/S2_3DURDF/S2_3DURDF_gazebo_clean.urdf}"
+NAV2_WS="${S2_NAV2_WS:-/home/fq/BJHYZJ_FQ/nav2_ws}"
 
 set +u
 if [[ -f "${NAV2_WS}/install/setup.bash" ]]; then

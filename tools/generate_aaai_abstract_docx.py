@@ -20,7 +20,7 @@ except ModuleNotFoundError:
     HAS_PYTHON_DOCX = False
 
 
-OUTPUT_PATH = Path("/opt/dream-workspace/日志/2026-07-20_PBD-AG_AAAI论文摘要终稿候选.docx")
+OUTPUT_PATH = Path("/home/fq/BJHYZJ_FQ/日志/2026-07-20_PBD-AG_AAAI论文摘要终稿候选.docx")
 
 
 TITLE_EN = (

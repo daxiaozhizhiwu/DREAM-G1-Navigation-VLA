@@ -21,14 +21,14 @@ export https_proxy="${https_proxy:-$HTTPS_PROXY}"
 export all_proxy="${all_proxy:-$ALL_PROXY}"
 export no_proxy="${no_proxy:-$NO_PROXY}"
 
-readonly PINNED_CODEX="/home/dream/.nvm/versions/node/v22.23.0/bin/codex"
+readonly PINNED_CODEX="/home/fq/.nvm/versions/node/v22.23.0/bin/codex"
 
 if [[ -x "$PINNED_CODEX" && "$PINNED_CODEX" != "$0" ]]; then
   exec "$PINNED_CODEX" "$@"
 fi
 
 mapfile -t CODEX_CANDIDATES < <(
-  find /home/dream/.nvm/versions/node -mindepth 3 -maxdepth 3 \
+  find /home/fq/.nvm/versions/node -mindepth 3 -maxdepth 3 \
     -path '*/bin/codex' -type f -o -path '*/bin/codex' -type l 2>/dev/null |
     sort -V
 )

@@ -1,0 +1,7 @@
+{
+  "contract_version": "fq/reception-network/v1",
+  "agent_host": "192.168.5.108",
+  "dream_base_url": "http://192.168.5.185:8001",
+  "dream_review_url": "http://192.168.5.185:9882",
+  "vla_base_url": "http://192.168.5.194:8091"
+}

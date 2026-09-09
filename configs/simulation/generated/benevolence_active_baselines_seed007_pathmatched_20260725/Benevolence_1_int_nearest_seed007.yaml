@@ -1,12 +1,12 @@
 experiment:
   name: paper_nearest_seed007
-  output_root: /opt/DREAM/simulated experiments
+  output_root: /home/fq/BJHYZJ_FQ/DREAM/simulated experiments
 simulation:
   scene: Benevolence_1_int
   robot_model: fetch
   visual_robot_enabled: true
-  s2_urdf: /opt/dream-workspace/S2_3DURDF/urdf/S2_3DURDF.urdf
-  lansi_urdf: /opt/dream-workspace/LANSI_urdf/蓝思/URDF/urdf/lens_dual_arm_description.urdf
+  s2_urdf: /home/fq/BJHYZJ_FQ/S2_3DURDF/urdf/S2_3DURDF.urdf
+  lansi_urdf: /home/fq/BJHYZJ_FQ/LANSI_urdf/蓝思/URDF/urdf/lens_dual_arm_description.urdf
   visual_robot_mount_xyz: 0,0,0.42
   visual_robot_mount_rpy: 0,0,0
   embodiment_claim: visible_s2_lansi_with_hidden_omnigibson_navigation_proxy
@@ -205,7 +205,7 @@ pipeline:
   backpressure_timeout_sec: 120.0
   safe_finalize_on_interrupt: true
 inspection:
-  dovsg_root: /opt/dream-workspace/dovsg/DovSG
+  dovsg_root: /home/fq/BJHYZJ_FQ/dovsg/DovSG
   class_file: configs/scene_graph/july_demo_fine_grained_classes.txt
   taxonomy: configs/scene_graph/july_demo_keyword_taxonomy.yaml
   inventory_model: qwen3-vl-flash

@@ -23,7 +23,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PYTHON = Path("/home/dream/miniforge3/envs/dream/bin/python")
+DEFAULT_PYTHON = Path("/home/fq/miniforge3/envs/dream/bin/python")
 FORBIDDEN_MOTION_TOKENS = (
     "cmd_vel",
     "auto_enable",

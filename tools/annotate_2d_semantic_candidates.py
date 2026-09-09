@@ -28,11 +28,11 @@ from dream.perception.encoders.siglip_encoder import MaskSiglipEncoder
 
 
 DEFAULT_MAP = (
-    "/opt/DREAM/debug/service_side/"
+    "/home/fq/BJHYZJ_FQ/DREAM/debug/service_side/"
     "office_colmap_retry_mapping_full/semantic_map.pkl"
 )
 DEFAULT_OUTPUT_DIR = (
-    "/opt/DREAM/debug/service_side/"
+    "/home/fq/BJHYZJ_FQ/DREAM/debug/service_side/"
     "office_colmap_retry_mapping_full/visualization/semantic_2d_annotations"
 )
 
